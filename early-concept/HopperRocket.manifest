@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion",
+	"type": "script",
+	"author": "Claude",
+	"description": {
+		"": "Builds the small 4S electric hopper rocket concept (Z up, mm)."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}
