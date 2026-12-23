@@ -1,0 +1,20 @@
+partdown 2
+part "Fuse holder" {
+  material "Nylon" (density: 0.0012 g/mm3)
+  color "#5a5f67"
+  bought
+  mass 14 g
+  designation "Inline ATC blade fuse holder, 12 AWG, with 40 A fuse"
+  // rough: a common waterproof holder; it is tied on, so its exact size doesn't matter.
+  sketch body_plan on xy { body = rect(22, 34, corner: 3) }
+  body = extrude(body_plan, 11)
+  sketch cap_plan on body.top { cap = rect(19, 24, corner: 2.5) }
+  cap = extrude(cap_plan, 3)
+  soft = fillet(edges(cap.end, cap.sides), 1.2)
+  sketch neck_plan on xz(-17) { necks = circle(d: 6, center: [-5, 5.5]) + circle(d: 6, center: [5, 5.5]) }
+  necks = extrude(neck_plan, 5, down: true)
+  sketch number_plan on cap.top { number = text("40", height: 7, font: bold, at: [0, -3.5], align: center) }
+  number = cut(number_plan, depth: 0.4)
+  color cap "#ff7a1a"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

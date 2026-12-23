@@ -1,0 +1,17 @@
+partdown 2
+part "Arming plug" {
+  material "Nylon" (density: 0.0013 g/mm3)
+  color "#f2b705"
+  bought
+  mass 9 g
+  designation "XT60 connector pair, one half looped as the arming plug"
+  sketch socket_plan on xy(-15) { shell = polygon([[-7.9, -4], [5.4, -4], [7.9, -1.5], [7.9, 1.5], [5.4, 4], [-7.9, 4]], corner: 0.8) }
+  socket_half = extrude(socket_plan, 15)
+  sketch plug_plan on xy(0.6) { shell = polygon([[-7.9, -4], [5.4, -4], [7.9, -1.5], [7.9, 1.5], [5.4, 4], [-7.9, 4]], corner: 0.8) }
+  plug_half = extrude(plug_plan, 13)
+  sketch joint_plan on xy(-1) { neck = rect(12.6, 6, corner: 1) }
+  neck = extrude(joint_plan, 3)
+  loop_wire = tube(along: [[-3.6, 0, 12], [-3.6, 0, 22], [3.6, 0, 22], [3.6, 0, 12]], d: 3.6, bend: 3.4)
+  color loop_wire "#d6382d"
+  frame lip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

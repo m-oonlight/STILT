@@ -1,0 +1,31 @@
+partdown 2
+part "Flight controller and motor driver" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#3f5a78"
+  bought
+  mass 10 g
+  designation "MicoAir H743 v2 AIO 35A, 36 x 36 mm, 25.5 mm holes"
+  // rough: the outline, holes and 8 mm height are published; where each chip sits is simplified.
+  sketch board_plan on xy { board = rect(36, 36, corner: 3) - repeat(circle(d: 3.2), at: grid(center: [0, 0], count: [2, 2], step: [25.5, 25.5])) }
+  board = extrude(board_plan, 1.6)
+  sketch chip_plan on board.top {
+    fets = repeat(rect(5.2, 6.2, corner: 0.3), at: grid(center: [0, 2.5], count: [2, 2], step: [6.6, 7.6]))
+    logic = rect(7, 7, center: [0, -9.5], corner: 0.3)
+  }
+  chips = extrude(chip_plan, 1)
+  sketch pad_plan on board.top { pads = repeat(rect(3, 3.4), at: [[-16, 7], [-16, 2.4], [-16, -2.2], [16, 7], [16, 2.4], [16, -2.2]]) }
+  pads = extrude(pad_plan, 0.4)
+  sketch power_plan on board.top { pads = rect(4.6, 4, center: [-4, 15.6]) + rect(4.6, 4, center: [4, 15.6]) }
+  power = extrude(power_plan, 0.8)
+  sketch plug_plan on board.top { plugs = rect(7.2, 3.6, center: [-4.8, -15.6]) + rect(6.2, 3.6, center: [4.8, -15.6]) }
+  plugs = extrude(plug_plan, 2.8)
+  sketch under_plan on board.bottom { chip = rect(14, 14, corner: 0.4) }
+  under = extrude(under_plan, 1.6)
+  color chips "#4b4f56"
+  color pads "#e3b04b"
+  color power "#e3b04b"
+  color plugs "#ece8dc"
+  color under "#4b4f56"
+  frame screw_seats = place(board.top, at: grid(center: [0, 0], count: [2, 2], step: [25.5, 25.5]))
+  frame holes = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

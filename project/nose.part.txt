@@ -1,0 +1,67 @@
+partdown 2
+part "Nose cone" {
+  material "PETG"
+  color "#5d6269"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param d: length = 88 in 86..94 "Base diameter"
+  param long: length = 200 in 140..230 "Length before the tip is rounded"
+  param wall: length = 1.2 in 1.2..3 "Wall"
+  param tip_r: length = 5 in 4..12 "Radius where the round tip starts"
+  param rod_d: length = 6 in 5..8 "Carbon tube diameter"
+  param rod_circle: length = 78 in 76..79 "Body rod circle"
+  param bay_w: length = 35.4 in 33..38 "Battery bay width"
+  param bay_d: length = 28 in 24..30 "Battery bay depth"
+
+  // A tangent ogive: one big arc that leaves the base upright, closed by a small ball.
+  let base_r = d / 2
+  let big = (base_r * base_r + long * long) / (2 * base_r)
+  let zt = sqrt(big * big - (tip_r + big - base_r) * (tip_r + big - base_r))
+  let ball = tip_r * big / (tip_r + big - base_r)
+  let zc = zt - ball * zt / big
+  let c45 = sqrt(0.5)
+  let rr = rod_circle / 2
+  let ox = bay_w / 2 + 2.4
+  let oy = bay_d / 2 + 2.4
+  sketch side on xz {
+    half = path([0, 0], line([base_r, 0]), arc([tip_r, zt], center: [base_r - big, 0], way: ccw), arc([0, zc + ball], center: [0, zc], way: ccw))
+  }
+  cone = revolve(side, axis: y)
+  hollow = shell(open: cone.bottom, wall: wall)
+
+  // Deck with the sockets for the rod tips; it caps the battery frame.
+  sketch deck_plan on xy {
+    outer = circle(d: d - 1)
+    inner = circle(d: d - 11)
+    spoke = slot(from: [-rr * c45, -rr * c45], to: [rr * c45, rr * c45], width: 6.5)
+    pad = rect(2 * ox + 4, 2 * oy + 4, corner: 3)
+    window = rect(2 * ox - 9, 2 * oy - 9, corner: 3)
+    outline = round(outer - inner + spoke + turn(spoke, 90 deg) + pad, 1.5) - window
+  }
+  deck = extrude(deck_plan, 4)
+  sketch socket_plan on xy { socket = spin(circle(d: rod_d + 6, center: [c45 * rr, c45 * rr]), count: 4) & circle(d: d - 1) }
+  sockets = extrude(socket_plan, 19)
+  rod_holes = hole(deck.bottom, at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg), d: rod_d + 0.3, depth: 16)
+
+  // Groove that keys the battery frame's three walls.
+  sketch key_plan on xy(2) {
+    tray = rect(2 * ox + 0.6, oy + 10.6, center: [0, (oy - 10) / 2], corner: [0, 0, 2, 2])
+    bay = rect(bay_w - 0.6, bay_d / 2 + 24, center: [0, (bay_d / 2 - 24.6) / 2])
+    outline = tray - bay
+  }
+  key = cut(key_plan, depth: 2.5)
+
+  // Four M3 screws pass through the wall and the rod tips; taking them out frees the whole body.
+  frame pin_axis = place(origin: [c45 * base_r, c45 * base_r, 8], z: [c45, c45, 0], x: [0, 0, 1])
+  sketch pin_plan on pin_axis { pin = circle(d: 2.7) }
+  pin = cut(pin_plan, depth: 13)
+  pins = spin(pin, count: 4, about: z)
+  sketch pin_clear_plan on pin_axis { pin = circle(d: 3.2) }
+  pin_clear = cut(pin_clear_plan, depth: 5)
+  pins_clear = spin(pin_clear, count: 4, about: z)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_heads = spin(place(origin: [c45 * base_r, c45 * base_r, 8], z: [c45, c45, 0], x: [0, 0, 1]), count: 4, about: z)
+  frame print_bed = place(deck.bottom, at: [0, 0])
+}

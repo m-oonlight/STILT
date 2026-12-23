@@ -1,0 +1,15 @@
+partdown 2
+part "Lock nut" {
+  material "304 stainless"
+  color "#aeb4bb"
+  bought
+  designation "M3 nylon lock nut"
+  param across: length = 5.5 "Across the flats"
+  param tall: length = 4 in 2.4..4 "Height"
+  param bore: length = 3 "Thread"
+  sketch nut_plan on xy { nut = ngon(6, across: across) - circle(d: bore) }
+  nut = extrude(nut_plan, tall)
+  sketch collar_plan on xz { cutter = polygon([[2.75, tall], [3.4, tall], [3.4, tall - 1.2]]) }
+  collar = cut(collar_plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

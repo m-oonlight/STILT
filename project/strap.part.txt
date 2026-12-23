@@ -1,0 +1,16 @@
+partdown 2
+part "Battery strap" {
+  material "Nylon webbing" (density: 0.0007 g/mm3)
+  color "#ff7a1a"
+  bought
+  designation "Hook-and-loop battery strap, 20 x 250 mm"
+  param inner_w: length = 40.4 "Around the frame, width"
+  param inner_d: length = 29.2 "Around the frame, depth"
+  param wide: length = 20 in 15..25 "Strap width"
+  param t: length = 1.6 "Thickness"
+  sketch loop_plan on xy { loop = rect(inner_w + 2 * t, inner_d + 2 * t, corner: 3) - rect(inner_w, inner_d, corner: 1.6) }
+  loop = extrude(loop_plan, wide)
+  sketch buckle_plan on xz(inner_d / 2 + t) { tab = rect(24, wide - 1, center: [4, wide / 2], corner: 2) }
+  tab = extrude(buckle_plan, 1.4)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
