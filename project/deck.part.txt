@@ -1,0 +1,118 @@
+partdown 2
+part "Battery deck" {
+  material "PETG"
+  color "#727882"
+  made by print(walls: 4, infill: 35)
+  or made by print(process: "SLS"), material "PA12"
+
+  param d: length = 76 in 75..84 "Body diameter"
+  param rod_circle: length = 54 in 53..56 "Body rod circle"
+  param tube_d: length = 6 in 5..6.4 "Carbon tube diameter"
+  param plate_t: length = 2.4 in 2..4 "Plate thickness"
+  param rib_t: length = 5.4 in 4.5..8 "Rib height"
+  param rim_h: length = 10.6 in 10..14 "Height inside the nose"
+  param board_z: length = 9 in 8.5..30 "Circuit board below the top"
+  param board_w: length = 58 in 56..62 "Circuit board width"
+  param screw_x: length = 26 in 25..28 "Board screws from the middle"
+  param pack_w: length = 26.5 in 18..30 "Battery thickness, side to side"
+  param pack_d: length = 34 in 28..36 "Battery width, front to back"
+
+  // Origin in the middle of the top face. It prints upside down, on that face, without supports.
+  let c45 = sqrt(0.5)
+  let rr = rod_circle / 2
+  let q = rr * c45
+  let inside = d / 2 - 1.4
+  let hw = pack_w / 2 - 2.05
+  let back = pack_d / 2 - 2.05
+  sketch plate_plan on xy { disc = circle(d: d) }
+  plate = extrude(plate_plan, plate_t, down: true)
+
+  // Clamps for the four body rods, each closed by one screw.
+  sketch clamp_plan on xy {
+    boss = circle(d: tube_d + 5.8, center: [q, q])
+    ear = turn(rect(12, 11, center: [rr + 6, 0]), 45 deg)
+    outline = (boss + ear) & circle(d: d)
+  }
+  clamp = extrude(clamp_plan, 15.5, down: true)
+  clamps = spin(clamp, count: 4, about: z)
+
+  // Lugs that grip the upper corners of the circuit board, and beside them the blocks for the two nose screws.
+  let far = board_w / 2 + 1.4
+  sketch lug_plan on xy { lugs = rect(9.4, 11.4, center: [far - 4.7, 0]) + rect(9.4, 11.4, center: [4.7 - far, 0]) }
+  lugs = extrude(lug_plan, board_z + 9.4, down: true)
+  sketch block_plan on xy { block = rect(12, 10, center: [d / 2 - 5, 0]) & circle(d: d) }
+  block = extrude(block_plan, rim_h + 1.6, down: true)
+  other_block = spin(block, count: 2, about: z)
+
+  // Ribs: around the opening, across the front and back where the safety cord pulls, and along both sides.
+  sketch rib_plan on xy {
+    around = rect(2 * hw + 6, pack_d + 4, center: [0, 0])
+    front_bar = rect(2 * q, 9, center: [0, -29.8])
+    back_bar = rect(2 * q, 10, center: [0, 26])
+    sides = rect(4, 2 * q, center: [q + 2.4, 0]) + rect(4, 2 * q, center: [-q - 2.4, 0])
+    outline = around + front_bar + back_bar + sides
+  }
+  ribs = extrude(rib_plan, rib_t, down: true)
+  // Two small feet at the front and back, so that the nose rests on eight places.
+  sketch foot_plan on xy { feet = (rect(12, 4, center: [0, d / 2 - 2]) + rect(12, 4, center: [0, 2 - d / 2])) & circle(d: d) }
+  feet = extrude(foot_plan, rim_h + 1.6, down: true)
+  // Step for the nose: its skirt slides over the part above and rests on this slope.
+  sketch step_half on xz { step = polygon([[inside, 1], [d / 2 + 3, 1], [d / 2 + 3, -rim_h - 3.4], [inside, 1 - rim_h]]) }
+  step = cut(step_half, axis: y)
+
+  // Opening under the battery. The front of it is the way out for the battery's plug.
+  sketch opening_plan on xy { opening = rect(2 * hw, back + 25, center: [0, (back - 25) / 2]) }
+  opening = cut(opening_plan)
+  // The battery's soft edges settle into this slope, so it can't slide sideways.
+  seat_slope = chamfer(edges(plate.top, opening.wall(left) + opening.wall(right) + opening.wall(top)), 2.4)
+  // Slots for the battery strap, and holes for the safety cord.
+  sketch strap_plan on xy { slots = rect(3.3, 21.5, center: [hw + 4.65, 1.5], corner: 0.8) + rect(3.3, 21.5, center: [-hw - 4.65, 1.5], corner: 0.8) }
+  strap_slots = cut(strap_plan)
+  sketch cord_plan on xy { holes = circle(d: 4.6, center: [0, 26]) + circle(d: 4.6, center: [0, -29.8]) }
+  cord_holes = cut(cord_plan)
+
+  // Rod bores, slits, clamp screws and their nuts.
+  rod_holes = hole(plate.top, at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg), d: tube_d + 0.2)
+  let pr = rr + 6
+  let pz = -10
+  frame diag = place(origin: [0, 0, 0], z: [c45, -c45, 0], x: [c45, c45, 0])
+  sketch slit_plan on diag { slit = rect(14, 15, center: [-rr - 7, -plate_t - 7.5]) }
+  slit = cut(slit_plan, depth: 1.5, both: true)
+  slits = spin(slit, count: 4, about: z)
+  sketch hole_plan on diag { screw = circle(d: 3.3, center: [-pr, pz]) }
+  screw_hole = cut(hole_plan, depth: 30, both: true)
+  screw_holes = spin(screw_hole, count: 4, about: z)
+  frame nut_side = place(origin: [c45 * (pr - 9), c45 * (pr + 9), pz], z: [-c45, c45, 0], x: [0, 0, 1])
+  sketch nut_plan on nut_side { nut = ngon(6, across: 5.7) }
+  nut_trap = cut(nut_plan, depth: 4.9)
+  nut_traps = spin(nut_trap, count: 4, about: z)
+
+  // Slot and screws for the circuit board.
+  sketch slot_plan on yz(far + 0.6) { slot = rect(1.75, 12, center: [0, -board_z - 6]) }
+  board_slot = cut(slot_plan, depth: 2 * far + 1.2)
+  sketch board_screw_plan on xz { screws = circle(d: 3.3, center: [screw_x, -board_z - 4.75]) + circle(d: 3.3, center: [-screw_x, -board_z - 4.75]) }
+  board_screws = cut(board_screw_plan)
+  sketch board_nut_plan on xz(-4.3) { nuts = move(ngon(6, across: 5.7), [screw_x, -board_z - 4.75]) + move(ngon(6, across: 5.7), [-screw_x, -board_z - 4.75]) }
+  board_nuts = cut(board_nut_plan, depth: 4)
+
+  // Nose screws come in from the sides. Their nuts drop into slots from below.
+  let nz = 6.4 - rim_h
+  sketch side_plan on yz(d / 2) { screw = circle(d: 3.3, center: [0, nz]) }
+  side_hole = cut(side_plan, depth: 11)
+  other_hole = spin(side_hole, count: 2, about: z)
+  sketch side_nut_plan on xy(nz + 3.4) { nuts = rect(2.7, 5.7, center: [32.6, 0]) + rect(2.7, 5.7, center: [-32.6, 0]) }
+  side_nuts = cut(side_nut_plan, depth: 14)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Upper edge of the circuit board, its front face toward the front.
+  frame board = place(origin: [0, 0.8, -board_z - 0.2], z: [0, -1, 0], x: [1, 0, 0])
+  frame board_heads = place(lugs.front, at: [[screw_x, -board_z - 4.95], [-screw_x, -board_z - 4.95]])
+  frame board_nut_seats = place(board_nuts.start, at: [[-screw_x, -board_z - 4.95], [screw_x, -board_z - 4.95]])
+  frame clamp_heads = spin(place(origin: [c45 * (pr + 5.5), c45 * (pr - 5.5), pz], z: [c45, -c45, 0], x: [0, 0, 1]), count: 4, about: z)
+  frame clamp_nuts = spin(place(origin: [c45 * (pr - 4.1), c45 * (pr + 4.1), pz], z: [-c45, c45, 0], x: [0, 0, 1]), count: 4, about: z)
+  frame nose_seat = place(origin: [0, 0, 0.05 - rim_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame nose_nuts = spin(place(origin: [33.9, 0, nz], z: [-1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
+  frame pack = place(origin: [0, 0, -1.2], z: [0, 0, 1], x: [0, 1, 0])
+  frame strap = place(origin: [0, -8.5, 34.2], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

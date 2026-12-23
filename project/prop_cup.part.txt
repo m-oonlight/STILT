@@ -1,0 +1,24 @@
+partdown 2
+part "Propeller cup" {
+  material "Aluminum" (density: 0.0027 g/mm3)
+  color "#c9ced4"
+  bought
+  mass 6 g
+  designation ""
+  // rough: read from photos. It bolts the first propeller to the motor's front face.
+  // Origin on the motor's front face, z away from the motor.
+  sketch wall_plan on xy { wall = circle(d: 31.5) - circle(d: 29) }
+  wall = extrude(wall_plan, 13.2)
+  sketch face_plan on xy(10.8) { face = circle(d: 31.5) - circle(d: 15) }
+  face = extrude(face_plan, 2.4)
+  // Two windows for the blades.
+  sketch window_plan on yz { window = rect(17, 13, center: [0, 5.6], corner: 1) }
+  windows = cut(window_plan)
+  screw_holes = hole(face.top, at: ring(center: [0, 0], d: 21, count: 6, start: 0 deg), d: 2.1, depth: 2.4)
+  sketch heads_plan on xy(13.2) { heads = circle(d: 3.6, center: [0, 10.5]) + circle(d: 3.6, center: [0, -10.5]) }
+  heads = extrude(heads_plan, 1.6)
+  color heads "#5a5f67"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // It turns with the first propeller, whose middle lies here.
+  frame prop = place(origin: [0, 0, 6], z: [0, 0, -1], x: [1, 0, 0])
+}

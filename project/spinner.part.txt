@@ -1,0 +1,28 @@
+partdown 2
+part "Spinner with collet" {
+  material "Aluminum" (density: 0.0027 g/mm3)
+  color "#c9ced4"
+  bought
+  mass 14 g
+  designation ""
+  // rough: read from photos. Backplate, collet, nut and cover, which hold the second propeller on the thin shaft.
+  // Origin on the motor's front face, z away from the motor.
+  sketch plate_plan on xy(15.4) { plate = circle(d: 31.5) - circle(d: 3) }
+  plate = extrude(plate_plan, 4.4)
+  sketch cover_half on xz {
+    outer = path([0, 19.6], line([15.6, 19.6]), arc([2.6, 41.6], radius: 27, way: ccw), line([0, 41.6]))
+    inner = path([0, 19], line([14.4, 19]), arc([2.4, 40], radius: 26, way: ccw), line([0, 40]))
+    cover = outer - inner
+  }
+  cover = revolve(cover_half, axis: y)
+  sketch slot_plan on yz { slot = rect(17, 13, center: [0, 24]) }
+  slots = cut(slot_plan)
+  sketch collet_plan on xy(15.4) { collet = circle(d: 6.8) - circle(d: 3) }
+  collet = extrude(collet_plan, 18)
+  sketch tip_plan on xy(41) { tip = circle(d: 3.6) }
+  tip = extrude(tip_plan, 1.8)
+  color tip "#5a5f67"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // It turns with the second propeller, whose middle lies here.
+  frame prop = place(origin: [0, 0, 24], z: [0, 0, -1], x: [1, 0, 0])
+}

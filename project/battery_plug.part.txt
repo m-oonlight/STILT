@@ -1,0 +1,24 @@
+partdown 2
+part "Battery plug" {
+  material "Nylon" (density: 0.0013 g/mm3)
+  color "#f2b705"
+  bought
+  mass 8 g
+  designation "XT60 connector pair: one half comes on the battery, one on the flight board's lead"
+  // rough: an XT60 pair as usually sold. The left half is tied to the circuit board; the right half is the battery's own.
+  let shell = formula(s, is: polygon([[-8, 0], [8, 0], [8, 5.6], [5.4, 8.1], [-5.4, 8.1], [-8, 5.6]], corner: 0.7))
+  sketch fixed_plan on yz(-16) { half = shell(1) }
+  fixed_half = extrude(fixed_plan, 15.7)
+  sketch free_plan on yz(0.3) { half = shell(1) }
+  free_half = extrude(free_plan, 15.7)
+  sketch neck_plan on yz(-2) { neck = rect(12, 5.6, center: [0, 4]) }
+  neck = extrude(neck_plan, 4)
+  // Solder ends under their sleeves, where the thick wires begin.
+  sketch end_plan on yz(-24) { ends = circle(d: 5, center: [-3.6, 4]) + circle(d: 5, center: [3.6, 4]) }
+  left_ends = extrude(end_plan, 9)
+  sketch end_plan_b on yz(15) { ends = circle(d: 5, center: [-3.6, 4]) + circle(d: 5, center: [3.6, 4]) }
+  right_ends = extrude(end_plan_b, 9)
+  color left_ends "#5a5f67"
+  color right_ends "#5a5f67"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

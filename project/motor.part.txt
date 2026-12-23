@@ -1,52 +1,55 @@
 partdown 2
 part "Contra-rotating motor" {
   material "Aluminum" (density: 0.0036 g/mm3)
-  color "#54585f"
+  color "#d8402f"
   bought
-  mass 164 g
-  designation "Himax CR2816-1100 contra-rotating motor, 27.8 x 65 mm"
-  // rough: diameter, length, shafts and the 43 mm hole circle are published; the mount's place and the shaft lengths are judged from photos.
-  sketch cross_plan on xy(-4) {
-    bar = slot(from: [-15.2, -15.2], to: [15.2, 15.2], width: 9)
+  mass 170 g
+  designation "CRM2413A contra-rotating motor, 1300 KV, 31 x 76 mm"
+  // rough: lengths and diameters are from the maker's drawing; the ring's four screw holes are judged from photos.
+  param hole_circle: length = 37 in 32..41 "Mounting ring screw circle"
+
+  // Only the red ring, the four posts and the middle flange stand still. Both silver halves spin.
+  sketch ring_plan on xy(-3) { ring = circle(d: 43) - circle(d: 31.5) }
+  ring = extrude(ring_plan, 3)
+  sketch post_plan on xy(-32.2) { posts = spin(circle(d: 5, center: [18.5, 0]), count: 4) }
+  posts = extrude(post_plan, 29.4)
+  sketch ear_plan on xy(-34.5) {
     disc = circle(d: 30)
-    outline = disc + bar + turn(bar, 90 deg)
+    ears = spin(slot(from: [13, 0], to: [18.5, 0], width: 7, end_width: 7), count: 4)
+    outline = disc + ears
   }
-  cross = extrude(cross_plan, 4)
-  sketch upper_half on xz {
-    half = polygon([[0, 1.5], [13.9, 1.5], [13.9, 30.5], [0, 30.5]], corner: [0, 0.6, 1.4, 0])
-  }
-  upper = revolve(upper_half, axis: y)
-  sketch lower_half on xz {
-    half = polygon([[0, -5.5], [13.9, -5.5], [13.9, -34.5], [0, -34.5]], corner: [0, 0.6, 1.4, 0])
-  }
-  lower = revolve(lower_half, axis: y)
-  sketch core_plan on xy(-6) { core = circle(d: 24) }
+  ears = extrude(ear_plan, 2.5)
+  sketch flange_plan on xy(-36) { flange = circle(d: 31) }
+  flange = extrude(flange_plan, 5.4)
+  sketch head_plan on xy(-37.4) { heads = spin(circle(d: 5.4, center: [18.5, 0]), count: 4) }
+  heads = extrude(head_plan, 3)
+
+  // Rear half, nearest the ring: silver magnet ring, red cap.
+  sketch rear_half on xz { half = rect(15.1, 16.4, center: [7.55, -22.1]) }
+  rear = revolve(rear_half, axis: y)
+  sketch rear_cap_half on xz { half = polygon([[0, -14.2], [15.5, -14.2], [15.5, -12.4], [12, -12.4], [11.4, -9], [12.2, -9], [12.2, -8.25], [0, -8.25]]) }
+  rear_cap = revolve(rear_cap_half, axis: y)
+  // Front half, with the bevelled face that carries the first propeller.
+  sketch front_half on xz { half = rect(15.1, 16.6, center: [7.55, -44.6]) }
+  front = revolve(front_half, axis: y)
+  sketch front_cap_half on xz { half = polygon([[0, -52.4], [15.5, -52.4], [15.5, -53.8], [13.1, -56.75], [3.5, -56.75], [3.5, -60.6], [0, -60.6]]) }
+  front_cap = revolve(front_cap_half, axis: y)
+  sketch shaft_half on xz { half = polygon([[0, -60], [3.45, -60], [3.45, -65.6], [1.5, -65.6], [1.5, -84], [0, -84]]) }
+  shafts = revolve(shaft_half, axis: y)
+  sketch core_plan on xy(-37) { core = circle(d: 26) }
   core = extrude(core_plan, 8)
-  sketch band_half on xz {
-    top_band = rect(1.2, 5, center: [13.6, 27.5])
-    low_band = rect(1.2, 5, center: [13.6, -31.5])
-  }
-  bands = revolve(band_half, axis: y)
-  sketch outer_shaft_plan on lower.bottom { shaft = circle(d: 9.5) }
-  outer_shaft = extrude(outer_shaft_plan, 14)
-  sketch collar_plan on lower.bottom { collar = circle(d: 12.5) }
-  collar = extrude(collar_plan, 2)
-  sketch inner_plan on outer_shaft.end { shaft = circle(d: 4) }
-  inner_shaft = extrude(inner_plan, 21)
-  sketch plate_plan on xy(-52) { plate = circle(d: 14) }
-  plate = extrude(plate_plan, 2.4, down: true)
-  sketch nut_half on xz { half = path([0, -64.6], line([5.2, -64.6]), line([5.2, -67.6]), arc([0, -72.4], radius: 6, way: cw)) }
-  nut = revolve(nut_half, axis: y)
-  screw_holes = hole(cross.top, at: ring(center: [0, 0], d: 43, count: 4, start: 45 deg), d: 3.5)
-  color bands "#2f86d6"
-  color outer_shaft "#c4c9cf"
-  color collar "#2f86d6"
-  color inner_shaft "#c4c9cf"
-  color plate "#c4c9cf"
-  color nut "#c4c9cf"
-  color cross "#8e949c"
+  // Shallow grooves of the two silver magnet rings.
+  sketch groove_half on xz { grooves = repeat(rect(0.8, 0.9, center: [15.2, 0]), at: row(from: [0, -15.8], to: [0, -28.4], count: 8)) + repeat(rect(0.8, 0.9, center: [15.2, 0]), at: row(from: [0, -38.2], to: [0, -50.8], count: 8)) }
+  grooves = cut(groove_half, axis: y)
+
+  mount_holes = hole(ring.end, at: ring(center: [0, 0], d: hole_circle, count: 4, start: 45 deg), d: 3.2, depth: 3)
+  color rear "#c9ced4"
+  color front "#c9ced4"
+  color shafts "#c9ced4"
+  color heads "#5a5f67"
   frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame screw_seats = axis(screw_holes, at: cross.bottom)
-  frame upper_prop = place(origin: [0, 0, -42.5], z: [0, 0, 1], x: [1, 0, 0])
-  frame lower_prop = place(origin: [0, 0, -59.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame ring_heads = spin(place(origin: [hole_circle / 2 * sqrt(0.5), hole_circle / 2 * sqrt(0.5), -3], z: [0, 0, -1], x: [sqrt(0.5), sqrt(0.5), 0]), count: 4, about: z)
+  frame upper_prop = place(origin: [0, 0, -62.75], z: [0, 0, 1], x: [1, 0, 0])
+  frame lower_prop = place(origin: [0, 0, -80.75], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup = place(origin: [0, 0, -56.75], z: [0, 0, -1], x: [1, 0, 0])
 }

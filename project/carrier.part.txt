@@ -1,0 +1,57 @@
+partdown 2
+part "Circuit board" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#565b62"
+  bought
+  designation "Custom circuit board, 58 x 100 x 1.6 mm, 2 layers"
+  // rough: outline, holes and slots are real; the small parts on it are stand-ins until the circuit is drawn.
+  // Front is +z here. In the rocket it faces the front, with the power parts; the two boards plug in on the back.
+  param w: length = 58 in 56..62 "Width"
+  param h: length = 100 in 96..100 "Height"
+  param t: length = 1.6 "Thickness"
+  param corner_x: length = 26 in 25..28 "Corner holes from the middle"
+  param corner_y: length = 4.75 "Corner holes from the edge"
+  param fc_y: length = 21 in 20..24 "Flight board height"
+  param fc_holes: length = 25.5 in 20..30.5 "Flight board hole spacing"
+  param radio_y: length = 69.5 in 69..72 "ESP32 height"
+  param plug_y: length = 84 in 83..86 "Battery plug height"
+  param fuse_y: length = 59.4 in 59..60 "Fuse height"
+
+  sketch board_plan on xy {
+    board = rect(w, h, center: [0, h / 2], corner: 2)
+    corners = repeat(circle(d: 3.3), at: [[-corner_x, corner_y], [corner_x, corner_y], [-corner_x, h - corner_y], [corner_x, h - corner_y]])
+    flight = repeat(circle(d: 3.3), at: grid(center: [0, fc_y], count: [2, 2], step: [fc_holes, fc_holes]))
+    ties = repeat(rect(3.4, 1.8, corner: 0.6), at: [[-9.3, plug_y - 9.4], [-9.3, plug_y + 9.4], [-5.5, fuse_y - 12.4], [5.5, fuse_y - 12.4], [-5.5, fuse_y + 12.4], [5.5, fuse_y + 12.4]])
+    // Way for the two thick battery wires to the flight board on the back.
+    wires = slot(from: [-5, fc_y + 21.4], to: [5, fc_y + 21.4], width: 5.2)
+    outline = board - corners - flight - ties - wires
+  }
+  board = extrude(board_plan, t)
+
+  // Back: two sockets for the ESP32.
+  sketch socket_plan on board.bottom { rows = rect(2.5, 48.4, center: [12.4, -radio_y]) + rect(2.5, 48.4, center: [-12.4, -radio_y]) }
+  sockets = extrude(socket_plan, 8.5)
+  // Front: 7.2 V supply for the servos, and the two servo plugs.
+  sketch coil_plan on board.top { coil = rect(8, 8, center: [0, 24], corner: 1.4) }
+  coil = extrude(coil_plan, 4)
+  sketch chip_plan on board.top { chips = rect(4, 5, center: [0, 14.5], corner: 0.3) + repeat(rect(3.2, 1.8), at: [[-6.4, 27], [-6.4, 23.6], [-6.4, 20.2], [6.4, 27], [6.4, 23.6], [6.4, 20.2]]) }
+  chips = extrude(chip_plan, 1.4)
+  sketch header_plan on board.top { headers = rect(2.6, 7.8, center: [-23.4, 18.4]) + rect(2.6, 7.8, center: [23.4, 18.4]) }
+  headers = extrude(header_plan, 2.6)
+  sketch pin_plan on headers.top { pins = repeat(rect(0.64, 0.64), at: [[-23.4, 15.86], [-23.4, 18.4], [-23.4, 20.94], [23.4, 15.86], [23.4, 18.4], [23.4, 20.94]]) }
+  pins = extrude(pin_plan, 6)
+  color sockets "#5a5f67"
+  color coil "#7d838c"
+  color chips "#6a7078"
+  color headers "#5a5f67"
+  color pins "#e3b04b"
+
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame head = place(origin: [0, h, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame plug_seat = place(origin: [0, plug_y, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame fuse_seat = place(origin: [0, fuse_y, t], z: [0, 0, 1], x: [0, 1, 0])
+  frame radio_seat = place(origin: [0, radio_y, -11], z: [0, 0, -1], x: [-1, 0, 0])
+  frame flight_seat = place(origin: [0, fc_y, -4.8], z: [0, 0, -1], x: [-1, 0, 0])
+  frame flight_heads = place(board.top, at: grid(center: [0, fc_y], count: [2, 2], step: [fc_holes, fc_holes]))
+  frame flight_backs = place(board.bottom, at: grid(center: [0, -fc_y], count: [2, 2], step: [fc_holes, fc_holes]))
+}

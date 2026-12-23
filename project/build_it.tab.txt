@@ -1,4 +1,5 @@
 {
+ "outdated": true,
  "title": "Build it",
  "about": "What to buy, print, cut and assemble",
  "show": "build",

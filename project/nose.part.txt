@@ -5,63 +5,47 @@ part "Nose cone" {
   made by print(walls: 3, infill: 15)
   or made by print(process: "SLS"), material "PA12"
 
-  param d: length = 88 in 86..94 "Base diameter"
-  param long: length = 200 in 140..230 "Length before the tip is rounded"
-  param wall: length = 1.2 in 1.2..3 "Wall"
-  param tip_r: length = 5 in 4..12 "Radius where the round tip starts"
-  param rod_d: length = 6 in 5..8 "Carbon tube diameter"
-  param rod_circle: length = 78 in 76..79 "Body rod circle"
-  param bay_w: length = 35.4 in 33..38 "Battery bay width"
-  param bay_d: length = 28 in 24..30 "Battery bay depth"
+  param d: length = 76 in 75..84 "Base diameter"
+  param long: length = 250 in 200..260 "Length before the tip is rounded"
+  param wall: length = 1.2 in 1.2..2.4 "Wall"
+  param tip_r: length = 6 in 5.5..10 "Radius where the round tip starts"
+  param cord_d: length = 5.5 in 4..6 "Hole for the safety cord"
+  param ring_r: length = 21.6 in 20..27 "Ring that steadies the battery"
+  param ring_z: length = 66 in 40..90 "Height of that ring"
+  param screw_z: length = 6.35 in 5..9 "Nose screws above the base"
 
-  // A tangent ogive: one big arc that leaves the base upright, closed by a small ball.
+  // A tangent ogive: one big arc that leaves the base upright, closed by a round tip with a hole for the safety cord.
   let base_r = d / 2
   let big = (base_r * base_r + long * long) / (2 * base_r)
-  let zt = sqrt(big * big - (tip_r + big - base_r) * (tip_r + big - base_r))
-  let ball = tip_r * big / (tip_r + big - base_r)
+  let axis_x = base_r - big
+  let zt = sqrt(big * big - (tip_r - axis_x) * (tip_r - axis_x))
+  let ball = tip_r * big / (tip_r - axis_x)
   let zc = zt - ball * zt / big
-  let c45 = sqrt(0.5)
-  let rr = rod_circle / 2
-  let ox = bay_w / 2 + 2.4
-  let oy = bay_d / 2 + 2.4
+  let hr = cord_d / 2
+  let inner = formula(z, is: sqrt((big - wall) * (big - wall) - z * z) + axis_x)
+  let zf = zt - 24
   sketch side on xz {
-    half = path([0, 0], line([base_r, 0]), arc([tip_r, zt], center: [base_r - big, 0], way: ccw), arc([0, zc + ball], center: [0, zc], way: ccw))
+    half = path([base_r - wall, 0.8], line([base_r - 0.4, 0]), line([base_r, 0]), arc([tip_r, zt], center: [axis_x, 0], way: ccw), arc([hr, zc + sqrt(ball * ball - hr * hr)], center: [0, zc], way: ccw), line([hr, zf + inner(zf) - hr]), line([inner(zf), zf]), arc([base_r - wall, 0.8], center: [axis_x, 0], way: cw))
   }
   cone = revolve(side, axis: y)
-  hollow = shell(open: cone.bottom, wall: wall)
 
-  // Deck with the sockets for the rod tips; it caps the battery frame.
-  sketch deck_plan on xy {
-    outer = circle(d: d - 1)
-    inner = circle(d: d - 11)
-    spoke = slot(from: [-rr * c45, -rr * c45], to: [rr * c45, rr * c45], width: 6.5)
-    pad = rect(2 * ox + 4, 2 * oy + 4, corner: 3)
-    window = rect(2 * ox - 9, 2 * oy - 9, corner: 3)
-    outline = round(outer - inner + spoke + turn(spoke, 90 deg) + pad, 1.5) - window
+  // Funnel inside that slips over the battery and keeps its top from swinging. It leans 45 degrees, so it prints without supports.
+  let zr = ring_z - (inner(ring_z) - ring_r)
+  sketch ring_half on xz {
+    ring = polygon([[inner(zr) + 0.6, zr - 0.6], [ring_r, zr + inner(zr) - ring_r], [ring_r, zr + inner(zr) - ring_r + 1.7], [inner(zr) + 0.4, zr + 1.3]])
   }
-  deck = extrude(deck_plan, 4)
-  sketch socket_plan on xy { socket = spin(circle(d: rod_d + 6, center: [c45 * rr, c45 * rr]), count: 4) & circle(d: d - 1) }
-  sockets = extrude(socket_plan, 19)
-  rod_holes = hole(deck.bottom, at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg), d: rod_d + 0.3, depth: 16)
+  ring = revolve(ring_half, axis: y)
 
-  // Groove that keys the battery frame's three walls.
-  sketch key_plan on xy(2) {
-    tray = rect(2 * ox + 0.6, oy + 10.6, center: [0, (oy - 10) / 2], corner: [0, 0, 2, 2])
-    bay = rect(bay_w - 0.6, bay_d / 2 + 24, center: [0, (bay_d / 2 - 24.6) / 2])
-    outline = tray - bay
+  // Hooked slots: drop the nose over the two loose screws, twist it, and tighten them.
+  sketch hook_plan on yz(base_r + 1) {
+    level = slot(from: [0, screw_z], to: [9, screw_z], width: 3.5)
+    entry = rect(3.5, screw_z + 1, center: [9, (screw_z - 1) / 2])
+    hook = level + entry
   }
-  key = cut(key_plan, depth: 2.5)
-
-  // Four M3 screws pass through the wall and the rod tips; taking them out frees the whole body.
-  frame pin_axis = place(origin: [c45 * base_r, c45 * base_r, 8], z: [c45, c45, 0], x: [0, 0, 1])
-  sketch pin_plan on pin_axis { pin = circle(d: 2.7) }
-  pin = cut(pin_plan, depth: 13)
-  pins = spin(pin, count: 4, about: z)
-  sketch pin_clear_plan on pin_axis { pin = circle(d: 3.2) }
-  pin_clear = cut(pin_clear_plan, depth: 5)
-  pins_clear = spin(pin_clear, count: 4, about: z)
+  hook = cut(hook_plan, depth: 8)
+  other_hook = spin(hook, count: 2, about: z)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame pin_heads = spin(place(origin: [c45 * base_r, c45 * base_r, 8], z: [c45, c45, 0], x: [0, 0, 1]), count: 4, about: z)
-  frame print_bed = place(deck.bottom, at: [0, 0])
+  frame screw_heads = spin(place(origin: [base_r, 0, screw_z], z: [1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }
