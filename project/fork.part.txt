@@ -9,7 +9,7 @@ part "Motor fork" {
   param arm_t: length = 5.5 in 5..8 "Arm thickness"
   param seat: length = 21.5 in 21..30 "From tilt axis to motor ring"
   param plate_t: length = 6 in 5.6..8 "Plate thickness"
-  param stop_h: length = 18.6 in 17..20 "Arm top above the tilt axis"
+  param stop_h: length = 18.1 in 17..19 "Arm top above the tilt axis"
   param ring_from: length = 33 in 28..40 "Smallest motor screw circle"
   param ring_to: length = 41 in 30..42 "Largest motor screw circle"
 
@@ -24,7 +24,7 @@ part "Motor fork" {
   }
   plate = extrude(plate_plan, plate_t)
 
-  // Arms, wide where the load turns the corner. Their flat tops are half of the tilt stop.
+  // Arms, wide where the load turns the corner. Their tops move between the walls under the gimbal block's wing, which stop the tilt.
   sketch arm_plan on yz {
     arm = polygon([[9, stop_h], [12.2, 0], [11.5, -seat], [-11.5, -seat], [-12.2, 0], [-9, stop_h]], corner: [1, 16, 0, 0, 16, 1])
   }
@@ -35,7 +35,7 @@ part "Motor fork" {
 
   // Hollow in the middle, around a small bearing seat.
   sketch hollow_plan on xy(-seat + plate_t) {
-    dish = circle(d: 26) - circle(d: 15)
+    dish = circle(d: 24.2) - circle(d: 15)
     cross = turn(slot(from: [-14, 0], to: [14, 0], width: 5), 45 deg) + turn(slot(from: [-14, 0], to: [14, 0], width: 5), -45 deg)
     outline = dish - cross
   }
@@ -59,8 +59,8 @@ part "Motor fork" {
   rest_seat = cut(rest_plan, depth: 3.1)
   rest_hole = hole(plate.end, at: [0, 0], d: 7.4, depth: plate_t + 1)
 
-  // Right arm: the servo's horn screws on from outside. Slots take any hole circle from 11 to 17.
-  sketch horn_plan on right_arm.end { slots = spin(slot(from: [5.5, 0], to: [8.5, 0], width: 2.3), count: 4) + circle(d: 7.4) }
+  // Right arm: the servo's horn screws on from outside. Slots take any hole circle from 12 to 17.
+  sketch horn_plan on right_arm.end { slots = spin(slot(from: [6, 0], to: [8.5, 0], width: 2.3), count: 4) + circle(d: 7.4) }
   horn_slots = cut(horn_plan, depth: arm_t + 1)
 
   // Left arm: a flanged bearing from inside, its screw from outside.

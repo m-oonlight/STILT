@@ -7,14 +7,14 @@ part "Balance collar" {
 
   param rod_circle: length = 54 in 53..56 "Body rod circle"
   param tube_d: length = 6 in 5..6.4 "Carbon tube diameter"
-  param first_hole: length = 6.4 in 6..14 "Lowest test tube hole"
+  param first_hole: length = 10.4 in 6..14 "Lowest test tube hole"
   param step: length = 8 in 7.5..10 "Distance between test tube holes"
-  param board_z: length = 20.4 in 20..40 "Lower edge of the circuit board"
+  param board_z: length = 24.4 in 20..40 "Lower edge of the circuit board"
   param board_w: length = 58 in 56..62 "Circuit board width"
   param screw_x: length = 26 in 25..28 "Board screws from the middle"
 
   let q = rod_circle / 2 * sqrt(0.5)
-  let wall = 3.4
+  let wall = 2.4
   let hole = tube_d + 0.3
   let top = board_z - 0.6
   // Sleeves around the four body rods. They stand on the leg hub.
@@ -29,7 +29,7 @@ part "Balance collar" {
 
   // Lugs that grip the lower corners of the circuit board, sloped below so that they print without supports.
   let far = board_w / 2 + 1.4
-  let lug = formula(s, is: polygon([[s * (q - 1.6), board_z - far + q - 1.6], [s * far, board_z - 0.4], [s * far, board_z + 9.4], [s * (q + 3), board_z + 9.4], [s * (q - 1.6), board_z + 4.8]]))
+  let lug = formula(s, is: polygon([[s * (q - 1.2), board_z - far + q - 2], [s * far, board_z - 1.2], [s * far, board_z + 9.4], [s * (q + 3), board_z + 9.4], [s * (q - 0.2), board_z + 6.2], [s * (q - 0.2), board_z + 2], [s * (q - 1.2), board_z + 1]]))
   sketch lug_plan on xz(-5.7) { lugs = lug(1) + lug(-1) }
   lugs = extrude(lug_plan, 11.4)
   sketch slot_plan on yz { slot = rect(1.75, 12, center: [0, board_z + 6]) }

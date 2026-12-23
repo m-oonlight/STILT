@@ -2,7 +2,7 @@ partdown 2
 part "Gimbal block" {
   material "PETG"
   color "#727882"
-  made by print(walls: 4, infill: 40)
+  made by print(walls: 4, infill: 60)
   or made by print(process: "SLS"), material "PA12"
 
   param servo_l: length = 23.4 in 22..26 "Servo pocket length"
@@ -11,6 +11,7 @@ part "Gimbal block" {
   param span: length = 48 in 47..54 "Gap that the block fills"
   param horn_reach: length = 13 in 11..16 "From servo lug to horn face"
   param top: length = 9 in 8.4..10 "Block top, which is also the tilt stop"
+  param stop: angle = 13.8 in 13.4..16.5 "Tilt where the stops touch"
 
   let face = span / 2 - horn_reach
   let half = servo_w / 2
@@ -18,10 +19,10 @@ part "Gimbal block" {
 
   // Upper half: holds the servo that tilts the motor side to side, output to the front.
   sketch upper_plan on xz(-12) {
-    box = rect(29, half + 11.4, center: [-5.5, top - (half + 11.4) / 2], corner: [0, 0, 2, 2])
+    box = rect(32, half + 11.4, center: [-4, top - (half + 11.4) / 2], corner: [0, 0, 2, 2])
   }
   upper = extrude(upper_plan, 12 + face)
-  sketch upper_lugs on xz(face - 8.6) { plate = rect(34.8, half + 11.4, center: [-5.4, top - (half + 11.4) / 2], corner: [0, 0, 2, 2]) }
+  sketch upper_lugs on xz(face - 8.6) { plate = rect(37.8, half + 11.4, center: [-3.9, top - (half + 11.4) / 2], corner: [0, 0, 2, 2]) }
   upper_flange = extrude(upper_lugs, 8.6)
 
   // Lower half: the same servo turned a quarter, output to the right.
@@ -32,9 +33,60 @@ part "Gimbal block" {
   sketch lower_lugs on yz(face - 8.6) { plate = rect(34.8, 2 * half + 5.8, center: [5.4, -drop], corner: 2) }
   lower_flange = extrude(lower_lugs, 8.6)
 
-  // why: this wing is the tilt stop. It meets the hub above and the fork below at about 12.5 degrees.
-  sketch wing_plan on xy(top - 4.2) { wing = rect(span + 7, 18, corner: 3) }
+  // why: this wing is the tilt stop, just past the 13 degrees that the servos use, so that a failed servo should not swing a propeller into a leg. With both axes on their stops, the blades still need room to bend about 5 mm toward the legs. Side to side, its ends meet the two stubs under the hub. Front to back, the fork's arms meet the four short walls that hang from it.
+  use fork = part("fork.part")
+  let arm_y = 8.157 * cos(stop) + (fork.stop_h - 1) * sin(stop) + 1
+  let arm_z = (fork.stop_h - 1) * cos(stop) - 8.157 * sin(stop) - drop
+  let long = 2 * arm_y + 13
+  let wall_low = arm_z - 1.4
+  let in_x = span / 2 - 1.2
+  let out_x = span / 2 + 7.5
+  let tie_in = span / 2 - 4
+  let tie_out = span / 2 - 0.4
+  let tie_low = top - 8.6
+  let deep = wall_low + 1.5
+  let lug_end = 22.3
+  sketch wing_plan on xy(top - 4.2) {
+    bar = rect(2 * out_x, 18)
+    right = rect(out_x - tie_in, long, center: [(out_x + tie_in) / 2, 0])
+    left = rect(out_x - tie_in, long / 2 + 11, center: [-(out_x + tie_in) / 2, long / 4 - 5.5])
+    left_front = rect(out_x - lug_end, long / 2 - 9, center: [-(out_x + lug_end) / 2, -long / 4 - 4.5])
+    corner = polygon([[tie_in - 2.5, 8.9], [tie_in + 0.1, 8.9], [tie_in + 0.1, 11.6], [tie_in, 11.5], [tie_in - 2.5, 9]])
+    wing = bar + right + left + left_front + corner + mirror(corner, across: x)
+  }
   wing = extrude(wing_plan, 4.2)
+  // A deep beam along each end of the wing, just inside the fork's arms, ties its two walls together.
+  sketch tie_side on yz {
+    tie = polygon([[-long / 2, top], [-long / 2, wall_low], [-9, wall_low], [-7.5, deep], [7.5, deep], [9, wall_low], [long / 2, wall_low], [long / 2, top]])
+  }
+  sketch left_tie_side on yz {
+    tie = polygon([[-11, top], [-11, -8.6], [-7, -8.6], [-2, tie_low], [arm_y - 3, tie_low], [arm_y, wall_low], [long / 2, wall_low], [long / 2, top]])
+  }
+  sketch left_front_side on yz { tie = polygon([[-long / 2, top], [-long / 2, wall_low], [-arm_y - 2.5, wall_low], [-arm_y + 1, -8.6], [-9, -8.6], [-9, top]]) }
+  right_tie = extrude(tie_side, tie_out - tie_in, from: tie_in)
+  left_tie = extrude(left_tie_side, tie_out - tie_in, from: -tie_out)
+  left_tie_front = extrude(left_front_side, tie_out - lug_end, from: -tie_out)
+  // Gussets beside the servo's pocket. The front one is thin, because the servo's lug slides in below it.
+  sketch gusset_plan on xy(tie_low) { gusset = polygon([[-tie_in - 1, 8], [-13, 8], [-13, 12], [-tie_in, long / 2 - 0.5], [-tie_in - 1, long / 2 - 0.5]]) }
+  gusset = extrude(gusset_plan, 8.6)
+  sketch back_brace_side on yz(-tie_in) { brace = polygon([[11, top], [11, -8.6], [12.4, -8.6], [18.3, wall_low], [long / 2 - 0.5, wall_low], [long / 2 - 0.5, top]]) }
+  back_brace = extrude(back_brace_side, 2.6)
+  sketch front_gusset_plan on xy(top) { gusset = polygon([[-lug_end - 0.6, -10], [-14, -10], [-14, -11], [-lug_end, -long / 2 + 1], [-lug_end - 0.6, -long / 2 + 1]]) }
+  front_gusset = extrude(front_gusset_plan, 2.4, down: true)
+  // Each wall slopes into the wing, because the arm's push would start a crack in a sharp corner there.
+  sketch wall_side on yz {
+    wall = polygon([[arm_y, wall_low], [long / 2, wall_low], [long / 2, top - 3], [arm_y - 4, top - 3], [arm_y - 4, top - 4.2], [arm_y, top - 8.2]])
+    walls = wall + mirror(wall, across: y)
+  }
+  stop_walls = extrude(wall_side, out_x - in_x, from: in_x)
+  left_stop_walls = mirror(stop_walls, across: yz)
+  // The front left wall also reaches down to the thin beam beside the servo's lug, in place of a thick one.
+  sketch wall_foot_side on xz(arm_y) { foot = polygon([[-out_x, wall_low + 1], [-out_x, wall_low], [-out_x + 2, wall_low], [-tie_out, -8.6], [-lug_end, -8.6], [-lug_end, wall_low + 1]]) }
+  wall_foot = extrude(wall_foot_side, long / 2 - arm_y)
+  // Two ribs under the long side of the wing, which bends most when the rocket falls over.
+  sketch wing_rib_side on xz(-9) { rib = polygon([[7, 6], [21.5, 6], [21.5, deep], [16, -6.5], [7, -6.5]]) }
+  wing_rib = extrude(wing_rib_side, 3)
+  other_wing_rib = mirror(wing_rib, across: xz)
 
   // Bosses for the two pivot screws opposite the servos, with a small step that touches only the bearing's inner ring.
   sketch back_boss_plan on xz(-12) { boss = circle(d: 10.4) }
@@ -51,17 +103,17 @@ part "Gimbal block" {
   back_slope = extrude(back_slope_side, 12 + face)
   sketch back_rib_side on yz(-2.8) { rib = rect(11.4, top, center: [16.9, top / 2]) }
   back_rib = extrude(back_rib_side, 5.6)
-  sketch left_web_plan on yz(-21.6) { web = rect(8.6, 9, center: [0, -11.5]) }
+  sketch left_web_plan on yz(-21.6) { web = polygon([[-8.5, -7], [-8.5, -8.6], [-5.1, -13.5], [-5.1, -16], [5.1, -16], [5.1, -13.5], [8.5, -8.6], [8.5, -7]]) }
   left_web = extrude(left_web_plan, 11)
 
   // Servo pockets, open at the front and at the right.
-  sketch pocket_a_plan on xz(face) { pocket = rect(servo_l, servo_w, center: [5.9 - servo_l / 2 + 0.2, 0]) }
+  sketch pocket_a_plan on xz(face) { pocket = rect(servo_l, servo_w, center: [5.9 - servo_l / 2 + 0.2, 0], corner: 0.8) }
   pocket_a = cut(pocket_a_plan, depth: 17.5)
-  sketch pocket_b_plan on yz(face) { pocket = rect(servo_l, servo_w, center: [servo_l / 2 - 6.1, -drop]) }
+  sketch pocket_b_plan on yz(face) { pocket = rect(servo_l, servo_w, center: [servo_l / 2 - 6.1, -drop], corner: 0.8) }
   pocket_b = cut(pocket_b_plan, depth: 17.5)
 
   // Ways out for the two servo cables.
-  sketch cable_a_plan on yz(-15) { slot = rect(7, 8, center: [3, 0], corner: 1) }
+  sketch cable_a_plan on yz(-15) { slot = rect(7, 8, center: [3, -1.9], corner: 1) }
   cable_a = cut(cable_a_plan, depth: 9)
   sketch cable_b_plan on xz(-15) { slot = rect(7, 8, center: [-3, -drop], corner: 1) }
   cable_b = cut(cable_b_plan, depth: 9)

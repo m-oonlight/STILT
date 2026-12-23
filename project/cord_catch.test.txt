@@ -1,0 +1,59 @@
+{
+ "title": "Cord catch",
+ "format": "2.127",
+ "target": 2,
+ "body": "deck",
+ "dependsOn": [
+  "battery",
+  "motor",
+  "hub"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "d1z0m3j72166136261:067zc,155qd,1y3aj,2exv5 phk14 tntfp 0.17 162000 0 0 0 -282.6,4h9r5,54xfu,593qj,6bgmv,991gl,c3dxe,cie9w,czyni,dybfw,gr9li,i0q8d,j9qso,mmu5r,npji3,ow00m,p1bpw,stak5 hc8yy n8fzq 0.137 67600 0 0 0 36.3,v3fcz,x7wfd,xkx4e,yn7b3 vbqmc tntfp 0.127 720000 0 0 0 -174.8",
+  "ranOn": "d1z0m3j72166136261z 1323316124 1166460231 [0,0,1] 405410031 2"
+ },
+ "partBox": [
+  [-36.6,-36.6,-20.4],
+  [36.6,36.6,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "weaker print",
+   "strength": 0.67
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Body rods",
+   "faces": [
+    "rod_holes hole [0,0,-1] from [15.99,15.99,-15.5] to [22.19,22.19,0] 0t7z-seke-293-vefq-d8am-@vdby",
+    "rod_holes hole [0,0,-1] from [-22.19,15.99,-15.5] to [-15.99,22.19,0] 0t7z-bkrc-293-xac5-e7ov-@b8dx",
+    "rod_holes hole [0,0,-1] from [-22.19,-22.19,-15.5] to [-15.99,-15.99,0] 0t7z-lbb2-293-d8am-vefq-@o68w",
+    "rod_holes hole [0,0,-1] from [15.99,-22.19,-15.5] to [22.19,-15.99,0] 0t7z-em1k-293-xac5-e7ov-@xcjb"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Cord, back",
+   "faces": [
+    "cord_holes hole [0,0,-1] from [-2.3,23.7,-5.4] to [2.3,28.3,0] 0t7z-o4ff-314-3qza-@7183"
+   ],
+   "newtons": [0,-45,45],
+   "supports": false
+  },
+  {
+   "name": "Cord, front",
+   "faces": [
+    "cord_holes hole [0,0,-1] from [-2.3,-32.1,-5.4] to [2.3,-27.5,0] 0t7z-m3x4-314-gp3i-@7y7a"
+   ],
+   "newtons": [0,45,45],
+   "supports": false
+  }
+ ]
+}

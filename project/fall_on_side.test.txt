@@ -1,0 +1,153 @@
+{
+ "title": "Fall on its side",
+ "format": "2.127",
+ "target": 2,
+ "body": "hub",
+ "dependsOn": [
+  "legs[0]",
+  "rods[0]",
+  "battery",
+  "body_tube",
+  "nose",
+  "deck",
+  "motor",
+  "block",
+  "fork"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "d1z0m3j72166136261:067zc,155qd lgp7u zhmng 0.0153 44700 27 0 0 99.6,1y3aj,2exv5 ipi2a tntfp 0.17 162000 0 0 0 -104,4h9r5,54xfu,593qj,6bgmv 0zjsw tntfp 0.0443 770000 0 0 0 231.9,991gl,c3dxe,cie9w,czyni,dybfw 5iivz z8rgu 0.0219 95700 0 0 0 -42.2,gr9li,i0q8d,j9qso nceew wm0lm 0.0345 90600 0 0 1.4 -32.8,mmu5r,npji3,ow00m oyqr8 dk39o 0.0374 46800000 183.2 0 0 -91.6,p1bpw,stak5 xqwru tntfp 0.137 67600 0 0 0 214.9,tp2r7 xoq5q tntfp 0.0284 109000 0 0 0 168.4,v3fcz,x7wfd 0e40l tntfp 0.0507 1350000 0 0 0 405,xkx4e",
+  "touchedWhenRun": [0,1,1,1,1,1,1,1,0,0,0],
+  "ranOn": "d1z0m3j72166136261z 2490103540 2866322735 [0,0,1] 736315147 52"
+ },
+ "partBox": [
+  [-47.88,-47.88,-35.5],
+  [47.88,47.88,43]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "weaker print",
+   "strength": 0.67
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Middle",
+   "faces": [
+    "web_b flat [0,0,1] from [-32.53,-32.53,43] to [32.53,32.53,43] 0t7z-lpm3-34-@g21w"
+   ],
+   "between": {
+    "x": [-6,6],
+    "y": [-6,6]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Lower foot 1",
+   "faces": [
+    "leg_hole hole [-0.55,-0.55,0.63] from [25.18,25.18,6.7] to [43.73,43.73,26.78] 0t7z-lpm3-127-@ntg7",
+    "leg_end hole [-0.55,-0.55,0.63] from [20.96,20.96,21.91] to [30.4,30.4,31.51] 0t7z-lpm3-153-@q5o2"
+   ],
+   "through": [240.42,240.42,-218],
+   "newtons": [-14.31,0,-13.07],
+   "supports": false
+  },
+  {
+   "name": "Lower foot 4",
+   "faces": [
+    "leg_holes hole [-0.55,0.55,0.63] from [25.18,-43.73,6.7] to [43.73,-25.18,26.78] 0t7z-lpm3-127-@j3rr",
+    "leg_ends hole [-0.55,0.55,0.63] from [20.96,-30.4,21.91] to [30.4,-20.96,31.51] 0t7z-lpm3-153-@i5cv"
+   ],
+   "through": [240.42,-240.42,-218],
+   "newtons": [-14.31,0,-13.07],
+   "supports": false
+  },
+  {
+   "name": "Lower leg 1",
+   "faces": [
+    "leg_hole hole [-0.55,-0.55,0.63] from [25.18,25.18,6.7] to [43.73,43.73,26.78] 0t7z-lpm3-127-@ntg7",
+    "leg_end hole [-0.55,-0.55,0.63] from [20.96,20.96,21.91] to [30.4,30.4,31.51] 0t7z-lpm3-153-@q5o2"
+   ],
+   "through": [161,161,-127.5],
+   "newtons": [0.23,0,-0.21],
+   "torque_Nmm": [0,129,0],
+   "supports": false
+  },
+  {
+   "name": "Lower leg 4",
+   "faces": [
+    "leg_holes hole [-0.55,0.55,0.63] from [25.18,-43.73,6.7] to [43.73,-25.18,26.78] 0t7z-lpm3-127-@j3rr",
+    "leg_ends hole [-0.55,0.55,0.63] from [20.96,-30.4,21.91] to [30.4,-20.96,31.51] 0t7z-lpm3-153-@i5cv"
+   ],
+   "through": [161,-161,-127.5],
+   "newtons": [0.23,0,-0.21],
+   "torque_Nmm": [0,129,0],
+   "supports": false
+  },
+  {
+   "name": "Upper leg 2",
+   "faces": [
+    "leg_holes hole [0.55,-0.55,0.63] from [-43.73,25.18,6.7] to [-25.18,43.73,26.78] 0t7z-lpm3-127-@t3j5",
+    "leg_ends hole [0.55,-0.55,0.63] from [-30.4,20.96,21.91] to [-20.96,30.4,31.51] 0t7z-lpm3-153-@twrl"
+   ],
+   "through": [-161,161,-127.5],
+   "newtons": [0.23,0,1.38],
+   "torque_Nmm": [0,129,0],
+   "supports": false
+  },
+  {
+   "name": "Upper leg 3",
+   "faces": [
+    "leg_holes hole [0.55,0.55,0.63] from [-43.73,-43.73,6.7] to [-25.18,-25.18,26.78] 0t7z-lpm3-127-@235c",
+    "leg_ends hole [0.55,0.55,0.63] from [-30.4,-30.4,21.91] to [-20.96,-20.96,31.51] 0t7z-lpm3-153-@hvqy"
+   ],
+   "through": [-161,-161,-127.5],
+   "newtons": [0.23,0,1.38],
+   "torque_Nmm": [0,129,0],
+   "supports": false
+  },
+  {
+   "name": "Body above",
+   "faces": [
+    "rod_holes hole [0,0,-1] from [15.99,15.99,21] to [22.19,22.19,43] 0t7z-seke-295-vefq-d8am-@vdby",
+    "rod_holes hole [0,0,-1] from [-22.19,15.99,21] to [-15.99,22.19,43] 0t7z-bkrc-295-e7ov-xac5-@b8dx",
+    "rod_holes hole [0,0,-1] from [-22.19,-22.19,21] to [-15.99,-15.99,43] 0t7z-lbb2-296-d8am-vefq-@o68w",
+    "rod_holes hole [0,0,-1] from [15.99,-22.19,21] to [22.19,-15.99,43] 0t7z-em1k-295-e7ov-xac5-@xcjb"
+   ],
+   "through": [0,0,-1931],
+   "newtons": [6.67,0,3.56],
+   "supports": false
+  },
+  {
+   "name": "Motor",
+   "faces": [
+    "horn_slots hole [0,1,0] from [-3.3,-29,-28.3] to [3.3,-24,-21.7] 0t7z-lpm3-238-@zy4u",
+    "bearing_seat hole [0,1,0] from [-5.05,24,-30.05] to [5.05,27.1,-19.95] 0t7z-lpm3-96-@djvp"
+   ],
+   "newtons": [10.78,0,13.88],
+   "supports": false
+  },
+  {
+   "name": "Servo",
+   "faces": [
+    "front_ear flat [0,1,0] from [-19,-24,-35.5] to [19,-24,6] 0t7z-lpm3-56-@t7v1"
+   ],
+   "torque_Nmm": [0,-468.85,0],
+   "supports": false
+  },
+  {
+   "name": "Hub's own weight",
+   "faces": [
+    "bowl curved [0,0,-0.19] from [-37.28,-37.28,0] to [37.28,37.28,30] 0t7z-8hy7-73-uvth-7vp2-@90bq"
+   ],
+   "through": [0,0,16.9],
+   "newtons": [10.27,0,6.37],
+   "supports": false
+  }
+ ]
+}

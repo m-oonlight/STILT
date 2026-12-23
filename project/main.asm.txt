@@ -2,13 +2,14 @@ partdown 2
 assembly "Electric hopper rocket" {
   param foot_r: length = 340 in 325..350 "Feet from the center"
   param hub_z: length = 218 in 212..235 "Hub above the ground"
+  param tube_long: length = 123 in 60..170 "Body tube under the nose"
 
   // The legs' lean and length, and the body rods' length, follow from where the feet stand and what is stacked on the hub.
   let lean = atan2(foot_r - 36, hub_z + 27)
   let leg_long = (hub_z + 27) / cos(lean) + 3 - 9.4
-  let board_foot = 20.4
+  let board_foot = 24.4
   let board_h = 100
-  let deck_top = board_foot + board_h + 0.2 + 9
+  let deck_top = board_foot + board_h + 0.2 + 11
   let rods_long = 22 + deck_top - 0.5
 
   use hub = part("hub.part", foot_r: foot_r, base_z: hub_z)
@@ -29,13 +30,13 @@ assembly "Electric hopper rocket" {
 
   // Two crossed servos tilt the motor about two level axes.
   use block = part("gimbal_block.part")
-  joint roll = revolute(hub.roll, block.roll, limit: -15..15 deg, at: 0 deg, same_way: true)
+  joint roll = revolute(hub.roll, block.roll, limit: -13..13 deg, at: 0 deg, same_way: true)
   use servo_a = part("servo.part")
   joint servo_a_fix = fixed(block.servo_a, servo_a.shaft, same_way: true)
   use servo_b = part("servo.part")
   joint servo_b_fix = fixed(block.servo_b, servo_b.shaft, same_way: true)
   use fork = part("fork.part")
-  joint pitch = revolute(block.pitch, fork.pivot, limit: -15..15 deg, at: 0 deg, same_way: true)
+  joint pitch = revolute(block.pitch, fork.pivot, limit: -13..13 deg, at: 0 deg, same_way: true)
   use horn_a = part("horn.part")
   joint horn_a_fix = fixed(hub.front_horn, horn_a.face, same_way: true)
   use horn_b = part("horn.part")
@@ -83,7 +84,7 @@ assembly "Electric hopper rocket" {
   use spinner = part("spinner.part")
   joint spinner_fix = fixed(prop_lower.seat, spinner.prop, same_way: true)
 
-  // The body stacks on the rods: collar on the hub, circuit board, battery deck, nose.
+  // The body stacks on the rods: collar on the hub, circuit board, battery deck, body tube, nose.
   use collar = part("collar.part", board_z: board_foot)
   frame hub_top = place(origin: [0, 0, hub_z + 43], z: [0, 0, 1], x: [1, 0, 0])
   joint collar_fix = fixed(hub_top, collar.seat, same_way: true)
@@ -91,8 +92,11 @@ assembly "Electric hopper rocket" {
   joint board_fix = fixed(collar.board, board.foot, same_way: true)
   use deck = part("deck.part")
   joint deck_fix = fixed(board.head, deck.board, same_way: true)
+  // why: the added height is a light tube around the battery, so the battery stays low; that keeps the rocket quick to steer and harder to tip than longer rods would.
+  use body_tube = part("body_tube.part", long: tube_long)
+  joint tube_fix = fixed(deck.nose_seat, body_tube.seat, same_way: true)
   use nose = part("nose.part")
-  joint nose_fix = fixed(deck.nose_seat, nose.seat, same_way: true)
+  joint nose_fix = fixed(body_tube.nose_seat, nose.seat, same_way: true)
   use board_screws = part("screw.part", long: 16, copies: 2)
   joint board_screw_fix = fixed(collar.screw_heads, board_screws.under_head, same_way: true)
   use board_nuts = part("plain_nut.part", copies: 2)
@@ -105,10 +109,14 @@ assembly "Electric hopper rocket" {
   joint deck_screw_fix = fixed(deck.clamp_heads, deck_screws.under_head, same_way: true)
   use deck_nuts = part("plain_nut.part", copies: 4)
   joint deck_nut_fix = fixed(deck.clamp_nuts, deck_nuts.seat, same_way: true)
+  use tube_screws = part("screw.part", long: 10, copies: 2)
+  joint tube_screw_fix = fixed(body_tube.screw_heads, tube_screws.under_head, same_way: true)
+  use tube_nuts = part("plain_nut.part", copies: 2)
+  joint tube_nut_fix = fixed(deck.nose_nuts, tube_nuts.seat, same_way: true)
   use nose_screws = part("screw.part", long: 10, copies: 2)
   joint nose_screw_fix = fixed(nose.screw_heads, nose_screws.under_head, same_way: true)
   use nose_nuts = part("plain_nut.part", copies: 2)
-  joint nose_nut_fix = fixed(deck.nose_nuts, nose_nuts.seat, same_way: true)
+  joint nose_nut_fix = fixed(body_tube.nose_nuts, nose_nuts.seat, same_way: true)
 
   use battery = part("battery.part")
   joint battery_fix = fixed(deck.pack, battery.foot, same_way: true)

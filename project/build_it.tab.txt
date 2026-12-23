@@ -1,13 +1,12 @@
 {
- "outdated": true,
  "title": "Build it",
  "about": "What to buy, print, cut and assemble",
  "show": "build",
- "format": "2.125",
+ "format": "3.0",
  "buy": [
   {
    "name": "Carbon fiber tube, {legs.d as length} outside, {legs.bore as length} inside, 1 m long",
-   "note": "Often sold as a pack of four.",
+   "note": "Often sold as a pack of four, which leaves a spare.",
    "size": [
     "1000 mm",
     "{legs.d}",
@@ -17,7 +16,16 @@
    "kerf": "1 mm",
    "pieces": [
     "legs",
-    "rods"
+    "rods",
+    {
+     "name": "Test tube",
+     "size": [
+      "660 mm",
+      "{legs.d}",
+      "{legs.d}"
+     ],
+     "count": 1
+    }
    ],
    "step": {
     "mark": {
@@ -30,36 +38,27 @@
    }
   },
   {
-   "name": "PETG filament, 1 kg spool",
-   "note": "The parts use about {hub.grams + feet.grams + block.grams + fork.grams + sled.grams + cradle.grams + nose.grams as mass}. One color is fine.",
+   "name": "PETG or PETG+ filament, 1 kg spool",
+   "note": "The parts use about {hub.grams + feet.grams + block.grams + fork.grams + collar.grams + deck.grams + body_tube.grams + nose.grams as mass}. One color is fine.",
    "count": 1
   },
   {
-   "name": "30-minute two-part epoxy",
-   "note": "Slow enough to set four rods straight.",
-   "count": 1
+   "name": "Silicone wire, red and black: 0.5 m each of 14 AWG, 1 m each of 18 AWG"
   },
   {
-   "name": "XT60 connector, the half that fits your battery, with 14 AWG leads",
-   "count": 1
-  },
-  {
-   "name": "Silicone wire, red and black: 1 m each of 14 AWG and 18 AWG"
-  },
-  {
-   "name": "3.5 mm bullet connectors, 6 pairs",
+   "name": "Bullet connectors, 6 pairs",
    "note": "Match them to the plugs on the motor's leads."
   },
   {
-   "name": "Jumper wires with female ends",
-   "count": 8
-  },
-  {
-   "name": "Heat-shrink tube, zip ties, double-sided foam tape and masking tape"
+   "name": "Super glue, heat-shrink tube, small zip ties and masking tape"
   },
   {
    "name": "Blue threadlocker",
    "count": 1
+  },
+  {
+   "name": "Nylon cord, 4 mm, 5 m, and 0.5 m of 6 mm bungee cord",
+   "note": "For the safety line. The bungee softens the catch."
   },
   {
    "name": "Smoke stopper with XT60 connectors",
@@ -74,7 +73,7 @@
  "tools": [
   "3D printer that can print PETG",
   "Fine hacksaw",
-  "Drill with a 3 mm bit, and a loose 6 mm bit",
+  "Loose 6 mm drill bit",
   "Dust mask and safety glasses",
   "Calipers",
   "1.5 and 2.5 mm hex keys, 5.5 mm wrench",
@@ -87,8 +86,12 @@
  ],
  "before": [
   {
+   "title": "Get the circuit board drawn",
+   "note": "Its outline, holes and slots are set, but its circuit isn't drawn yet. Don't order it until that's done and checked.\nYou can print and test the rest of the frame first."
+  },
+  {
    "title": "Measure the parts you bought",
-   "note": "Wait for the motor, servos and boards before you print.\nMeasure the servo case, the disc's screw circle ({hub.horn_circle as length} here), the motor's screw circle ({fork.motor_circle as length}) and the ESP32's width ({sled.radio_w as length}).\nIf one is different, change that size in the model first."
+   "note": "Wait for the motor, servos and boards before you print.\nMeasure the servo case, its ears (up to 33 mm across fits), the servo disc's screw circle ({horn_a.screws as length} here), the screw circle in the motor's red ring ({fork.ring_from as length} to {fork.ring_to as length} fits) and the pins on the ESP32.\nIf one is different, change that size in the model first."
   },
   {
    "title": "Print one foot as a test",
@@ -101,28 +104,78 @@
     "hub.part",
     "gimbal_block.part",
     "fork.part",
-    "sled.part",
-    "cradle.part",
+    "collar.part",
+    "deck.part",
+    "body_tube.part",
     "nose.part",
     "foot.part"
+   ],
+   "inputs": [
+    "method = print"
    ],
    "steps": [
     {
      "title": "Print the frame in PETG",
-     "note": "Not PLA: it softens near a warm motor or in a hot car.\nKeep the walls and infill that the file sets. They carry the strength.",
+     "note": "Not PLA: it softens near a warm motor or in a hot car.\nNo supports. Keep the walls and infill that the file sets. They carry the strength.\nTurn on a brim for the body tube and the nose: they stand on a thin edge.",
      "by": "print"
     },
     {
      "title": "Clean out the holes",
-     "note": "Pick out any supports.\nTurn the 6 mm bit by hand in every tube hole until a tube slides in."
+     "note": "Turn the 6 mm bit by hand in every tube hole until a tube slides in.\nTry a nut in every pocket."
     }
    ]
   }
  ],
  "steps": [
   {
-   "title": "Clamp the legs into the hub",
-   "note": "Push each leg tube in until it stops.\nPut a nut in the pocket beside the slit, and an M{clamp_screws.d} × {clamp_screws.long} screw in from the other side.\nTighten until the tube can't turn, and no further.",
+   "title": "Put four nuts in the hub",
+   "note": "Look for a six-sided pocket beside each slit, on the side that sticks out.\nReach in through the pointed openings, and hold each nut with a dab of super glue.",
+   "moves": [
+    {
+     "on": "hub",
+     "up": "+z"
+    },
+    {
+     "add": "hub_nuts[0]",
+     "on": "hub",
+     "from": [
+      -1,
+      1,
+      0
+     ]
+    },
+    {
+     "add": "hub_nuts[1]",
+     "on": "hub",
+     "from": [
+      -1,
+      -1,
+      0
+     ]
+    },
+    {
+     "add": "hub_nuts[2]",
+     "on": "hub",
+     "from": [
+      1,
+      -1,
+      0
+     ]
+    },
+    {
+     "add": "hub_nuts[3]",
+     "on": "hub",
+     "from": [
+      1,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit the legs and body rods",
+   "note": "The four long tubes are the legs. The four short ones stand upright.\nPush each in until it stops.\nOne M{hub_screws.d} × {hub_screws.long} screw at each corner grips a leg and a rod together. Tighten until neither turns, and no further.",
    "moves": [
     {
      "on": "hub",
@@ -132,131 +185,104 @@
      "add": "legs[0]",
      "on": "hub",
      "from": [
-      0.52786,
-      0.52786,
-      -0.66537
+      0.5506,
+      0.5506,
+      -0.6275
      ]
     },
     {
      "add": "legs[1]",
      "on": "hub",
      "from": [
-      -0.52786,
-      0.52786,
-      -0.66537
+      -0.5506,
+      0.5506,
+      -0.6275
      ]
     },
     {
      "add": "legs[2]",
      "on": "hub",
      "from": [
-      -0.52786,
-      -0.52786,
-      -0.66537
+      -0.5506,
+      -0.5506,
+      -0.6275
      ]
     },
     {
      "add": "legs[3]",
      "on": "hub",
      "from": [
-      0.52786,
-      -0.52786,
-      -0.66537
+      0.5506,
+      -0.5506,
+      -0.6275
      ]
     },
-    {
-     "add": "clamp_nuts[0]",
-     "on": "hub",
-     "from": [
-      -1,
-      1,
-      0
-     ]
-    },
-    {
-     "add": "clamp_nuts[1]",
-     "on": "hub",
-     "from": [
-      -1,
-      -1,
-      0
-     ]
-    },
-    {
-     "add": "clamp_nuts[2]",
-     "on": "hub",
-     "from": [
-      1,
-      -1,
-      0
-     ]
-    },
-    {
-     "add": "clamp_nuts[3]",
-     "on": "hub",
-     "from": [
-      1,
-      1,
-      0
-     ]
-    },
-    {
-     "add": "clamp_screws[0]",
-     "on": "hub",
-     "from": [
-      1,
-      -1,
-      0
-     ],
-     "by": "screw"
-    },
-    {
-     "add": "clamp_screws[1]",
-     "on": "hub",
-     "from": [
-      1,
-      1,
-      0
-     ],
-     "by": "screw"
-    },
-    {
-     "add": "clamp_screws[2]",
-     "on": "hub",
-     "from": [
-      -1,
-      1,
-      0
-     ],
-     "by": "screw"
-    },
-    {
-     "add": "clamp_screws[3]",
-     "on": "hub",
-     "from": [
-      -1,
-      -1,
-      0
-     ],
-     "by": "screw"
-    }
-   ]
-  },
-  {
-   "title": "Glue on the feet",
-   "note": "Epoxy a foot onto each leg and stand the hub on a flat table.\nTwist each foot until its whole pad touches, then leave it to set.",
-   "moves": [
     {
      "on": "hub",
      "up": "+z"
     },
     {
+     "add": "rods",
+     "on": "hub",
+     "from": "+z"
+    },
+    {
+     "add": "hub_screws[0]",
+     "on": "hub",
+     "from": [
+      1,
+      -1,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "hub_screws[1]",
+     "on": "hub",
+     "from": [
+      1,
+      1,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "hub_screws[2]",
+     "on": "hub",
+     "from": [
+      -1,
+      1,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "hub_screws[3]",
+     "on": "hub",
+     "from": [
+      -1,
+      -1,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Glue on the feet",
+   "note": "Stand it on a flat table. Put a drop of super glue in each foot and push it on.\nTurn the foot until its whole sole touches the table.",
+   "moves": [
+    {
      "add": "feet[0]",
      "on": "legs[0]",
      "from": [
-      0.52786,
-      0.52786,
-      -0.66537
+      0.5506,
+      0.5506,
+      -0.6275
      ],
      "glue": true
     },
@@ -264,9 +290,9 @@
      "add": "feet[1]",
      "on": "legs[1]",
      "from": [
-      -0.52786,
-      0.52786,
-      -0.66537
+      -0.5506,
+      0.5506,
+      -0.6275
      ],
      "glue": true
     },
@@ -274,9 +300,9 @@
      "add": "feet[2]",
      "on": "legs[2]",
      "from": [
-      -0.52786,
-      -0.52786,
-      -0.66537
+      -0.5506,
+      -0.5506,
+      -0.6275
      ],
      "glue": true
     },
@@ -284,36 +310,17 @@
      "add": "feet[3]",
      "on": "legs[3]",
      "from": [
-      0.52786,
-      -0.52786,
-      -0.66537
+      0.5506,
+      -0.5506,
+      -0.6275
      ],
      "glue": true
     }
    ]
   },
   {
-   "title": "Glue in the body rods",
-   "note": "Epoxy the four holes in the hub's rim and push each rod down to the bottom.\nBefore it sets, stack the avionics frame, battery frame and nose cone on the rods with no glue. They hold the rods parallel.\nLeave it overnight.",
-   "moves": [
-    {
-     "add": "rods",
-     "on": "hub",
-     "from": "+z",
-     "glue": true
-    }
-   ]
-  },
-  {
-   "title": "Drill the rod tips",
-   "note": "Press the stack down tight. Put tape {nose.d / 2 - nose.rod_circle / 2 + nose.rod_d / 2 as length} from the tip of the 3 mm bit.\nDrill through each hole at the base of the nose cone, through the tube, up to the tape.\nWear the mask. Lift the stack off and wipe away all the dust.",
-   "show": [
-    "rods"
-   ]
-  },
-  {
    "title": "Center both servos",
-   "note": "Run each servo from the ESP32 at 1500 µs, one at a time, on its 5 V pin.\nUnplug it there, and don't turn the shaft again.",
+   "note": "Run each servo on its own at 1500 µs, from the ESP32 and its 5 V pin.\nUnplug it there, and don't turn the shaft again.",
    "show": [
     "servo_a",
     "servo_b"
@@ -321,7 +328,7 @@
   },
   {
    "title": "Drop nuts behind the servos",
-   "note": "One nut goes in the six-sided pocket at the back of each servo bay, with a dab of glue.\nYou can't reach them once the servos are in.",
+   "note": "One nut goes in the six-sided pocket at the back of each servo bay, with a dab of super glue.\nYou can't reach them once the servos are in.",
    "moves": [
     {
      "add": "pivot_nut_back",
@@ -339,7 +346,7 @@
   },
   {
    "title": "Slide in the servos",
-   "note": "Feed the cable out through its slot first.\nFix each servo with the two small screws that came with it.",
+   "note": "Feed the cable out through its slot first.\nThe upper servo's cable then runs toward the back, flat against the block and under its stop wall. Tape it there, because the fork's arm moves right beside it.\nFix each servo with the two small screws that came with it.",
    "moves": [
     {
      "add": "servo_a",
@@ -372,8 +379,8 @@
    ]
   },
   {
-   "title": "Push in the two bearings",
-   "note": "Both go in from the inside, with the wide lip facing in.\nOne sits in the hub's back ear, the other in the fork's left arm.",
+   "title": "Push in the three bearings",
+   "note": "The wide lip stays outside the hole each time.\nOne goes in the hub's back ear and one in the fork's left arm, both from the inside. The third goes in the middle of the fork's plate, from below.",
    "moves": [
     {
      "on": "hub",
@@ -400,6 +407,33 @@
       0
      ],
      "by": "press"
+    },
+    {
+     "add": "rest_bearing",
+     "on": "fork",
+     "from": "-z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Set the motor's rest screw",
+   "note": "It should stop the motor's rear half sliding up when the propellers push.\nOn the motor, measure from the back of its red ring down to the cap inside: about 8.3 mm.\nPut an M{rest_screw.d} × {rest_screw.long} screw up through the middle bearing, with a nut below it and a nut above.\nSet the screw's head 0.3 mm less than that below the plate, then lock both nuts against the bearing.",
+   "moves": [
+    {
+     "add": [
+      "rest_screw",
+      "rest_nut_a"
+     ],
+     "on": "rest_bearing",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "rest_nut_b",
+     "on": "rest_bearing",
+     "from": "+z"
     }
    ]
   },
@@ -416,19 +450,21 @@
      "add": "horn_a_screws",
      "on": "hub",
      "from": "-y",
-     "by": "screw"
+     "by": "screw",
+     "with": "hex_key"
     },
     {
      "add": "pivot_back",
      "on": "bearing_back",
      "from": "+y",
-     "by": "screw"
+     "by": "screw",
+     "with": "hex_key"
     }
    ]
   },
   {
    "title": "Hang the fork on the block",
-   "note": "The same again, a quarter turn around: disc in the right arm, bearing in the left.",
+   "note": "The same again, a quarter turn around: disc in the right arm, bearing in the left.\nTilt it by hand both ways. It should stop at about {block.stop:0}°, before a propeller could reach a leg.",
    "moves": [
     {
      "add": "fork",
@@ -439,37 +475,29 @@
      "add": "horn_b_screws",
      "on": "fork",
      "from": "+x",
-     "by": "screw"
+     "by": "screw",
+     "with": "hex_key"
     },
     {
      "add": "pivot_left",
      "on": "bearing_left",
      "from": "-x",
-     "by": "screw"
+     "by": "screw",
+     "with": "hex_key"
     }
    ]
   },
   {
    "title": "Bolt on the motor",
-   "note": "Shafts point away from the hub. Lead the six wires out from under the ring.\nM{motor_screws.d} × {motor_screws.long} screws go in from the shaft side, with a lock nut on each. {motor_screws.long + 2} mm screws fit too.",
+   "note": "Drop four nuts into the lanes on top of the fork's plate.\nHold the motor's red ring against the plate, shafts pointing away from the hub.\nM{motor_screws.d} × {motor_screws.long} screws go up through the ring. Slide each nut along its lane until its screw catches.\nThese four screws are all that hold the motor, so it comes off quickly.",
    "moves": [
-    {
-     "add": "motor",
-     "on": "fork",
-     "from": "-z"
-    },
-    {
-     "add": "motor_screws",
-     "on": "motor",
-     "from": "-z"
-    },
     {
      "add": [
       "motor_nuts[0]",
       "motor_nuts[1]"
      ],
      "on": "fork",
-     "from": "-y",
+     "from": "+y",
      "slide": [
       0,
       0,
@@ -482,198 +510,194 @@
       "motor_nuts[3]"
      ],
      "on": "fork",
-     "from": "+y",
+     "from": "-y",
      "slide": [
       0,
       0,
       8
      ]
+    },
+    {
+     "add": "motor",
+     "on": "fork",
+     "from": "-z"
+    },
+    {
+     "add": "motor_screws",
+     "on": "motor",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
     }
    ]
   },
   {
-   "title": "Set the servo board to 7.2 V",
-   "note": "Join the pad marked Vx to the one marked 7.2V with solder, and no other. It comes set to 5 V.\nYou'll measure it at the first power-up.",
-   "show": [
-    "servo_power"
-   ]
-  },
-  {
    "title": "Solder leads to the flight controller",
-   "note": "Do this on the bench, away from the plastic.\n14 AWG red and black go on the battery pads, with the board's capacitor if it has one. Match + and −.\nSix 18 AWG leads go on the pads for motors 1 and 2, with bullet connectors on their ends.\nCover every joint with heat-shrink.",
+   "note": "Do this on the bench, away from the plastic.\nThick red and black go on the battery pads, with the board's capacitor if it has one. Match + and −.\nSix thinner leads go on the pads for motors 1 and 2, with bullet connectors on their ends.\nCover every joint with heat-shrink.",
    "show": [
     "flight_board"
    ]
   },
   {
-   "title": "Mount the three boards",
-   "note": "Flight controller: battery pads at the top, four M{board_screws.d} × {board_screws.long} screws, nuts behind. Just snug, so it doesn't bend.\nServo board: foam tape.\nESP32: stand it in its corner brackets, USB down, with a zip tie through the slots.",
+   "title": "Bolt on the flight controller",
+   "note": "It goes on the back of the circuit board, battery pads at the top.\nFour M{flight_screws.d} × {flight_screws.long} screws come through from the front. Put two nuts on each as spacers, then the flight controller, then one more nut.\nJust snug, so the board doesn't bend.",
    "moves": [
     {
-     "on": "sled",
-     "up": "+z"
+     "on": "board",
+     "up": "-y"
     },
     {
-     "add": "flight_board",
-     "on": "sled",
+     "add": "flight_screws",
+     "on": "board",
      "from": "-y"
     },
     {
-     "add": "board_screws",
-     "on": "flight_board",
-     "from": "-y",
-     "by": "screw"
+     "on": "board",
+     "up": "+y"
     },
     {
-     "add": "board_nuts",
-     "on": "sled",
+     "add": "flight_nuts_a",
+     "on": "board",
      "from": "+y"
     },
     {
-     "add": "servo_power",
-     "on": "sled",
-     "from": "-y",
-     "glue": true
+     "add": "flight_nuts_b",
+     "on": "flight_nuts_a",
+     "from": "+y"
     },
     {
+     "add": "flight_board",
+     "on": "flight_nuts_b",
+     "from": "+y"
+    },
+    {
+     "add": "flight_nuts_c",
+     "on": "flight_board",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Plug in the ESP32",
+   "note": "It goes in the two long sockets on the back, USB socket at the bottom.",
+   "moves": [
+    {
      "add": "radio",
-     "on": "sled",
+     "on": "board",
+     "from": "+y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Tie on the plug and the fuse",
+   "note": "Solder one half of the XT60 to its leads first. Use the half that fits your battery.\nPut both on the front of the board, with zip ties through the slots. Leave the 40 A fuse out for now.",
+   "moves": [
+    {
+     "on": "board",
+     "up": "-y"
+    },
+    {
+     "add": "battery_plug",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "fuse",
+     "on": "board",
      "from": "-y"
     }
    ]
   },
   {
-   "title": "Wire the boards together",
-   "note": "Battery pads to the servo board's input: red to +, black to G. Reversed, it burns out.\nServo signal pins 1 and 2 to outputs 5 and 6.\nESP32: 5V to 5V, G to GND, its TX to RX6 and its RX to TX6.",
+   "title": "Wire the battery line",
+   "note": "Red: plug to fuse, then fuse through the slot to the flight controller's +.\nBlack: plug through the slot to the flight controller's −.\nThe thin wires between the two boards follow the circuit board's own drawing.",
    "wires": [
     {
-     "color": [
-      "red",
-      "black"
-     ],
-     "d": 1.8,
+     "color": "red",
+     "d": 3,
      "ends": [
       "solder",
       "solder"
      ],
      "from": [
       [
-       "flight_board",
-       -4,
-       15.6,
-       2.4
-      ],
+       "battery_plug",
+       -24,
+       3.6,
+       4
+      ]
+     ],
+     "to": [
+      [
+       "fuse",
+       5,
+       22,
+       5.5
+      ]
+     ]
+    },
+    {
+     "color": "red",
+     "d": 3,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "fuse",
+       -5,
+       22,
+       5.5
+      ]
+     ],
+     "to": [
       [
        "flight_board",
        4,
        15.6,
        2.4
-      ]
-     ],
-     "to": [
-      [
-       "servo_power",
-       -10,
-       -8.4,
-       1.9
-      ],
-      [
-       "servo_power",
-       -6,
-       -8.4,
-       1.9
-      ]
-     ]
-    },
-    {
-     "color": [
-      "yellow",
-      "white"
-     ],
-     "d": 1.1,
-     "ends": [
-      "solder",
-      "solder"
-     ],
-     "from": [
-      [
-       "servo_power",
-       2,
-       -8.4,
-       1.9
-      ],
-      [
-       "servo_power",
-       6,
-       -8.4,
-       1.9
-      ]
-     ],
-     "to": [
-      [
-       "flight_board",
-       -6,
-       -17.4,
-       3
-      ],
-      [
-       "flight_board",
-       -3.6,
-       -17.4,
-       3
-      ]
-     ]
-    },
-    {
-     "color": [
-      "red",
-      "black",
-      "green",
-      "blue"
-     ],
-     "d": 1.1,
-     "ends": [
-      "plug",
-      "solder"
-     ],
-     "from": [
-      [
-       "radio",
-       12.4,
-       -4.4,
-       -2.5
-      ],
-      [
-       "radio",
-       12.4,
-       -12,
-       -2.5
-      ]
-     ],
-     "to": [
-      [
-       "flight_board",
-       3,
-       -17.4,
-       3
-      ],
-      [
-       "flight_board",
-       6.6,
-       -17.4,
-       3
       ]
      ],
      "via": [
       [
-       12.5,
-       4,
-       275
-      ],
+       "board",
+       -3.2,
+       "{board.fc_y + 21.4}",
+       0.8
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": 3,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
       [
-       12.5,
+       "battery_plug",
+       -24,
+       -3.6,
+       4
+      ]
+     ],
+     "to": [
+      [
+       "flight_board",
        -4,
-       275
+       15.6,
+       2.4
+      ]
+     ],
+     "via": [
+      [
+       "board",
+       3.2,
+       "{board.fc_y + 21.4}",
+       0.8
       ]
      ]
     }
@@ -688,160 +712,46 @@
   },
   {
    "title": "Load the ESP32 sketch",
-   "note": "It reads the gamepad over Bluetooth and sends the sticks on as CRSF.\nCheck that the sticks move in QGroundControl. Then switch the gamepad off: the flight controller should report a lost link.",
+   "note": "It reads the gamepad over Bluetooth and sends the sticks on as CRSF. It still has to be written.\nCheck that the sticks move in QGroundControl. Then switch the gamepad off: the flight controller should report a lost link.",
    "show": [
     "radio"
    ]
   },
   {
-   "title": "Make the arming plug",
-   "note": "Solder a short loop of 14 AWG wire across both contacts of one XT60 half.\nUse the half that's the same kind as the battery's own connector. Two of a kind don't fit together, which should stop anyone pushing the loop onto the battery and shorting it.",
-   "show": [
-    "arming"
-   ]
-  },
-  {
-   "title": "Fit the fuse and arming socket",
-   "note": "Glue the other XT60 half in the holder at the front, solder cups to the back.\nTie the fuse holder to the left side.",
-   "moves": [
-    {
-     "add": "arming",
-     "on": "cradle",
-     "from": "-y",
-     "glue": true
-    },
-    {
-     "add": "fuse",
-     "on": "cradle",
-     "from": "-x"
-    }
-   ]
-  },
-  {
-   "title": "Wire the battery line",
-   "note": "Set the battery frame on the avionics frame.\nRed: battery connector, fuse, arming socket, then the flight controller's +.\nBlack: battery connector straight to the flight controller's −.\nLeave the connector's leads long enough to reach the space above the battery.",
-   "moves": [
-    {
-     "add": "cradle",
-     "on": "sled",
-     "from": "+z"
-    }
-   ],
-   "wires": [
-    {
-     "color": "red",
-     "d": 3.2,
-     "ends": [
-      "solder",
-      "solder"
-     ],
-     "from": [
-      [
-       6,
-       -6,
-       524
-      ]
-     ],
-     "to": [
-      [
-       "fuse",
-       5,
-       -22,
-       5.5
-      ]
-     ]
-    },
-    {
-     "color": "red",
-     "d": 3.2,
-     "ends": [
-      "solder",
-      "solder"
-     ],
-     "from": [
-      [
-       "fuse",
-       -5,
-       -22,
-       5.5
-      ]
-     ],
-     "to": [
-      [
-       "arming",
-       -3.6,
-       0,
-       -15
-      ]
-     ]
-    },
-    {
-     "color": "red",
-     "d": 3.2,
-     "ends": [
-      "solder",
-      "solder"
-     ],
-     "from": [
-      [
-       "arming",
-       3.6,
-       0,
-       -15
-      ]
-     ],
-     "to": [
-      [
-       "flight_board",
-       -4,
-       15.6,
-       2.4
-      ]
-     ]
-    },
-    {
-     "color": "black",
-     "d": 3.2,
-     "ends": [
-      "solder",
-      "solder"
-     ],
-     "from": [
-      [
-       -6,
-       -6,
-       524
-      ]
-     ],
-     "to": [
-      [
-       "flight_board",
-       4,
-       15.6,
-       2.4
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Slide the body onto the rods",
-   "note": "Arming plug at the front. Feed the motor and servo leads up through the hub as it comes down.",
+   "title": "Stand the board on the hub",
+   "note": "Slide the collar down the rods onto the hub.\nDrop the board into its two slots, plug side to the front.\nTwo M{board_screws.d} × {board_screws.long} screws go in from the front, with nuts behind.",
    "moves": [
     {
      "on": "hub",
      "up": "+z"
     },
     {
-     "add": "sled",
+     "add": "collar",
      "on": "hub",
      "from": "+z"
+    },
+    {
+     "add": "board",
+     "on": "collar",
+     "from": "+z"
+    },
+    {
+     "add": "board_nuts",
+     "on": "collar",
+     "from": "+y"
+    },
+    {
+     "add": "board_screws",
+     "on": "collar",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
     }
    ]
   },
   {
    "title": "Connect the motor and servos",
-   "note": "Join the motor's bullet connectors inside the hub, through its windows: upper half to motor 1, lower half to motor 2.\nThe upper servo's lead goes to pin 1 on the servo board, the lower one's to pin 2.\nLeave slack for the motor to tilt, and tie every wire well clear of the propellers.",
+   "note": "Join the bullet connectors inside the hub, through its openings. The motor's lower half goes to motor 1 and its upper half to motor 2.\nThe upper servo's plug goes on the left pins at the front, the lower one's on the right.\nLeave slack for the motor to tilt, and tie every wire well clear of the propellers.",
    "wires": [
     {
      "color": [
@@ -858,22 +768,54 @@
       [
        "motor",
        -9,
-       -12.4,
-       -2
+       15,
+       -33
       ]
      ],
      "to": [
       [
        "flight_board",
-       -16,
+       16,
        7,
        2
       ],
       [
        "flight_board",
-       -16,
+       16,
        -2.2,
        2
+      ]
+     ],
+     "via": [
+      [
+       -9,
+       24,
+       158
+      ],
+      [
+       -17,
+       22,
+       174
+      ],
+      [
+       -16.9,
+       21.4,
+       187
+      ],
+      [
+       -16.6,
+       21.2,
+       202
+      ],
+      [
+       -9,
+       19.5,
+       216
+      ],
+      [
+       -6,
+       13,
+       262
       ]
      ]
     },
@@ -891,23 +833,55 @@
      "from": [
       [
        "motor",
-       9,
-       -12.4,
-       -2
+       5,
+       16,
+       -33
       ]
      ],
      "to": [
       [
        "flight_board",
-       16,
+       -16,
        7,
        2
       ],
       [
        "flight_board",
-       16,
+       -16,
        -2.2,
        2
+      ]
+     ],
+     "via": [
+      [
+       -2,
+       25,
+       158
+      ],
+      [
+       -14.6,
+       20.6,
+       176
+      ],
+      [
+       -14.4,
+       18.2,
+       187
+      ],
+      [
+       -14.5,
+       18,
+       201
+      ],
+      [
+       -2,
+       21,
+       216
+      ],
+      [
+       2,
+       13,
+       262
       ]
      ]
     },
@@ -932,28 +906,53 @@
      ],
      "to": [
       [
-       "servo_power",
-       -13,
-       0,
-       1.9
+       "board",
+       -23.4,
+       15.86,
+       10
       ],
       [
-       "servo_power",
-       -13,
-       5,
-       1.9
+       "board",
+       -23.4,
+       20.94,
+       10
       ]
      ],
      "via": [
       [
-       -16,
-       15,
-       211
+       -21.8,
+       5,
+       190
+      ],
+      [
+       -21.8,
+       13,
+       187.8
+      ],
+      [
+       -21.6,
+       21.8,
+       187.8
+      ],
+      [
+       -20.4,
+       22.2,
+       203
+      ],
+      [
+       -19.5,
+       11,
+       219
+      ],
+      [
+       -13,
+       -3,
+       262
       ],
       [
        -14,
-       13,
-       223
+       -6,
+       283
       ]
      ]
     },
@@ -978,82 +977,160 @@
      ],
      "to": [
       [
-       "servo_power",
-       13,
-       0,
-       1.9
+       "board",
+       23.4,
+       15.86,
+       10
       ],
       [
-       "servo_power",
-       13,
-       5,
-       1.9
+       "board",
+       23.4,
+       20.94,
+       10
       ]
      ]
     }
    ]
   },
   {
-   "title": "Screw on the nose cone",
-   "note": "Lower it onto the rod tips. The M{nose_screws.d} × {nose_screws.long} screws go through the drilled holes and cut their own thread in the plastic.\nStop when they're snug. These four hold the whole body together.",
+   "title": "Clamp on the battery deck",
+   "note": "Lower it over the rods and the top edge of the board, until the rod tips are level with its top.\nTwo M{board_screws_top.d} × {board_screws_top.long} screws hold the board. One more at each corner clamps a rod.\nTighten those four well. They carry the rocket when it hangs from the cord.",
    "moves": [
     {
-     "add": "nose",
-     "on": "cradle",
+     "add": "deck",
+     "on": "rods[0]",
      "from": "+z"
     },
     {
-     "add": "nose_screws[0]",
-     "on": "nose",
-     "from": [
-      1,
-      1,
-      0
-     ],
-     "by": "screw"
+     "add": "board_nuts_top",
+     "on": "deck",
+     "from": "+y"
     },
     {
-     "add": "nose_screws[1]",
-     "on": "nose",
+     "add": "board_screws_top",
+     "on": "deck",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "deck_nuts[0]",
+     "on": "deck",
+     "from": [
+      -1,
+      1,
+      0
+     ]
+    },
+    {
+     "add": "deck_nuts[1]",
+     "on": "deck",
+     "from": [
+      -1,
+      -1,
+      0
+     ]
+    },
+    {
+     "add": "deck_nuts[2]",
+     "on": "deck",
+     "from": [
+      1,
+      -1,
+      0
+     ]
+    },
+    {
+     "add": "deck_nuts[3]",
+     "on": "deck",
+     "from": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "add": "deck_screws[0]",
+     "on": "deck",
+     "from": [
+      1,
+      -1,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "deck_screws[1]",
+     "on": "deck",
+     "from": [
+      1,
+      1,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "deck_screws[2]",
+     "on": "deck",
      "from": [
       -1,
       1,
       0
      ],
-     "by": "screw"
+     "by": "screw",
+     "with": "hex_key"
     },
     {
-     "add": "nose_screws[2]",
-     "on": "nose",
+     "add": "deck_screws[3]",
+     "on": "deck",
      "from": [
       -1,
       -1,
       0
      ],
-     "by": "screw"
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Start the two side screws",
+   "note": "Drop a nut into each small slot in the top of the deck.\nStart an M{tube_screws.d} × {tube_screws.long} screw from each side, and leave a 3 mm gap under its head.",
+   "moves": [
+    {
+     "add": "tube_nuts",
+     "on": "deck",
+     "from": "+z"
     },
     {
-     "add": "nose_screws[3]",
-     "on": "nose",
-     "from": [
-      1,
-      -1,
-      0
-     ],
-     "by": "screw"
+     "add": "tube_screws[0]",
+     "on": "deck",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "tube_screws[1]",
+     "on": "deck",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
     }
    ]
   },
   {
    "title": "Power up without propellers",
-   "note": "Unplug both servos. Check with the multimeter that + and − aren't joined.\nPlug in the battery through the smoke stopper, then the arming plug. If the stopper trips or anything gets hot, unplug and find the short.\nMeasure 7.2 V at the servo pins, unplug the battery, and plug the servos back in.",
+   "note": "Check with the multimeter that + and − aren't joined. Then put the fuse in.\nUnplug both servos, and connect the battery through the smoke stopper. If it trips or anything gets hot, unplug and find the short.\nMeasure 7.2 V at the servo pins, unplug the battery, and plug the servos back in.",
    "show": [
-    "arming"
+    "battery_plug",
+    "fuse"
    ]
   },
   {
    "title": "Check every direction",
-   "note": "Still no propellers. Put a tape flag on each shaft.\nSeen from above, output 1 turns the thin shaft counterclockwise and output 2 the sleeve clockwise. If one runs backward, swap any two of its three wires.\nLean the rocket by hand: the motor's lower end should swing away from the lean. If not, reverse that servo in the software.\nSet the servo limits so the motor stops just short of the block's end stops.",
+   "note": "Still no propellers. Put a tape flag on each shaft.\nSeen from above, output 1 should turn the motor's lower half counterclockwise, and output 2 the thin shaft clockwise. If one runs backward, swap any two of its three wires.\nLean the rocket by hand: the motor's lower end should swing away from the lean. If not, reverse that servo in the software.\nLimit both servos to 13° each way, just short of the printed stops.",
    "show": [
     "motor",
     "fork",
@@ -1062,10 +1139,19 @@
   },
   {
    "title": "Fit the propellers",
-   "note": "Battery out, arming plug out.\nThe 9 × 7 goes on the sleeve, the 10 × 5 on the thin shaft, lettering up toward the motor. They push from below, so that's upside down from an airplane.\nTighten them as the motor's leaflet says. Turn both by hand and check that they clear each other, the wires and the legs.",
+   "note": "Battery unplugged.\nFit them as the motor's leaflet shows, but with the lettering facing up, toward the motor. They push from below.\nThe one that pushes air down when it turns counterclockwise, seen from above, goes nearest the motor.\nTurn both by hand and check that they clear each other, the wires and the legs.",
    "moves": [
     {
+     "on": "hub",
+     "up": "-z"
+    },
+    {
      "add": "prop_upper",
+     "on": "motor",
+     "from": "-z"
+    },
+    {
+     "add": "prop_cup",
      "on": "motor",
      "from": "-z"
     },
@@ -1073,33 +1159,98 @@
      "add": "prop_lower",
      "on": "motor",
      "from": "-z"
+    },
+    {
+     "add": "spinner",
+     "on": "motor",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Screw the nose to the body tube",
+   "note": "Drop two nuts into the slots at the top of the tube, and slide the nose on.\nThe M{nose_screws.d} × {nose_screws.long} screws go in from the sides. These stay in: the nose and tube come off together.",
+   "moves": [
+    {
+     "on": "body_tube",
+     "up": "+z"
+    },
+    {
+     "add": "nose_nuts",
+     "on": "body_tube",
+     "from": "+z"
+    },
+    {
+     "add": "nose",
+     "on": "body_tube",
+     "from": "+z"
+    },
+    {
+     "add": "nose_screws[0]",
+     "on": "nose",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "nose_screws[1]",
+     "on": "nose",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
     }
    ]
   },
   {
    "title": "Strap in the battery",
-   "note": "Lift it over the sill and set it down, leads at the top. Pull the strap tight around the frame.\nPlug it into the connector above it. Leave the arming plug out until you're ready to fly.",
+   "note": "Stand it on the deck, leads down through the front of the opening.\nThe strap goes over its top and under the deck, through the two slots. Pull it tight.\nDon't plug it in yet.",
    "moves": [
     {
+     "on": "hub",
+     "up": "+z"
+    },
+    {
      "add": "battery",
-     "on": "cradle",
-     "from": "-y",
-     "slide": [
-      0,
-      0,
-      20
-     ]
+     "on": "deck",
+     "from": "+z"
     },
     {
      "add": "strap",
-     "on": "cradle",
-     "from": "-y"
+     "on": "deck",
+     "from": "+z"
     }
    ]
   },
   {
-   "title": "Hover on a safety line first",
-   "note": "Hang the rocket on a line from overhead, tied around the battery frame. Keep the slack shorter than the body, so the line should stay clear of the propellers.\nPush in the arming plug last, reaching in from above, then step back at least 5 m. Everyone wears safety glasses.\nLift off gently, and keep a thumb on the stop button."
+   "title": "Tie the safety cord",
+   "note": "Pass it down one of the two round holes in the deck, under the deck, and up the other. Tie it in a loop above the battery.\nThread the free end up through the hole in the nose tip.\nUse it for every test until you trust the rocket.",
+   "show": [
+    "deck",
+    "nose"
+   ]
+  },
+  {
+   "title": "Slide on the body tube",
+   "note": "Pull the cord through and lower the tube over the battery, its slots over the two loose screws.\nTighten them just past finger-tight, not hard. If the rocket falls over, the tube is meant to slip here before anything breaks.",
+   "moves": [
+    {
+     "add": "body_tube",
+     "on": "deck",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "First run: held down",
+   "note": "Stand it on the floor. Put the spare tube through the collar's holes and clamp both ends to something heavy.\nPlug in the battery last, from the front, and step back at least 5 m. Everyone wears safety glasses.\nBring the power up slowly, and stop if it shakes or whines. Then unplug the battery and check every screw."
+  },
+  {
+   "title": "Second: rock it on the tube",
+   "note": "Tie the ends of the spare tube down on two stands, high enough that the feet hang free.\nUse the upper holes, so it hangs upright by itself. Keep the power below half.\nNudge the nose with a stick. It should come back upright. Then put the tube through the other way and test again."
+  },
+  {
+   "title": "Third: hang it from the cord",
+   "note": "Hang it from something overhead that holds 20 kg, feet about 200 mm off the ground.\nPut a short loop of bungee in the line. Without it, the jerk of a catch can crack the deck.\nLift off by less than 250 mm, hover and cut the power. The cord should catch it.\nFly without the cord only after many boring flights in a row."
   }
  ],
  "flexible": [

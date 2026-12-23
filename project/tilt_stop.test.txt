@@ -1,0 +1,80 @@
+{
+ "title": "Tilt stop in a fall",
+ "format": "2.127",
+ "target": 2,
+ "body": "block",
+ "dependsOn": [
+  "fork",
+  "motor",
+  "hub",
+  "body_tube",
+  "nose",
+  "battery"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "d1z0m3j72166136261:067zc,155qd,1y3aj,2exv5 plp8c tntfp 0.17 162000 0 0 0 -79,4h9r5,54xfu,593qj,6bgmv bz608 tntfp 0.0443 770000 0 0 0 256.9,991gl,c3dxe,cie9w,czyni,dybfw 6a6x8 jlyp7 0.0219 95700 0 0 0 -17.2,gr9li,i0q8d,mmu5r,npji3,ow00m,p1bpw,stak5 48i79 tntfp 0.137 67600 0 0 0 239.9,tp2r7,v3fcz,x7wfd u3tfw tntfp 0.0507 1350000 0 0 0 430,xkx4e,yn7b3 0p002 nsup5 0.127 720000 0 0 0 28.8",
+  "touchedWhenRun": [1,1,0.96,1,1],
+  "ranOn": "d1z0m3j72166136261z 888029318 2483018929 [0,0,1] 3773720905 1"
+ },
+ "partBox": [
+  [-31.5,-19.98,-24.6],
+  [31.5,22.8,9]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "weaker print",
+   "strength": 0.67
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Back pivot",
+   "faces": [
+    "back_screw hole [0,-1,0] from [-1.6,9,-1.6] to [1.6,22.8,1.6] 0t7z-lpm3-313-@1bvx"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hub's stop",
+   "faces": [
+    "wing flat [0,0,1] from [-31.5,-19.98,9] to [31.5,22.6,9] 0t7z-lpm3-71-@ll1j"
+   ],
+   "spot": [-29.36,0,9],
+   "newtons": [0,0,-77],
+   "supports": false
+  },
+  {
+   "name": "Fork, right pivot",
+   "faces": [
+    "lower_flange flat [1,0,0] from [11,-12,-24.6] to [11,22.8,5.8] 0t7z-lpm3-34-@lmfl"
+   ],
+   "through": [24,0,-15.5],
+   "newtons": [0,0,-47.7],
+   "supports": false
+  },
+  {
+   "name": "Fork, left pivot",
+   "faces": [
+    "left_screw hole [1,0,0] from [-22.8,-1.6,-17.1] to [-9,1.6,-13.9] 0t7z-lpm3-313-@co2r"
+   ],
+   "through": [-23.4,0,-15.5],
+   "newtons": [0,0,47.7],
+   "supports": false
+  },
+  {
+   "name": "Front servo",
+   "faces": [
+    "wing flat [0,-1,0] from [-22.3,-11,-8.6] to [15,-11,9] 0t7z-eikz-49-rtg2-zsfz-@mi2g"
+   ],
+   "through": [0,-24,0],
+   "newtons": [0,0,30.6843162],
+   "supports": true
+  }
+ ]
+}

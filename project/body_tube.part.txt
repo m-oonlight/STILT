@@ -1,0 +1,63 @@
+partdown 2
+part "Body tube" {
+  material "PETG"
+  color "#5d6269"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param d: length = 76 in 75..84 "Body diameter"
+  param long: length = 123 in 60..170 "Length"
+  param wall: length = 0.9 in 0.8..2.4 "Wall"
+  param skirt: length = 1.2 in 1.2..1.6 "Wall at the lower end"
+  param rim_h: length = 10.6 in 10..15 "Height inside the nose"
+  param ring_r: length = 21.6 in 20..27 "Ring that steadies the battery"
+  param ring_z: length = 68 in 40..90 "Height of that ring"
+  param screw_z: length = 8 in 6..12 "Lower screws above the lower end"
+  param seat_z: length = 13.5 in 9..14 "Deck top above the lower end"
+  param nose_z: length = 5.95 in 5..9 "Upper screws above the joint"
+
+  // A plain thin tube. It is thicker only at the lower end, which slides over the battery deck and rests on the deck's edge with a sloped ring, and at the neck that goes up into the nose.
+  let R = d / 2
+  let neck = R - 1.4
+  let ledge = long - 0.05
+  let top = ledge + rim_h
+  let foot = 0.4
+  sketch side on xz {
+    wall_line = polygon([[R - skirt, foot], [R - skirt + foot, 0], [R, 0], [R, ledge], [neck, ledge], [neck, top - 0.4], [neck - 0.4, top], [neck - 1.2, top], [neck - 1.2, ledge - 0.65], [R - wall, ledge - 0.65 - R + wall + neck - 1.2], [R - wall, seat_z + 1.3], [R - 3.1, seat_z + 1.3], [R - 3.1, seat_z - 0.25], [R - skirt, seat_z - 2.15]])
+  }
+  tube = revolve(side, axis: y)
+
+  // Two blocks for the nose's screws. Their undersides lean 45 degrees, so they print without supports.
+  sketch block_side on xz { block = polygon([[27.4, long + 1.7], [27.4, top], [neck - 0.3, top], [neck - 0.3, long - 5], [R - wall + 0.4, long - 6.5], [R - wall + 0.4, long - 8.4]]) }
+  block = extrude(block_side, 9.2, both: true)
+  other_block = spin(block, count: 2, about: z)
+
+  // why: four pads instead of a whole ring, beside the battery's four corners. They keep its top from swinging, and leave the front and back free for the safety cord. They lean 45 degrees, to print without supports.
+  let zr = ring_z - (R - wall - ring_r)
+  let from_x = 70.6 deg
+  frame pad_plane = place(origin: [0, 0, 0], z: [sin(from_x), -cos(from_x), 0], x: [cos(from_x), sin(from_x), 0])
+  sketch pad_half on pad_plane {
+    pad = polygon([[R - wall + 0.5, zr - 0.5], [ring_r, ring_z], [ring_r, ring_z + 1.7], [R - wall + 0.4, zr + 1.3]])
+  }
+  pad = revolve(pad_half, axis: y, angle: 32 deg)
+  other_side_pad = mirror(pad, across: yz)
+  back_pads = mirror(pad + other_side_pad, across: xz)
+
+  // why: straight slots, held only by how tight the two screws are. If the rocket falls over, the tube slips here instead of breaking the deck or the leg hub.
+  sketch slot_plan on yz(R + 1) { slot = slot(from: [0, screw_z], to: [0, -4], width: 3.5) }
+  slot = cut(slot_plan, depth: 8)
+  other_slot = spin(slot, count: 2, about: z)
+
+  // Holes for the nose's screws. Their nuts drop into slots from above.
+  sketch screw_plan on yz(neck + 1) { screw = circle(d: 3.3, center: [0, long + nose_z]) }
+  screw_hole = cut(screw_plan, depth: neck + 1 - 27.4)
+  other_screw_hole = spin(screw_hole, count: 2, about: z)
+  sketch nut_plan on xy(top) { nuts = rect(2.7, 5.7, center: [32.6, 0]) + rect(2.7, 5.7, center: [-32.6, 0]) }
+  nut_slots = cut(nut_plan, depth: top - long - nose_z + 3.4)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_heads = spin(place(origin: [R, 0, screw_z], z: [1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
+  frame nose_seat = place(origin: [0, 0, long], z: [0, 0, 1], x: [1, 0, 0])
+  frame nose_nuts = spin(place(origin: [33.9, 0, long + nose_z], z: [-1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

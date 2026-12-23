@@ -2,19 +2,18 @@ partdown 2
 part "Nose cone" {
   material "PETG"
   color "#5d6269"
-  made by print(walls: 3, infill: 15)
+  made by print(walls: 2, infill: 15)
   or made by print(process: "SLS"), material "PA12"
 
   param d: length = 76 in 75..84 "Base diameter"
   param long: length = 250 in 200..260 "Length before the tip is rounded"
-  param wall: length = 1.2 in 1.2..2.4 "Wall"
+  param wall: length = 0.9 in 0.8..2.4 "Wall"
+  param skirt: length = 1.2 in 1.2..1.6 "Wall at the lower end"
   param tip_r: length = 6 in 5.5..10 "Radius where the round tip starts"
   param cord_d: length = 5.5 in 4..6 "Hole for the safety cord"
-  param ring_r: length = 21.6 in 20..27 "Ring that steadies the battery"
-  param ring_z: length = 66 in 40..90 "Height of that ring"
-  param screw_z: length = 6.35 in 5..9 "Nose screws above the base"
+  param screw_z: length = 5.95 in 5..9 "Nose screws above the base"
 
-  // A tangent ogive: one big arc that leaves the base upright, closed by a round tip with a hole for the safety cord.
+  // A tangent ogive: one big arc that leaves the base upright, closed by a round tip with a hole for the safety cord. It is a little thicker at the lower end, where the screws grip it.
   let base_r = d / 2
   let big = (base_r * base_r + long * long) / (2 * base_r)
   let axis_x = base_r - big
@@ -24,26 +23,16 @@ part "Nose cone" {
   let hr = cord_d / 2
   let inner = formula(z, is: sqrt((big - wall) * (big - wall) - z * z) + axis_x)
   let zf = zt - 24
+  let zs = 14
   sketch side on xz {
-    half = path([base_r - wall, 0.8], line([base_r - 0.4, 0]), line([base_r, 0]), arc([tip_r, zt], center: [axis_x, 0], way: ccw), arc([hr, zc + sqrt(ball * ball - hr * hr)], center: [0, zc], way: ccw), line([hr, zf + inner(zf) - hr]), line([inner(zf), zf]), arc([base_r - wall, 0.8], center: [axis_x, 0], way: cw))
+    half = path([base_r - skirt, 0.4], line([base_r - skirt + 0.4, 0]), line([base_r, 0]), arc([tip_r, zt], center: [axis_x, 0], way: ccw), arc([hr, zc + sqrt(ball * ball - hr * hr)], center: [0, zc], way: ccw), line([hr, zf + inner(zf) - hr]), line([inner(zf), zf]), arc([inner(zs), zs], center: [axis_x, 0], way: cw), line([base_r - skirt, 13]))
   }
   cone = revolve(side, axis: y)
 
-  // Funnel inside that slips over the battery and keeps its top from swinging. It leans 45 degrees, so it prints without supports.
-  let zr = ring_z - (inner(ring_z) - ring_r)
-  sketch ring_half on xz {
-    ring = polygon([[inner(zr) + 0.6, zr - 0.6], [ring_r, zr + inner(zr) - ring_r], [ring_r, zr + inner(zr) - ring_r + 1.7], [inner(zr) + 0.4, zr + 1.3]])
-  }
-  ring = revolve(ring_half, axis: y)
-
-  // Hooked slots: drop the nose over the two loose screws, twist it, and tighten them.
-  sketch hook_plan on yz(base_r + 1) {
-    level = slot(from: [0, screw_z], to: [9, screw_z], width: 3.5)
-    entry = rect(3.5, screw_z + 1, center: [9, (screw_z - 1) / 2])
-    hook = level + entry
-  }
-  hook = cut(hook_plan, depth: 8)
-  other_hook = spin(hook, count: 2, about: z)
+  // Two plain holes. The nose stays on the body tube, and both come off together to reach the battery.
+  sketch screw_plan on yz(base_r + 1) { screw = circle(d: 3.4, center: [0, screw_z]) }
+  screw_hole = cut(screw_plan, depth: 8)
+  other_screw_hole = spin(screw_hole, count: 2, about: z)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_heads = spin(place(origin: [base_r, 0, screw_z], z: [1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
