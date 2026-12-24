@@ -1,6 +1,8 @@
-{"v": 1, "createdOnFiles": {"v": 1, "at": "2026-12-23T01:40:00Z"}, "title": "Electric hopper rocket", "units": "metric", "couldInjure": true,"suggest":[
+{"v": 1, "createdOnFiles": {"v": 1, "at": "2026-12-23T01:40:00Z"}, "title": "Electric hopper rocket", "units": "metric", "couldInjure": true, "risks": ["injury"],
+ "suggest":[
  {"title": "Try it", "about": "Hop, rock on a rod, hang from a cord"},
  {"title": "Build it", "about": "What to buy, print, cut and assemble"},
  {"title": "Estimate hover", "about": "Estimate flight time against weight"},
  {"title": "Check wind", "about": "Estimate the wind it can hover in"},
- {"title": "Test crash", "about": "Does the nose survive a fall sideways"}]}
+ {"title": "Test crash", "about": "Does the nose survive a fall sideways"}],
+ "safetyCheck":{"risks":["injury"],"outcome":"done","at":"2026-12-24T05:02:38.932Z"}}

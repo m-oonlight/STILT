@@ -85,6 +85,7 @@
   "Soldering iron, 60 W or more",
   "Wire strippers and side cutters",
   "Multimeter",
+  "Luggage scale that reads 10 kg",
   "Balance charger for 3S LiPo",
   "Computer with QGroundControl and the Arduino IDE"
  ],
@@ -422,7 +423,7 @@
   },
   {
    "title": "Set the motor's rest screw",
-   "note": "It should stop the motor's rear half sliding up when the propellers push.\nOn the motor, measure from the back of its red ring down to the cap inside: about 8.3 mm.\nPut an M{rest_screw.d} × {rest_screw.long} screw up through the middle bearing, with a nut below it and a nut above.\nSet the screw's head 0.3 mm less than that below the plate, then lock both nuts against the bearing.",
+   "note": "It should stop the motor's rear half sliding up when the propellers push.\nOn the motor, measure from the back of its red ring down to the cap inside: about 8.3 mm.\nPut an M{rest_screw.d} × {rest_screw.long} screw up through the middle bearing, with a nut below it and a nut above.\nSet the screw's head 0.3 mm less than that below the plate. Put blue threadlocker on the threads, off the plastic, then lock both nuts against the bearing.",
    "moves": [
     {
      "add": [
@@ -493,7 +494,7 @@
   },
   {
    "title": "Bolt on the motor",
-   "note": "Drop four nuts into the lanes on top of the fork's plate.\nHold the motor's red ring against the plate, shafts pointing away from the hub.\nM{motor_screws.d} × {motor_screws.long} screws go up through the ring. Slide each nut along its lane until its screw catches.\nThese four screws are all that hold the motor, so it comes off quickly.",
+   "note": "Drop four nuts into the lanes on top of the fork's plate.\nHold the motor's red ring against the plate, shafts pointing away from the hub.\nPut a small drop of blue threadlocker on each M{motor_screws.d} × {motor_screws.long} screw, and keep it off the plastic.\nRun them up through the ring. Slide each nut along its lane until its screw catches.\nThese four screws are all that hold the motor. Blue threadlocker still lets them undo.",
    "moves": [
     {
      "add": [
@@ -709,14 +710,14 @@
   },
   {
    "title": "Load the flight software",
-   "note": "Hold the flight controller's boot button while you plug in USB, and flash ArduCopter for this board.\nFrame: CoaxCopter (FRAME_CLASS 9).\nOutputs 1 and 2 are Motor 5 and Motor 6. Outputs 5 and 6 are Motor 1 (upper servo) and Motor 2 (lower servo).\nSet AHRS_ORIENTATION so the horizon reads level with the board upright.\nLow battery: Land at 10.8 V.",
+   "note": "Hold the flight controller's boot button while you plug in USB, and flash ArduCopter for this board.\nFrame: CoaxCopter (FRAME_CLASS 9).\nOutputs 1 and 2 are Motor 5 and Motor 6. Outputs 5 and 6 are Motor 1 (upper servo) and Motor 2 (lower servo).\nSet AHRS_ORIENTATION so the horizon reads level with the board upright.\nFlight mode: Stabilize for every test here, so the throttle sets the power directly.\nLow battery: Land at 10.8 V. Lost gamepad: Land (FS_THR_ENABLE 3).",
    "show": [
     "flight_board"
    ]
   },
   {
    "title": "Load the ESP32 sketch",
-   "note": "It reads the gamepad over Bluetooth and sends the sticks on as CRSF. It still has to be written.\nCheck that the sticks move in QGroundControl. Then switch the gamepad off: the flight controller should report a lost link.",
+   "note": "It reads the gamepad over Bluetooth and sends it on as CRSF. It still has to be written.\nPut the power on the R2 trigger, which springs back to zero. A stick springs back to its middle, which can be enough power to hover.\nGive one button Motor Emergency Stop (option 31) and another arm/disarm (option 153).\nCheck each one in QGroundControl. Then switch the gamepad off: the flight controller should report a lost link.",
    "show": [
     "radio"
    ]
@@ -1120,7 +1121,7 @@
   },
   {
    "title": "Check every direction",
-   "note": "Still no propellers. Put a tape flag on each shaft.\nSeen from above, output 1 should turn the motor's lower half counterclockwise, and output 2 the thin shaft clockwise. If one runs backward, swap any two of its three wires.\nLean the rocket by hand: the motor's lower end should swing away from the lean. If not, reverse that servo in the software.\nLimit both servos to 13° each way, just short of the printed stops.",
+   "note": "Still no propellers. Put a tape flag on each shaft.\nSeen from above, output 1 should turn the motor's lower half counterclockwise, and output 2 the thin shaft clockwise. If one runs backward, swap any two of its three wires.\nTake the flags off. Arm it and hold it firmly, because the servos only follow the sticks until it's armed.\nLean the rocket by hand: the motor's lower end should swing away from the lean. If not, reverse that servo in the software.\nLimit both servos to 13° each way, just short of the printed stops.",
    "show": [
     "motor",
     "fork",
@@ -1128,8 +1129,15 @@
    ]
   },
   {
+   "title": "Try every way to stop it",
+   "note": "Still no propellers. Arm it, squeeze R2 a little, and try each of these:\nThe stop button should stop both shafts at once.\nLetting go of R2 should drop them to a slow idle, then stop them within about 15 seconds.\nSwitching the gamepad off should slow them, then stop them.\nIf one of these doesn't work, don't fit the propellers yet.",
+   "show": [
+    "motor"
+   ]
+  },
+  {
    "title": "Fit the propellers",
-   "note": "Battery unplugged.\nFit them as the motor's leaflet shows, but with the lettering facing up, toward the motor. They push from below.\nThe one that pushes air down when it turns counterclockwise, seen from above, goes nearest the motor.\nTurn both by hand and check that they clear each other, the wires and the legs.",
+   "note": "Battery unplugged, fuse out. From now on, take the fuse out before any work on the rocket.\nFit them as the motor's leaflet shows, but with the lettering facing up, toward the motor. They push from below.\nThe one that pushes air down when it turns counterclockwise, seen from above, goes nearest the motor.\nTurn both by hand and check that they clear each other, the wires and the legs.",
    "moves": [
     {
      "on": "hub",
@@ -1192,13 +1200,27 @@
    ]
   },
   {
-   "title": "Strap in the battery",
-   "note": "Stand it on the deck, leads down through the front of the opening.\nThe strap goes over its top and under the deck, through the two slots. Pull it tight.\nDon't plug it in yet.",
+   "title": "Tie the safety cord",
+   "note": "Pass it down one of the two round holes in the deck, under the deck, and up the other.\nTie the two sides together about 290 mm above the deck. A lower knot would press the cord into the battery's edges.\nLeave the long end free. Use the cord for every test until you trust the rocket.",
    "moves": [
     {
      "on": "hub",
      "up": "+z"
-    },
+    }
+   ]
+  },
+  {
+   "title": "Pull-test the cord",
+   "note": "Do this before the battery goes in.\nHold the leg hub down, and pull the cord up to 10 kg with a luggage scale.\nThe deck shouldn't crack or shift. If it does, print it again before you go on.",
+   "show": [
+    "deck",
+    "hub"
+   ]
+  },
+  {
+   "title": "Strap in the battery",
+   "note": "Stand it on the deck between the two sides of the cord, leads down through the front of the opening.\nThe strap goes over its top and under the deck, through the two slots. Pull it tight.\nDon't plug it in yet.",
+   "moves": [
     {
      "add": "battery",
      "on": "deck",
@@ -1212,16 +1234,8 @@
    ]
   },
   {
-   "title": "Tie the safety cord",
-   "note": "Pass it down one of the two round holes in the deck, under the deck, and up the other. Tie it in a loop above the battery.\nThread the free end up through the hole in the nose tip.\nUse it for every test until you trust the rocket.",
-   "show": [
-    "deck",
-    "nose"
-   ]
-  },
-  {
    "title": "Slide on the body tube",
-   "note": "Pull the cord through and lower the tube over the battery.\nRun a nut up to the head of each M{tube_screws.d} × {tube_screws.long} screw. Push the screws in through the round holes in the tube's sides, and tighten them.\nThey press on the deck, not on the tube, so a little play in the tube is normal.\nIf the rocket falls over, their heads are meant to dig into the tube before the deck breaks.",
+   "note": "Thread the cord up through the hole in the nose tip. Pull it through, and lower the tube over the battery.\nRun a nut up to the head of each M{tube_screws.d} × {tube_screws.long} screw. Push the screws in through the round holes in the tube's sides, and tighten them.\nThey press on the deck, not on the tube, so a little play in the tube is normal.\nIf the rocket falls over, their heads are meant to dig into the tube before the deck breaks.",
    "moves": [
     {
      "add": "body_tube",
@@ -1256,15 +1270,31 @@
   },
   {
    "title": "First run: held down",
-   "note": "Stand it on the floor. Put the spare tube through the collar's holes and clamp both ends to something heavy.\nPlug in the battery last, from the front, and step back at least 5 m. Everyone wears safety glasses.\nBring the power up slowly, and stop if it shakes or whines. Then unplug the battery and check every screw."
+   "note": "Stand it on the floor. Put the spare tube through the collar's holes and clamp both ends to something heavy.\nTie the cord's loose end to something overhead, so none of it can hang down to the propellers.\nPut the fuse in. Plug in the battery last, from the front, and step back at least 5 m. Everyone wears safety glasses.\nBring the power up slowly, for 30 seconds at most. Stop if it shakes or whines."
+  },
+  {
+   "title": "Stop it and look it over",
+   "note": "Disarm, and wait until both propellers have stopped. Then unplug the battery.\nFeel the plate above the motor. If it's too hot to keep a finger on, don't run it any longer: PETG softens with heat.\nOnce it has cooled, check the four motor screws, then every other screw.",
+   "show": [
+    "motor",
+    "fork"
+   ]
   },
   {
    "title": "Second: rock it on the tube",
-   "note": "Tie the ends of the spare tube down on two stands, high enough that the feet hang free.\nUse the upper holes, so it hangs upright by itself. Keep the power below half.\nNudge the nose with a stick. It should come back upright. Then put the tube through the other way and test again."
+   "note": "Tie the ends of the spare tube down on two stands, high enough that the feet hang free. Use the upper holes.\nBefore you plug in, check that it hangs upright by itself. If it tips over, tape a coin to each foot.\nTie the cord up overhead. Then stand 5 m back with glasses on, and keep the power below half.\nLean it a little with the stick and let go. It should come back upright. If it swings more each time, press the stop button.\nUnplug it, put the tube through the other way and test again."
   },
   {
    "title": "Third: hang it from the cord",
-   "note": "Hang it from something overhead that holds 20 kg, feet about 200 mm off the ground.\nPut a short loop of bungee in the line. Without it, the jerk of a catch can crack the deck.\nLift off by less than 250 mm, hover and cut the power. The cord should catch it.\nFly without the cord only after many boring flights in a row."
+   "note": "Hang it from something overhead that holds 20 kg, feet about 200 mm off the ground.\nPut a short loop of bungee in the line. Without it, the jerk of a catch can crack the deck.\nStand 5 m back with glasses on. Lift off by less than 250 mm, hover and cut the power. The cord should catch it.\nFly without the cord only after many boring flights in a row. It weighs over 250 g, so check the drone rules before you fly outdoors."
+  },
+  {
+   "title": "After every run",
+   "note": "Disarm, wait for the propellers to stop, and unplug the battery.\nTake the battery out to charge it. Charge it in the fireproof bag, never inside the rocket.\nAfter any fall, take it out and look at it. Don't use it again if it's dented, puffy or under 9 V.",
+   "show": [
+    "battery",
+    "fuse"
+   ]
   }
  ],
  "flexible": [
