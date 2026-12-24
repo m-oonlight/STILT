@@ -2,7 +2,7 @@ partdown 2
 part "Leg hub" {
   material "PETG"
   color "#5d6269"
-  made by print(walls: 5, infill: 50)
+  made by print(walls: 5, infill: 65)
   or made by print(process: "SLS"), material "PA12"
 
   param foot_r: length = 340 in 325..350 "Feet from the center"

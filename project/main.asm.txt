@@ -2,7 +2,7 @@ partdown 2
 assembly "Electric hopper rocket" {
   param foot_r: length = 340 in 325..350 "Feet from the center"
   param hub_z: length = 218 in 212..235 "Hub above the ground"
-  param tube_long: length = 123 in 60..170 "Body tube under the nose"
+  param tube_long: length = 126 in 60..170 "Body tube under the nose"
 
   // The legs' lean and length, and the body rods' length, follow from where the feet stand and what is stacked on the hub.
   let lean = atan2(foot_r - 36, hub_z + 27)
@@ -109,10 +109,13 @@ assembly "Electric hopper rocket" {
   joint deck_screw_fix = fixed(deck.clamp_heads, deck_screws.under_head, same_way: true)
   use deck_nuts = part("plain_nut.part", copies: 4)
   joint deck_nut_fix = fixed(deck.clamp_nuts, deck_nuts.seat, same_way: true)
-  use tube_screws = part("screw.part", long: 10, copies: 2)
-  joint tube_screw_fix = fixed(body_tube.screw_heads, tube_screws.under_head, same_way: true)
+  // why: these tighten onto the deck, with a nut under each head, and not onto the tube. So a fall shouldn't tear the deck, however hard they're done up.
+  use tube_spacers = part("plain_nut.part", copies: 2)
+  joint tube_spacer_fix = fixed(deck.tube_spacers, tube_spacers.seat, same_way: true)
+  use tube_screws = part("screw.part", long: 12, copies: 2)
+  joint tube_screw_fix = fixed(deck.tube_heads, tube_screws.under_head, same_way: true)
   use tube_nuts = part("plain_nut.part", copies: 2)
-  joint tube_nut_fix = fixed(deck.nose_nuts, tube_nuts.seat, same_way: true)
+  joint tube_nut_fix = fixed(deck.tube_nuts, tube_nuts.seat, same_way: true)
   use nose_screws = part("screw.part", long: 10, copies: 2)
   joint nose_screw_fix = fixed(nose.screw_heads, nose_screws.under_head, same_way: true)
   use nose_nuts = part("plain_nut.part", copies: 2)

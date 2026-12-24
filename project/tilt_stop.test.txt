@@ -1,25 +1,26 @@
 {
  "title": "Tilt stop in a fall",
- "format": "2.127",
+ "format": "3.145",
  "target": 2,
  "body": "block",
- "dependsOn": [
-  "fork",
-  "motor",
-  "hub",
-  "body_tube",
-  "nose",
-  "battery"
+ "inputs": [
+  "motor.grams + fork.grams + prop_upper.grams + prop_lower.grams",
+  "battery.grams + motor.grams + hub.grams + block.grams + fork.grams + deck.grams + body_tube.grams + nose.grams + legs.grams + feet.grams",
+  "(2.75 mm - body_tube.slot_w / 2) * (36.3 mm - body_tube.pad_x) * 2 * 53.7 MPa",
+  "main.foot_r",
+  "main.hub_z",
+  "main.tube_long + nose.long"
  ],
  "partMaterial": "PETG",
- "partMade": {
-  "formedBy": "",
-  "others": "d1z0m3j72166136261:067zc,155qd,1y3aj,2exv5 plp8c tntfp 0.17 162000 0 0 0 -79,4h9r5,54xfu,593qj,6bgmv bz608 tntfp 0.0443 770000 0 0 0 256.9,991gl,c3dxe,cie9w,czyni,dybfw 6a6x8 jlyp7 0.0219 95700 0 0 0 -17.2,gr9li,i0q8d,mmu5r,npji3,ow00m,p1bpw,stak5 48i79 tntfp 0.137 67600 0 0 0 239.9,tp2r7,v3fcz,x7wfd u3tfw tntfp 0.0507 1350000 0 0 0 430,xkx4e,yn7b3 0p002 nsup5 0.127 720000 0 0 0 28.8",
-  "touchedWhenRun": [1,1,0.96,1,1],
-  "ranOn": "d1z0m3j72166136261z 888029318 2483018929 [0,0,1] 3773720905 1"
+ "madeFor": {
+  "loads": "source=d9lnqxy2166136261;axis=z;parts=067zc,3,2 155qd,4,0 1y3aj,2,2 2exv5,1,0 4h9r5,2,2 54xfu,38,2 593qj,1,0 6bgmv,1,0 991gl,1,0 c3dxe,1,0 cie9w,4,0 czyni,35,6 dybfw,1,1 gr9li,1,0 i0q8d,1,0 mmu5r,1,0 npji3,1,0 ow00m,4,4 p1bpw,1,0 stak5,1,0 tp2r7,1,0 v3fcz,2,0 x7wfd,1,0 xkx4e,1,0 yn7b3,1,1;067zc:contact=-31.5,31.5,-27,-5.8,-23,5.8 -19.5,22.8,-5.8,22.8,5.8,22.8 -24.6,9,-21.3,-5.8,-9.8,5.8;1y3aj:contact=-31.5,31.5,-10,20.2,10,24 -19.5,22.8,-19.5,-10,-19.5,10 -24.6,9,-24.6,-10,-5.5,9;4h9r5:contact=-31.5,31.5,-21.7,-5,10.5,22.5 -19.5,22.8,-19.5,-10.5,5,21.7 -24.6,9,-21.5,-6,-9.5,6;54xfu:contact=-31.5,31.5,-8.9,-3.2,-6.5,3.2 -19.5,22.8,-3.2,6.5,3.2,8.9 -24.6,9,-18.3,-2.8,-12.8,2.8;czyni:contact=-31.5,31.5,-30,-2.7,21.5,21.5,21.5,21.5,-7,2.8,31.5,31.5,31.5,31.5 -19.5,22.8,-8.9,-2.7,-1.9,-1.9,5.1,7,-5.1,1.9,1.9,2.8,8.9,22.8 -24.6,9,-24.4,-18.2,-17.4,-17.4,-10.4,-2.7,-20.6,-13.6,-13.6,-12.8,-6.6,2.7;dybfw:contact=-31.5,31.5,-29.5,29.5 -19.5,22.8,-19.5,20.5 -24.6,9,-24.6,2.6;ow00m:contact=-31.5,31.5,-31.5,-31.5,20.4,20.5,-20.5,-20.4,31.5,31.5 -19.5,22.8,-19.5,-19.5,20.4,20.5,-19.5,-19.5,22.8,22.8 -24.6,9,-24.6,-24.6,-24.6,-24.6,9,9,9,9;yn7b3:contact=-31.5,31.5,-31.5,31.5 -19.5,22.8,-19.5,22.8 -24.6,9,-10.5,9;yn7b3:material=PETG;czyni:material=304 stainless;dybfw:material=PETG;motor.grams + fork.grams + prop_upper.grams + prop_lower.grams=209.5086;battery.grams + motor.grams + hub.grams + block.grams + fork.grams + deck.grams + body_tube.grams + nose.grams + legs.grams + feet.grams=648.429;(2.75 mm - body_tube.slot_w / 2) * (36.3 mm - body_tube.pad_x) * 2 * 53.7 MPa=144.99;main.foot_r=340;main.hub_z=218;main.tube_long + nose.long=376;#=1nyi5yg",
+  "touches": "0=1;0:yn7b3=1;0:czyni=1;0:dybfw=0.9;1=1;1:yn7b3=1;2=0.99;2:yn7b3=0.42;2:4h9r5=0.49;2:dybfw=0.93;3=1;3:czyni=1;3:dybfw=1;4=1;4:yn7b3=1;4:4h9r5=0.54;4:dybfw=0.63",
+  "strength": "formed=",
+  "answer": "source=d9lnqxy2166136261;axis=z;solid=2842047393;strength=2483018929;up=[0,0,1];asked=3682558987;seconds=15",
+  "edges": "b29uwg=none;1yucrj1=none;15x6iw8=none;1x83jbf=none"
  },
  "partBox": [
-  [-31.5,-19.98,-24.6],
+  [-31.5,-19.5,-24.6],
   [31.5,22.8,9]
  ],
  "partUp": [0,0,1],
@@ -43,10 +44,10 @@
   {
    "name": "Hub's stop",
    "faces": [
-    "wing flat [0,0,1] from [-31.5,-19.98,9] to [31.5,22.6,9] 0t7z-lpm3-71-@ll1j"
+    "wing flat [0,0,1] from [-31.5,-19.5,9] to [31.5,22.6,9] 0t7z-lpm3-71-@ll1j"
    ],
-   "spot": [-29.36,0,9],
-   "newtons": [0,0,-77],
+   "spot": [-29.36,0.25,9],
+   "newtons": [0,0,-66.8],
    "supports": false
   },
   {
@@ -55,7 +56,7 @@
     "lower_flange flat [1,0,0] from [11,-12,-24.6] to [11,22.8,5.8] 0t7z-lpm3-34-@lmfl"
    ],
    "through": [24,0,-15.5],
-   "newtons": [0,0,-47.7],
+   "newtons": [0,0,-41.4],
    "supports": false
   },
   {
@@ -64,16 +65,16 @@
     "left_screw hole [1,0,0] from [-22.8,-1.6,-17.1] to [-9,1.6,-13.9] 0t7z-lpm3-313-@co2r"
    ],
    "through": [-23.4,0,-15.5],
-   "newtons": [0,0,47.7],
+   "newtons": [0,0,41.4],
    "supports": false
   },
   {
    "name": "Front servo",
    "faces": [
-    "wing flat [0,-1,0] from [-22.3,-11,-8.6] to [15,-11,9] 0t7z-eikz-49-rtg2-zsfz-@mi2g"
+    "wing flat [0,-1,0] from [-22.3,-11,-8.6] to [15,-11,9] 0t7z-eikz-49-guev-zjnr-@mi2g"
    ],
    "through": [0,-24,0],
-   "newtons": [0,0,30.6843162],
+   "newtons": [0,0,26.2010365],
    "supports": true
   }
  ]

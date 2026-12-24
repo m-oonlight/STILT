@@ -2,18 +2,21 @@ partdown 2
 part "Body tube" {
   material "PETG"
   color "#5d6269"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 2, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
   param d: length = 76 in 75..84 "Body diameter"
-  param long: length = 123 in 60..170 "Length"
+  param long: length = 126 in 60..170 "Length"
   param wall: length = 0.9 in 0.8..2.4 "Wall"
   param skirt: length = 1.2 in 1.2..1.6 "Wall at the lower end"
   param rim_h: length = 10.6 in 10..15 "Height inside the nose"
-  param ring_r: length = 21.6 in 20..27 "Ring that steadies the battery"
-  param ring_z: length = 68 in 40..90 "Height of that ring"
-  param screw_z: length = 8 in 6..12 "Lower screws above the lower end"
-  param seat_z: length = 13.5 in 9..14 "Deck top above the lower end"
+  param ring_r: length = 22 in 20..27 "Ring that steadies the battery"
+  param ring_z: length = 71 in 40..90 "Height of that ring"
+  param screw_z: length = 10.3 in 8..13 "Lower screws above the lower end"
+  param slot_w: length = 4.5 in 3.8..5 "Slots that the screw heads crush in a fall"
+  param pad_x: length = 33.6 in 31..36.4 "Inside radius of the thick pads around those screws"
+  param flat_x: length = 36.7 in 36..37.6 "Flats around those screws, from the middle"
+  param seat_z: length = 16.5 in 12..18 "Deck top above the lower end"
   param nose_z: length = 5.95 in 5..9 "Upper screws above the joint"
 
   // A plain thin tube. It is thicker only at the lower end, which slides over the battery deck and rests on the deck's edge with a sloped ring, and at the neck that goes up into the nose.
@@ -43,10 +46,28 @@ part "Body tube" {
   other_side_pad = mirror(pad, across: yz)
   back_pads = mirror(pad + other_side_pad, across: xz)
 
-  // why: straight slots, held only by how tight the two screws are. If the rocket falls over, the tube slips here instead of breaking the deck or the leg hub.
-  sketch slot_plan on yz(R + 1) { slot = slot(from: [0, screw_z], to: [0, -4], width: 3.5) }
+  // why: thick pads around the two lower screws, so that a pull on them spreads into the wall instead of tearing it between its layers. They thin out upward.
+  frame thick_plane = place(origin: [0, 0, 0], z: [sin(20 deg), -cos(20 deg), 0], x: [cos(20 deg), sin(20 deg), 0])
+  sketch thick_half on thick_plane { thick = polygon([[pad_x + 0.4, 0], [R - 0.5, 0], [R - 0.5, 38], [R - wall, 38], [pad_x, 16.5], [pad_x, 0.4]]) }
+  thick = revolve(thick_half, axis: y, angle: 40 deg)
+  other_thick = spin(thick, count: 2, about: z)
+
+  // why: each screw's head tightens onto the deck and stands in this hole, so it can't clamp the tube, however hard it's done up. The slot below is narrower than the head. In a fall the head should crush its way down the slot's two edges, at an estimated 145 N, which softens the blow. A wider slot gives way sooner and a narrower one later, so change it only with the deck's fall test.
+  let head_r = 2.75
+  let hole_r = 3.25
+  let hole_z = screw_z + sqrt(hole_r * hole_r - slot_w * slot_w / 4) - sqrt(head_r * head_r - slot_w * slot_w / 4) - 0.05
+  sketch slot_plan on yz(R + 1) {
+    home = slot(from: [0, hole_z], to: [0, hole_z + 1], width: 2 * hole_r)
+    crush = rect(slot_w, hole_z + 2, center: [0, hole_z / 2 - 1])
+    outline = home + crush
+  }
   slot = cut(slot_plan, depth: 8)
   other_slot = spin(slot, count: 2, about: z)
+
+  // A shallow flat around each of those screws, so that its head pulls on the middle of the pad's thickness. It slopes out at the top, to print without supports.
+  sketch flat_side on xz { flat = polygon([[flat_x, -1], [R + 1, -1], [R + 1, 18 + R - flat_x], [flat_x, 17]]) }
+  flat = cut(flat_side, depth: 40, both: true)
+  other_flat = spin(flat, count: 2, about: z)
 
   // Holes for the nose's screws. Their nuts drop into slots from above.
   sketch screw_plan on yz(neck + 1) { screw = circle(d: 3.3, center: [0, long + nose_z]) }
@@ -56,7 +77,6 @@ part "Body tube" {
   nut_slots = cut(nut_plan, depth: top - long - nose_z + 3.4)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame screw_heads = spin(place(origin: [R, 0, screw_z], z: [1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
   frame nose_seat = place(origin: [0, 0, long], z: [0, 0, 1], x: [1, 0, 0])
   frame nose_nuts = spin(place(origin: [33.9, 0, long + nose_z], z: [-1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])

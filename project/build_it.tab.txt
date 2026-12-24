@@ -35,7 +35,11 @@
     "title": "Cut the carbon tubes",
     "note": "Wear a dust mask and safety glasses.\nUse a fine hacksaw blade, and roll the tube a little with each stroke.\nSand the ends square. Wipe up the dust with a damp cloth: it conducts, so keep it away from the electronics.",
     "with": "hand"
-   }
+   },
+   "holdable": [
+    "100 mm",
+    "0 mm"
+   ]
   },
   {
    "name": "PETG or PETG+ filament, 1 kg spool",
@@ -1096,27 +1100,13 @@
    ]
   },
   {
-   "title": "Start the two side screws",
-   "note": "Drop a nut into each small slot in the top of the deck.\nStart an M{tube_screws.d} × {tube_screws.long} screw from each side, and leave a 3 mm gap under its head.",
+   "title": "Drop two nuts in the deck",
+   "note": "One goes in each small slot in the top of the deck, with a dab of super glue.\nThey hold the body tube's two side screws.",
    "moves": [
     {
      "add": "tube_nuts",
      "on": "deck",
      "from": "+z"
-    },
-    {
-     "add": "tube_screws[0]",
-     "on": "deck",
-     "from": "+x",
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "tube_screws[1]",
-     "on": "deck",
-     "from": "-x",
-     "by": "screw",
-     "with": "hex_key"
     }
    ]
   },
@@ -1231,12 +1221,36 @@
   },
   {
    "title": "Slide on the body tube",
-   "note": "Pull the cord through and lower the tube over the battery, its slots over the two loose screws.\nTighten them just past finger-tight, not hard. If the rocket falls over, the tube is meant to slip here before anything breaks.",
+   "note": "Pull the cord through and lower the tube over the battery.\nRun a nut up to the head of each M{tube_screws.d} × {tube_screws.long} screw. Push the screws in through the round holes in the tube's sides, and tighten them.\nThey press on the deck, not on the tube, so a little play in the tube is normal.\nIf the rocket falls over, their heads are meant to dig into the tube before the deck breaks.",
    "moves": [
     {
      "add": "body_tube",
      "on": "deck",
      "from": "+z"
+    },
+    {
+     "add": "tube_spacers[0]",
+     "on": "deck",
+     "from": "+x"
+    },
+    {
+     "add": "tube_screws[0]",
+     "on": "tube_spacers[0]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "tube_spacers[1]",
+     "on": "deck",
+     "from": "-x"
+    },
+    {
+     "add": "tube_screws[1]",
+     "on": "tube_spacers[1]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
     }
    ]
   },

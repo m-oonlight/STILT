@@ -1,25 +1,22 @@
 {
  "title": "Fall on its side",
- "format": "2.127",
+ "format": "3.145",
  "target": 2,
  "body": "hub",
- "dependsOn": [
-  "legs[0]",
-  "rods[0]",
-  "battery",
-  "body_tube",
-  "nose",
-  "deck",
-  "motor",
-  "block",
-  "fork"
+ "inputs": [
+  "battery.grams + motor.grams + hub.grams + block.grams + fork.grams + deck.grams + body_tube.grams + nose.grams + legs.grams + feet.grams",
+  "(2.75 mm - body_tube.slot_w / 2) * (36.3 mm - body_tube.pad_x) * 2 * 53.7 MPa",
+  "main.foot_r",
+  "main.hub_z",
+  "main.tube_long + nose.long"
  ],
  "partMaterial": "PETG",
- "partMade": {
-  "formedBy": "",
-  "others": "d1z0m3j72166136261:067zc,155qd lgp7u zhmng 0.0153 44700 27 0 0 99.6,1y3aj,2exv5 ipi2a tntfp 0.17 162000 0 0 0 -104,4h9r5,54xfu,593qj,6bgmv 0zjsw tntfp 0.0443 770000 0 0 0 231.9,991gl,c3dxe,cie9w,czyni,dybfw 5iivz z8rgu 0.0219 95700 0 0 0 -42.2,gr9li,i0q8d,j9qso nceew wm0lm 0.0345 90600 0 0 1.4 -32.8,mmu5r,npji3,ow00m oyqr8 dk39o 0.0374 46800000 183.2 0 0 -91.6,p1bpw,stak5 xqwru tntfp 0.137 67600 0 0 0 214.9,tp2r7 xoq5q tntfp 0.0284 109000 0 0 0 168.4,v3fcz,x7wfd 0e40l tntfp 0.0507 1350000 0 0 0 405,xkx4e",
-  "touchedWhenRun": [0,1,1,1,1,1,1,1,0,0,0],
-  "ranOn": "d1z0m3j72166136261z 2490103540 2866322735 [0,0,1] 736315147 52"
+ "madeFor": {
+  "loads": "source=d9lnqxy2166136261;axis=z;parts=067zc,3,2 155qd,4,4 1y3aj,2,2 2exv5,1,0 4h9r5,2,2 54xfu,38,5 593qj,1,1 6bgmv,1,0 991gl,1,0 c3dxe,1,0 cie9w,4,0 czyni,35,10 dybfw,1,1 gr9li,1,0 i0q8d,1,0 j9qso,1,1 mmu5r,1,0 npji3,1,0 ow00m,4,4 p1bpw,1,0 stak5,1,0 tp2r7,1,0 v3fcz,2,0 x7wfd,1,0 xkx4e,1,0;067zc:contact=-47.9,47.9,-27,-5.8,-23,5.8 -47.9,47.9,-5.8,23,5.8,27 -35.5,43,-35.5,-30.8,-34.8,-19.3;155qd:contact=-47.9,47.9,-23.3,-23.3,14.9,14.9,-14.9,-14.9,23.3,23.3 -47.9,47.9,-23.3,-23.3,14.9,14.9,-14.9,-14.9,23.3,23.3 -35.5,43,21,21,21,21,43,43,43,43;1y3aj:contact=-47.9,47.9,-10,20.2,10,24 -47.9,47.9,-24,-10,-20.2,10 -35.5,43,-35.5,-35,-30.5,-15;4h9r5:contact=-47.9,47.9,-21.7,-5,10.5,22.5 -47.9,47.9,-22.5,-10.5,5,21.7 -35.5,43,-35.5,-31,-34.5,-19;54xfu:contact=-47.9,47.9,-32.4,-22.2,-3.2,16.6,26.8,-26.8,-16.6,3.2,22.2,32.4 -47.9,47.9,-32.4,-22.2,6.5,16.6,26.8,-26.8,-16.6,8.9,22.2,32.4 -35.5,43,-27.8,33.3,33.3,33.3,33.3,-22.3,39.7,39.7,39.7,39.7;593qj:contact=-47.9,47.9,-30.4,30.4 -47.9,47.9,-24,24 -35.5,43,43,43;czyni:contact=-47.9,47.9,-33.8,-2.3,7.6,33.8 -47.9,47.9,-33.8,-15.4,-1.7,33.8 -35.5,43,-35.4,-3.6,1.1,39.3;dybfw:contact=-47.9,47.9,-29.5,29.5 -47.9,47.9,-20.5,20.5 -35.5,43,-35.5,-22.4;j9qso:contact=-47.9,47.9,-31.5,31.5 -47.9,47.9,-19.5,22.8 -35.5,43,-35.5,-16;ow00m:contact=-47.9,47.9,-47.9,-47.9,20.4,20.5,-20.5,-20.4,47.9,47.9 -47.9,47.9,-47.9,-47.9,20.4,20.5,-20.5,-20.4,47.9,47.9 -35.5,43,-35.5,-35.5,-35.5,-35.5,31.2,31.2,31.2,31.2;593qj:material=PETG;battery.grams + motor.grams + hub.grams + block.grams + fork.grams + deck.grams + body_tube.grams + nose.grams + legs.grams + feet.grams=648.429;(2.75 mm - body_tube.slot_w / 2) * (36.3 mm - body_tube.pad_x) * 2 * 53.7 MPa=144.99;main.foot_r=340;main.hub_z=218;main.tube_long + nose.long=376;#=1hwg5kv",
+  "touches": "0=1;0:593qj=1;1=1;1:ow00m=1;2=1;2:ow00m=1;3=1;3:ow00m=1;4=1;4:ow00m=1;5=1;5:ow00m=1;6=1;6:ow00m=1;7=1;7:155qd=1;8=0.59;8:067zc=0.49;9=0;10=0.39;10:1y3aj=0.39;11=0",
+  "strength": "formed=",
+  "answer": "source=d9lnqxy2166136261;axis=z;solid=2960416958;strength=161258795;up=[0,0,1];asked=1513239074;seconds=39",
+  "edges": "r9w7c0=x -6~6 -32.53~32.53 middle max0:-6.61 min1:6.61,y -6~6 -32.53~32.53 middle min2:6.61 max3:-6.61|strips concave [0,0,-1] from [-7.78,-2.83,37.6] to [-6.61,2.83,43] 0t7z-r6tq-111-3rx9-4ggy-@svp3|strips concave [0,0,-1] from [6.61,-2.83,37.6] to [7.78,2.83,43] 0t7z-84ct-111-3rx9-4ggy-@svp3|strips concave [0,0,-1] from [-2.83,6.61,37.6] to [2.83,7.78,43] 0t7z-71xx-111-qdl9-zl8y-@svp3|strips concave [0,0,-1] from [-2.83,-7.78,37.6] to [2.83,-6.61,43] 0t7z-hckm-111-qdl9-zl8y-@svp3;1pdkrph=x 240.42~240.42 20.96~43.73 near max:43.73 max:43.73,y 240.42~240.42 20.96~43.73 near max:43.73 max:43.73,z -218~-218 6.7~31.51 near min:6.7 min:6.7;cn8vst=x 240.42~240.42 20.96~43.73 near max:43.73 max:43.73,y -240.42~-240.42 -43.73~-20.96 near min:-43.73 min:-43.73,z -218~-218 6.7~31.51 near min:6.7 min:6.7;1ng7qqn=x 161~161 20.96~43.73 near max:43.73 max:43.73,y 161~161 20.96~43.73 near max:43.73 max:43.73,z -127.5~-127.5 6.7~31.51 near min:6.7 min:6.7;1xhz481=x 161~161 20.96~43.73 near max:43.73 max:43.73,y -161~-161 -43.73~-20.96 near min:-43.73 min:-43.73,z -127.5~-127.5 6.7~31.51 near min:6.7 min:6.7;6rz0sk=x -161~-161 -43.73~-20.96 near min:-43.73 min:-43.73,y 161~161 20.96~43.73 near max:43.73 max:43.73,z -127.5~-127.5 6.7~31.51 near min:6.7 min:6.7;13lbh2p=x -161~-161 -43.73~-20.96 near min:-43.73 min:-43.73,y -161~-161 -43.73~-20.96 near min:-43.73 min:-43.73,z -127.5~-127.5 6.7~31.51 near min:6.7 min:6.7;kpq5g8=x 0~0 -22.19~22.19 near min0:2.4 max1:0,y 0~0 -22.19~22.19 near max0:0 max0:0,z 10552.3~10552.3 21~43 near max:43 max:43|web_b flat [0.71,0.71,0] from [2.4,-18.52,0] to [20.92,0,37.6] 0t7z-s0yb-104-fr2m-@agzz|web_b flat [0.71,0.71,0] from [-18.52,2.4,0] to [0,20.92,37.6] 0t7z-o4ff-104-jll0-@agzz;1w46803=x 0~0 -37.28~37.28 near min0:2.4 max1:0,y 0~0 -37.28~37.28 near max0:0 max0:0,z 17.6~17.6 0~30 near max:30 min:0|web_b flat [0.71,0.71,0] from [2.4,-18.52,0] to [20.92,0,37.6] 0t7z-s0yb-104-fr2m-@agzz|web_b flat [0.71,0.71,0] from [-18.52,2.4,0] to [0,20.92,37.6] 0t7z-o4ff-104-jll0-@agzz"
  },
  "partBox": [
   [-47.88,-47.88,-35.5],
@@ -54,7 +51,7 @@
     "leg_end hole [-0.55,-0.55,0.63] from [20.96,20.96,21.91] to [30.4,30.4,31.51] 0t7z-lpm3-153-@q5o2"
    ],
    "through": [240.42,240.42,-218],
-   "newtons": [-14.31,0,-13.07],
+   "newtons": [-14.73,0,-13.68],
    "supports": false
   },
   {
@@ -64,7 +61,7 @@
     "leg_ends hole [-0.55,0.55,0.63] from [20.96,-30.4,21.91] to [30.4,-20.96,31.51] 0t7z-lpm3-153-@i5cv"
    ],
    "through": [240.42,-240.42,-218],
-   "newtons": [-14.31,0,-13.07],
+   "newtons": [-14.73,0,-13.68],
    "supports": false
   },
   {
@@ -74,8 +71,8 @@
     "leg_end hole [-0.55,-0.55,0.63] from [20.96,20.96,21.91] to [30.4,30.4,31.51] 0t7z-lpm3-153-@q5o2"
    ],
    "through": [161,161,-127.5],
-   "newtons": [0.23,0,-0.21],
-   "torque_Nmm": [0,129,0],
+   "newtons": [0.68,0,0.31],
+   "torque_Nmm": [0,41.1,0],
    "supports": false
   },
   {
@@ -85,8 +82,8 @@
     "leg_ends hole [-0.55,0.55,0.63] from [20.96,-30.4,21.91] to [30.4,-20.96,31.51] 0t7z-lpm3-153-@i5cv"
    ],
    "through": [161,-161,-127.5],
-   "newtons": [0.23,0,-0.21],
-   "torque_Nmm": [0,129,0],
+   "newtons": [0.68,0,0.31],
+   "torque_Nmm": [0,41.1,0],
    "supports": false
   },
   {
@@ -96,8 +93,8 @@
     "leg_ends hole [0.55,-0.55,0.63] from [-30.4,20.96,21.91] to [-20.96,30.4,31.51] 0t7z-lpm3-153-@twrl"
    ],
    "through": [-161,161,-127.5],
-   "newtons": [0.23,0,1.38],
-   "torque_Nmm": [0,129,0],
+   "newtons": [0.68,0,0.8],
+   "torque_Nmm": [0,41.1,0],
    "supports": false
   },
   {
@@ -107,8 +104,8 @@
     "leg_ends hole [0.55,0.55,0.63] from [-30.4,-30.4,21.91] to [-20.96,-20.96,31.51] 0t7z-lpm3-153-@hvqy"
    ],
    "through": [-161,-161,-127.5],
-   "newtons": [0.23,0,1.38],
-   "torque_Nmm": [0,129,0],
+   "newtons": [0.68,0,0.8],
+   "torque_Nmm": [0,41.1,0],
    "supports": false
   },
   {
@@ -119,8 +116,8 @@
     "rod_holes hole [0,0,-1] from [-22.19,-22.19,21] to [-15.99,-15.99,43] 0t7z-lbb2-296-d8am-vefq-@o68w",
     "rod_holes hole [0,0,-1] from [15.99,-22.19,21] to [22.19,-15.99,43] 0t7z-em1k-295-e7ov-xac5-@xcjb"
    ],
-   "through": [0,0,-1931],
-   "newtons": [6.67,0,3.56],
+   "through": [0,0,10552.3],
+   "newtons": [-1.11,0,5.96],
    "supports": false
   },
   {
@@ -129,7 +126,15 @@
     "horn_slots hole [0,1,0] from [-3.3,-29,-28.3] to [3.3,-24,-21.7] 0t7z-lpm3-238-@zy4u",
     "bearing_seat hole [0,1,0] from [-5.05,24,-30.05] to [5.05,27.1,-19.95] 0t7z-lpm3-96-@djvp"
    ],
-   "newtons": [10.78,0,13.88],
+   "newtons": [17.9,0,10.34],
+   "supports": false
+  },
+  {
+   "name": "Tilt stop",
+   "faces": [
+    "right_stop flat [0.24,0,-0.97] from [24.5,-7.5,-9.71] to [29.5,7.5,-8.49] 0t7z-lpm3-103-@pxs6"
+   ],
+   "newtons": [0,0,2.77],
    "supports": false
   },
   {
@@ -137,7 +142,7 @@
    "faces": [
     "front_ear flat [0,1,0] from [-19,-24,-35.5] to [19,-24,6] 0t7z-lpm3-56-@t7v1"
    ],
-   "torque_Nmm": [0,-468.85,0],
+   "torque_Nmm": [0,-900,0],
    "supports": false
   },
   {
@@ -145,8 +150,8 @@
    "faces": [
     "bowl curved [0,0,-0.19] from [-37.28,-37.28,0] to [37.28,37.28,30] 0t7z-8hy7-73-uvth-7vp2-@90bq"
    ],
-   "through": [0,0,16.9],
-   "newtons": [10.27,0,6.37],
+   "through": [0,0,17.6],
+   "newtons": [9.94,0,6.06],
    "supports": false
   }
  ]

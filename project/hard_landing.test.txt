@@ -1,20 +1,20 @@
 {
  "title": "Hard landing",
- "format": "2.127",
+ "format": "3.145",
  "target": 2,
  "body": "hub",
- "dependsOn": [
-  "legs",
-  "feet",
-  "motor",
-  "battery"
+ "inputs": [
+  "battery.grams + motor.grams + hub.grams + block.grams + fork.grams + deck.grams + body_tube.grams + nose.grams + legs.grams + feet.grams",
+  "main.foot_r",
+  "main.hub_z"
  ],
  "partMaterial": "PETG",
- "partMade": {
-  "formedBy": "",
-  "others": "d1z0m3j72166136261:067zc,155qd,1y3aj,2exv5 ipi2a tntfp 0.17 162000 0 0 0 -104,4h9r5,54xfu,593qj,6bgmv,991gl,c3dxe,cie9w 89nxw yrg60 0.0181 132000 332.7 0 0 -207.7,czyni,dybfw,gr9li,i0q8d,j9qso,mmu5r,npji3,ow00m oyqr8 dk39o 0.0374 46800000 183.2 0 0 -91.6,p1bpw,stak5 xqwru tntfp 0.137 67600 0 0 0 214.9,tp2r7,v3fcz,x7wfd,xkx4e",
-  "touchedWhenRun": [0,1,1,0,0],
-  "ranOn": "d1z0m3j72166136261z 2490103540 2866322735 [0,0,1] 475239897 50"
+ "madeFor": {
+  "loads": "source=d9lnqxy2166136261;axis=z;parts=067zc,3,2 155qd,4,4 1y3aj,2,2 2exv5,1,0 4h9r5,2,2 54xfu,38,5 593qj,1,1 6bgmv,1,0 991gl,1,0 c3dxe,1,0 cie9w,4,0 czyni,35,10 dybfw,1,1 gr9li,1,0 i0q8d,1,0 j9qso,1,1 mmu5r,1,0 npji3,1,0 ow00m,4,4 p1bpw,1,0 stak5,1,0 tp2r7,1,0 v3fcz,2,0 x7wfd,1,0 xkx4e,1,0;067zc:contact=-47.9,47.9,-27,-5.8,-23,5.8 -47.9,47.9,-5.8,23,5.8,27 -35.5,43,-35.5,-30.8,-34.8,-19.3;155qd:contact=-47.9,47.9,-23.3,-23.3,14.9,14.9,-14.9,-14.9,23.3,23.3 -47.9,47.9,-23.3,-23.3,14.9,14.9,-14.9,-14.9,23.3,23.3 -35.5,43,21,21,21,21,43,43,43,43;1y3aj:contact=-47.9,47.9,-10,20.2,10,24 -47.9,47.9,-24,-10,-20.2,10 -35.5,43,-35.5,-35,-30.5,-15;4h9r5:contact=-47.9,47.9,-21.7,-5,10.5,22.5 -47.9,47.9,-22.5,-10.5,5,21.7 -35.5,43,-35.5,-31,-34.5,-19;54xfu:contact=-47.9,47.9,-32.4,-22.2,-3.2,16.6,26.8,-26.8,-16.6,3.2,22.2,32.4 -47.9,47.9,-32.4,-22.2,6.5,16.6,26.8,-26.8,-16.6,8.9,22.2,32.4 -35.5,43,-27.8,33.3,33.3,33.3,33.3,-22.3,39.7,39.7,39.7,39.7;593qj:contact=-47.9,47.9,-30.4,30.4 -47.9,47.9,-24,24 -35.5,43,43,43;czyni:contact=-47.9,47.9,-33.8,-2.3,7.6,33.8 -47.9,47.9,-33.8,-15.4,-1.7,33.8 -35.5,43,-35.4,-3.6,1.1,39.3;dybfw:contact=-47.9,47.9,-29.5,29.5 -47.9,47.9,-20.5,20.5 -35.5,43,-35.5,-22.4;j9qso:contact=-47.9,47.9,-31.5,31.5 -47.9,47.9,-19.5,22.8 -35.5,43,-35.5,-16;ow00m:contact=-47.9,47.9,-47.9,-47.9,20.4,20.5,-20.5,-20.4,47.9,47.9 -47.9,47.9,-47.9,-47.9,20.4,20.5,-20.5,-20.4,47.9,47.9 -35.5,43,-35.5,-35.5,-35.5,-35.5,31.2,31.2,31.2,31.2;593qj:material=PETG;battery.grams + motor.grams + hub.grams + block.grams + fork.grams + deck.grams + body_tube.grams + nose.grams + legs.grams + feet.grams=648.429;main.foot_r=340;main.hub_z=218;#=2l9mo6",
+  "touches": "0=1;0:593qj=1;1=1;1:ow00m=1;2=1;2:ow00m=1;3=1;3:155qd=1;4=0.59;4:067zc=0.49",
+  "strength": "formed=",
+  "answer": "source=d9lnqxy2166136261;axis=z;solid=2960416958;strength=161258795;up=[0,0,1];asked=475239897;seconds=37",
+  "edges": "r9w7c0=none;1pdkrph=none;1qlzxd9=none"
  },
  "partBox": [
   [-47.88,-47.88,-35.5],

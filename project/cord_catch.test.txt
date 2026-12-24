@@ -1,22 +1,21 @@
 {
  "title": "Cord catch",
- "format": "2.127",
+ "format": "3.145",
  "target": 2,
  "body": "deck",
- "dependsOn": [
-  "battery",
-  "motor",
-  "hub"
+ "inputs": [
+  "10 * (battery.grams + motor.grams + hub.grams + block.grams + fork.grams + deck.grams + body_tube.grams + nose.grams + legs.grams + feet.grams) * newtons_per_gram"
  ],
  "partMaterial": "PETG",
- "partMade": {
-  "formedBy": "",
-  "others": "d1z0m3j72166136261:067zc,155qd,1y3aj,2exv5 phk14 tntfp 0.17 162000 0 0 0 -282.6,4h9r5,54xfu,593qj,6bgmv,991gl,c3dxe,cie9w,czyni,dybfw,gr9li,i0q8d,j9qso,mmu5r,npji3,ow00m,p1bpw,stak5 hc8yy n8fzq 0.137 67600 0 0 0 36.3,v3fcz,x7wfd,xkx4e,yn7b3 vbqmc tntfp 0.127 720000 0 0 0 -174.8",
-  "ranOn": "d1z0m3j72166136261z 1323316124 1166460231 [0,0,1] 405410031 2"
+ "madeFor": {
+  "loads": "source=d9lnqxy2166136261;axis=z;parts=067zc,3,0 155qd,4,4 1y3aj,2,0 2exv5,1,0 4h9r5,2,0 54xfu,38,10 593qj,1,0 6bgmv,1,1 991gl,1,1 c3dxe,1,1 cie9w,4,0 czyni,35,8 dybfw,1,0 gr9li,1,1 i0q8d,1,0 j9qso,1,0 mmu5r,1,0 npji3,1,0 ow00m,4,0 p1bpw,1,1 stak5,1,1 v3fcz,2,0 x7wfd,1,0 xkx4e,1,0 yn7b3,1,0;155qd:contact=-33.9,33.9,-23.3,-23.3,14.9,14.9,-14.9,-14.9,23.3,23.3 -35.2,35.2,-23.3,-23.3,14.9,14.9,-14.9,-14.9,23.3,23.3 -20.4,0,-20.4,-20.4,-20.4,-20.4,-0.5,-0.5,-0.5,-0.5;54xfu:contact=-33.9,33.9,-33.3,-2.2,2.2,33.3 -35.2,35.2,-29.9,-1.4,3.6,29.9 -20.4,0,-18.7,-12.8,-6.6,-3;6bgmv:contact=-33.9,33.9,-33.9,33.9 -35.2,35.2,-35.2,35.2 -20.4,0,-16.5,0;991gl:contact=-33.9,33.9,-14,14 -35.2,35.2,9.3,16.6 -20.4,0,-20.4,-12.9;c3dxe:contact=-33.9,33.9,-24,24 -35.2,35.2,-8.9,-0.8 -20.4,0,-20.4,-19.2;czyni:contact=-33.9,33.9,-33.9,-33.4,-30.6,-28.7,13.3,16.1,21.3,23.3,-23.3,-21.3,-16.1,-13.3,28.8,30.6,33.4,33.9 -35.2,35.2,-33.4,-30.6,-8.7,-8.7,-2.7,-2.7,13.3,16.1,-16.1,-13.3,2.7,2.7,10.3,10.3,30.6,33.4 -20.4,0,-18.7,-18.7,-12.7,-12.7,-12.7,-12.7,-8.9,-8.9,-13.2,-13.2,-7.3,-7.3,-7.3,-7.3,-3.4,-3.4;gr9li:contact=-33.9,33.9,-29,29 -35.2,35.2,-9.4,9.3 -20.4,0,-20.4,-11.2;p1bpw:contact=-33.9,33.9,-16.1,16.1 -35.2,35.2,-8.5,11.5 -20.4,0,-7.8,0;stak5:contact=-33.9,33.9,-13.3,13.3 -35.2,35.2,-17,17 -20.4,0,-1.2,0;155qd:material=Carbon fiber tube;6bgmv:material=PETG;10 * (battery.grams + motor.grams + hub.grams + block.grams + fork.grams + deck.grams + body_tube.grams + nose.grams + legs.grams + feet.grams) * newtons_per_gram=63.58916;#=7jmgy9",
+  "touches": "0=1;0:155qd=1;0:6bgmv=1;1=1;1:6bgmv=1;2=1;2:6bgmv=1",
+  "strength": "formed=",
+  "answer": "source=d9lnqxy2166136261;axis=z;solid=3235944703;strength=3851731246;up=[0,0,1];asked=3001067686;seconds=17"
  },
  "partBox": [
-  [-36.6,-36.6,-20.4],
-  [36.6,36.6,0]
+  [-33.93,-35.2,-20.4],
+  [33.93,35.2,0]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -31,10 +30,10 @@
   {
    "name": "Body rods",
    "faces": [
-    "rod_holes hole [0,0,-1] from [15.99,15.99,-15.5] to [22.19,22.19,0] 0t7z-seke-293-vefq-d8am-@vdby",
-    "rod_holes hole [0,0,-1] from [-22.19,15.99,-15.5] to [-15.99,22.19,0] 0t7z-bkrc-293-xac5-e7ov-@b8dx",
-    "rod_holes hole [0,0,-1] from [-22.19,-22.19,-15.5] to [-15.99,-15.99,0] 0t7z-lbb2-293-d8am-vefq-@o68w",
-    "rod_holes hole [0,0,-1] from [15.99,-22.19,-15.5] to [22.19,-15.99,0] 0t7z-em1k-293-xac5-e7ov-@xcjb"
+    "rod_holes hole [0,0,-1] from [15.99,15.99,-15.5] to [22.19,22.19,0] 0t7z-seke-297-vefq-d8am-@vdby",
+    "rod_holes hole [0,0,-1] from [-22.19,15.99,-15.5] to [-15.99,22.19,0] 0t7z-bkrc-297-xac5-e7ov-@b8dx",
+    "rod_holes hole [0,0,-1] from [-22.19,-22.19,-15.5] to [-15.99,-15.99,0] 0t7z-lbb2-297-vefq-d8am-@o68w",
+    "rod_holes hole [0,0,-1] from [15.99,-22.19,-15.5] to [22.19,-15.99,0] 0t7z-em1k-297-e7ov-xac5-@xcjb"
    ]
   }
  ],
