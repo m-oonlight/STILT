@@ -1,4 +1,4 @@
 {
- "title": "Turn the flight controller around",
- "reason": "A body rod blocked its USB socket."
+ "title": "Choose the stage on the gamepad",
+ "reason": "The ESP32's USB socket can't be reached once it's in the rocket."
 }

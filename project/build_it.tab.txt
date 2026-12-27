@@ -282,7 +282,7 @@
   },
   {
    "title": "Set up the ESP32 and gamepad",
-   "note": "It has to be an original ESP32 (ESP32-WROOM-32). An S3 or C3 can't pair with a PS5 gamepad.\nUpload the stilt_gamepad sketch over USB, with STAGE at 1. Hold PS and Create until the gamepad's light flashes fast.\nThe Serial Monitor should say \"gamepad ok\".",
+   "note": "It has to be an original ESP32 (ESP32-WROOM-32). An S3 or C3 can't pair with a PS5 gamepad.\nUpload the stilt_gamepad sketch over USB. In the finished rocket you can't reach its USB socket.\nHold PS and Create until the gamepad's light flashes fast.\nThe Serial Monitor should say \"gamepad ok stage 1\". It always starts at stage 1, which is meant to be too weak to take off.",
    "show": [
     "radio"
    ]
@@ -745,7 +745,7 @@
   },
   {
    "title": "Tie on the ESP32",
-   "note": "It rests on the four corner pads, chips toward the plate, pins outward, USB socket at the bottom.\nOne zip tie goes over each end, through the slots beside it.",
+   "note": "It rests on the four corner pads, chips toward the plate, pins outward, USB socket at the bottom.\nOne zip tie goes over each end, through the slots beside it.\nIts sketch must be on it by now: the flight controller blocks its USB socket.",
    "moves": [
     {
      "add": "radio",
@@ -781,7 +781,7 @@
   },
   {
    "title": "Wire the power and the link",
-   "note": "Red: plug to fuse, then fuse through the slot to the motor driver's +.\nBlack: plug through the slot to the motor driver's −.\nThe regulator's input joins those same two leads, after the fuse.\nFour thin wires link the ESP32 to the flight controller's RC plug: 5 V, ground, pin 17 to RCin and pin 16 to Tx. The 7.4 V must never reach either board.\nThe flight controller now feeds the ESP32, so unplug that link before you plug a USB cable into the ESP32.\nTie every wire down.",
+   "note": "Red: plug to fuse, then fuse through the slot to the motor driver's +.\nBlack: plug through the slot to the motor driver's −.\nThe regulator's input joins those same two leads, after the fuse.\nFour thin wires link the ESP32 to the flight controller's RC plug: 5 V, ground, pin 17 to RCin and pin 16 to Tx. The 7.4 V must never reach either board.\nTo change the ESP32's sketch later, unplug that link and cut its two zip ties first.\nTie every wire down.",
    "wires": [
     {
      "color": "red",
@@ -1596,7 +1596,7 @@
   },
   {
    "title": "Try the steady script by hand",
-   "note": "Still no propellers. This script feels a push and leans against it.\nUnplug the ESP32's link to the flight controller. Set STAGE to 2 in the sketch, upload it again, and put the link back.\nLeave the rocket switched off. Hold Triangle down and shove the whole rocket to one side, quickly, keeping it upright.\nThe motor's lower end should swing against the shove, then come back within a few seconds. Try all four sides.\nIf it swings with the shove, don't fly: the board's direction setting is wrong.\nThen set STAGE back to 1 and upload it once more, for the first run.",
+   "note": "Still no propellers. This script feels a push and leans against it.\nWith the rocket switched off, hold Create and Triangle for 2 seconds. The gamepad's light flashes orange: that's stage 2.\nLet go. Then hold Triangle alone, and shove the whole rocket to one side, quickly, keeping it upright.\nThe motor's lower end should swing against the shove, then come back within a few seconds. Try all four sides.\nIf it swings with the shove, don't fly: the board's direction setting is wrong.\nThen hold Create and Square for 2 seconds, until the light flashes blue. That's stage 1 again.",
    "show": [
     "motor",
     "fork",
@@ -1754,7 +1754,7 @@
   },
   {
    "title": "First run: feet tied down",
-   "note": "STAGE has to be 1 in the sketch for this.\nTie each foot to a heavy board or table with zip ties, so that it can't slide or lift. Nothing loose within 2 m: the lower propeller is {prop_lower.zmin as length} up.\nTie the cord's loose end up, so that none of it can hang down to the propellers.\nFuse in, battery last, from the front. Step back at least 5 m. Everyone wears safety glasses.\nBlue light means manual. As the sketch comes, a full squeeze of R2 is meant to push with about three quarters of the rocket's weight, too little to lift it.\nSqueeze slowly, for 10 to 20 seconds at a time. Press Cross if it shakes, whines or smells."
+   "note": "This is stage 1, where it always starts. A full squeeze of R2 is meant to push with about 70% of the rocket's weight, too little to lift it.\nTie each foot to a heavy board or table with zip ties, so that it can't slide or lift. Nothing loose within 2 m: the lower propeller is {prop_lower.zmin as length} up.\nTie the cord's loose end up, so that none of it can hang down to the propellers.\nFuse in, battery last, from the front. Step back at least 5 m. Everyone wears safety glasses.\nHold Options for a second. The light turns blue, for manual.\nSqueeze R2 slowly, for 10 to 20 seconds at a time. Press Cross if it shakes, whines or smells."
   },
   {
    "title": "Stop it and look it over",
@@ -1806,11 +1806,11 @@
   },
   {
    "title": "Get ready to fly on the cord",
-   "note": "Wait for calm air. Never fly in more than a light breeze, about 3 m/s (7 mph), when leaves just rustle. In 5 m/s it blew away in the simulator.\nUnplug the ESP32's link, set STAGE to 2 in the sketch, upload it again, and put the link back.\nUse a flat, hard, clean floor. Nothing loose within 2 m, nobody within 5 m, and glasses on.\nRun the cord straight up, with a short loop of bungee in it, to something that holds 20 kg at least 1.5 m above the nose. Leave about 60 mm of slack. It's meant to stop a fall onto its side."
+   "note": "Wait for calm air. Never fly in more than a light breeze, about 3 m/s (7 mph), when leaves just rustle. At 5 m/s (11 mph), the simulator blew it away in three runs out of five.\nUse a flat, hard, clean floor. Nothing loose within 2 m, nobody within 5 m, and glasses on.\nRun the cord straight up, with a short loop of bungee in it, to something that holds 20 kg at least 1.5 m above the nose. Leave about 60 mm of slack. It's meant to stop a fall onto its side."
   },
   {
    "title": "Fly it by hand, on the cord",
-   "note": "Fuse in, battery last. Stand 5 m behind it, on the flight controller's side, so that its left is your left.\nPress Triangle, then hold Options for a second. The light turns orange. Nudge the left stick up: it should rise to about 0.5 m and hold its height.\nKeep it below 0.8 m. Any higher, the slack cord could reach the propellers.\nIt can't hold its place by itself. Push the right stick gently toward where it should go, in small pushes. If you have to keep pushing one way, it slowly takes that over.\nCircle lands it. Keep steering until the feet touch, then press Cross.\nIf it leans hard or gets away from you, press Cross at once. From this height the boots are meant to take the drop.\nTake the cord off only after many dull flights in a row. It weighs over 250 g, so check the drone rules before you fly outdoors."
+   "note": "Fuse in, battery last. Stand 5 m behind it, on the flight controller's side, so that its left is your left.\nHold Create and Triangle for 2 seconds, until the light flashes orange: stage 2. It goes back to stage 1 each time you unplug it.\nThen hold Options for a second. The light stays orange. Nudge the left stick up: it should rise to about 0.5 m and hold its height.\nKeep it below 0.8 m. Any higher, the slack cord could reach the propellers.\nIt can't hold its place by itself. Push the right stick gently toward where it should go, in small pushes. If you have to keep pushing one way, it slowly takes that over.\nCircle lands it. Keep steering until the feet touch, then press Cross.\nIf it leans hard or gets away from you, press Cross at once. From this height the boots are meant to take the drop.\nTake the cord off only after many dull flights in a row. It weighs over 250 g, so check the drone rules before you fly outdoors."
   },
   {
    "title": "After every run",
@@ -1943,7 +1943,7 @@
   },
   {
    "title": "Later: check the sensor by hand",
-   "note": "Still no propellers. If the sensor's protocol can be set, choose Mav_APM.\nLoad the settings file 2-sensor, restart the board, load it again and restart. Set RNGFND1_GNDCLR to the height of its lenses above the floor in meters, boots included: about {(sensor.zmin - boots.zmin) / 1000 mm:2}.\nIn the sketch, set STAGE to 3 and upload it again.\nIn QGroundControl, open Analyze Tools, then MAVLink Inspector. The distance should grow as you lift the rocket. If it stays blank on USB, use the battery and don't arm it.\nCarry the rocket forward over a patterned floor: under OPTICAL_FLOW, flow_comp_m_y should go above 0. Carry it to its right: flow_comp_m_x should go below 0.\nIf both go the wrong way, set FLOW_ORIENT_YAW to 18000. If they've swapped places, try 9000, then -9000. A sensor that's turned wrong would drive the rocket away.\nWeigh the feet again, and start over on the cord. With a green light it's meant to hold its place by itself.",
+   "note": "Still no propellers. If the sensor's protocol can be set, choose Mav_APM.\nLoad the settings file 2-sensor, restart the board, load it again and restart. Set RNGFND1_GNDCLR to the height of its lenses above the floor in meters, boots included: about {(sensor.zmin - boots.zmin) / 1000 mm:2}.\nIn QGroundControl, open Analyze Tools, then MAVLink Inspector. The distance should grow as you lift the rocket. If it stays blank on USB, use the battery and don't arm it.\nCarry the rocket forward over a patterned floor: under OPTICAL_FLOW, flow_comp_m_y should go above 0. Carry it to its right: flow_comp_m_x should go below 0.\nIf both go the wrong way, set FLOW_ORIENT_YAW to 18000. If they've swapped places, try 9000, then -9000. A sensor that's turned wrong would drive the rocket away.\nWeigh the feet again, and start over on the cord. This is stage 3: hold Create and Circle for 2 seconds, until the light flashes green. A few seconds after you switch it on, the light turns green, and it's meant to hold its place by itself.",
    "show": [
     "sensor"
    ]
