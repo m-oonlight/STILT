@@ -1,37 +1,41 @@
-partdown 2
-part "Nose cone" {
+partdown 3
+part "Nose, lower half" {
   material "PETG"
   color "#5d6269"
   made by print(walls: 2, infill: 15)
   or made by print(process: "SLS"), material "PA12"
 
-  param d: length = 76 in 75..84 "Base diameter"
-  param long: length = 250 in 200..260 "Length before the tip is rounded"
-  param wall: length = 0.9 in 0.8..2.4 "Wall"
-  param skirt: length = 1.2 in 1.2..1.6 "Wall at the lower end"
-  param tip_r: length = 6 in 5.5..10 "Radius where the round tip starts"
-  param cord_d: length = 5.5 in 4..6 "Hole for the safety cord"
-  param screw_z: length = 5.95 in 5..9 "Nose screws above the base"
+  param d: length = 76 mm in 75..84 mm "Base diameter"
+  param long: length = 250 mm in 200..260 mm "Length before the tip is rounded"
+  param wall: length = 0.9 mm in 0.8..2.4 mm "Wall"
+  param skirt: length = 1.2 mm in 1.2..1.6 mm "Wall at the lower end"
+  param seam_z: length = 112 mm in 80..150 mm "Height of the glued seam"
+  param spigot: length = 14 mm in 8..20 mm "Overlap of the glued seam"
+  param glue_gap: length = 0.15 mm in 0..0.4 mm "Glue gap, each side"
+  param screw_z: length = 5.95 mm in 5..9 mm "Nose screws above the base"
 
-  // A tangent ogive: one big arc that leaves the base upright, closed by a round tip with a hole for the safety cord. It is a little thicker at the lower end, where the screws grip it.
+  // why: the nose is 234 mm tall and the user's printer reaches 180, so it prints as two halves that are glued together. The tip is in its own file and follows these sizes.
+  // A tangent ogive: one big arc that leaves the base upright. It is a little thicker at the lower end, where the screws grip it.
   let base_r = d / 2
   let big = (base_r * base_r + long * long) / (2 * base_r)
   let axis_x = base_r - big
-  let zt = sqrt(big * big - (tip_r - axis_x) * (tip_r - axis_x))
-  let ball = tip_r * big / (tip_r - axis_x)
-  let zc = zt - ball * zt / big
-  let hr = cord_d / 2
+  let outer = formula(z, is: sqrt(big * big - z * z) + axis_x)
   let inner = formula(z, is: sqrt((big - wall) * (big - wall) - z * z) + axis_x)
-  let zf = zt - 24
-  let zs = 14
+  let zs = 14 mm
+  let s = seam_z
+  let ro = formula(z, is: inner(z) - glue_gap)
+  let ri = ro(s) - 1.2 mm
   sketch side on xz {
-    half = path([base_r - skirt, 0.4], line([base_r - skirt + 0.4, 0]), line([base_r, 0]), arc([tip_r, zt], center: [axis_x, 0], way: ccw), arc([hr, zc + sqrt(ball * ball - hr * hr)], center: [0, zc], way: ccw), line([hr, zf + inner(zf) - hr]), line([inner(zf), zf]), arc([inner(zs), zs], center: [axis_x, 0], way: cw), line([base_r - skirt, 13]))
+    shell = path([base_r - skirt, 0.4 mm], line([base_r - skirt + 0.4 mm, 0]), line([base_r, 0]), arc([outer(s), s], center: [axis_x, 0], way: ccw), line([inner(s), s]), arc([inner(zs), zs], center: [axis_x, 0], way: cw), line([base_r - skirt, 13 mm]))
+    // The spigot that the tip slides over. Below it a 45 degree slope, so that it prints without supports.
+    sleeve = polygon([[inner(s - 4 mm) + 0.3 mm, s - 4 mm], [inner(s) + 0.3 mm, s], [ro(s), s], [ro(s + spigot - 0.8 mm), s + spigot - 0.8 mm], [ro(s + spigot) - 0.5 mm, s + spigot], [ro(s + spigot) - 1.2 mm, s + spigot], [ri, s], [ri, s - 4 mm + inner(s - 4 mm) + 0.3 mm - ri]])
+    outline = shell + sleeve
   }
   cone = revolve(side, axis: y)
 
   // Two plain holes. The nose stays on the body tube, and both come off together to reach the battery.
-  sketch screw_plan on yz(base_r + 1) { screw = circle(d: 3.4, center: [0, screw_z]) }
-  screw_hole = cut(screw_plan, depth: 8)
+  sketch screw_plan on yz(base_r + 1 mm) { screw = circle(d: 3.4 mm, center: [0, screw_z]) }
+  screw_hole = cut(screw_plan, depth: 8 mm)
   other_screw_hole = spin(screw_hole, count: 2, about: z)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

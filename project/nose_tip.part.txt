@@ -1,0 +1,30 @@
+partdown 3
+part "Nose, tip" {
+  material "PETG"
+  color "#5d6269"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  use lower = part("nose.part")
+  param tip_r: length = 6 mm in 5.5..10 mm "Radius where the round tip starts"
+  param cord_d: length = 5.5 mm in 4..6 mm "Hole for the safety cord"
+
+  // The same arc as the lower half, closed by a round tip with a hole for the safety cord. It slides over the lower half's spigot and is glued there.
+  let base_r = lower.d / 2
+  let big = (base_r * base_r + lower.long * lower.long) / (2 * base_r)
+  let axis_x = base_r - big
+  let zt = sqrt(big * big - (tip_r - axis_x) * (tip_r - axis_x))
+  let ball = tip_r * big / (tip_r - axis_x)
+  let zc = zt - ball * zt / big
+  let hr = cord_d / 2
+  let outer = formula(z, is: sqrt(big * big - z * z) + axis_x)
+  let inner = formula(z, is: sqrt((big - lower.wall) * (big - lower.wall) - z * z) + axis_x)
+  let zf = zt - 24 mm
+  let s = lower.seam_z
+  sketch side on xz {
+    shell = path([inner(s) + 0.3 mm, s], line([outer(s), s]), arc([tip_r, zt], center: [axis_x, 0], way: ccw), arc([hr, zc + sqrt(ball * ball - hr * hr)], center: [0, zc], way: ccw), line([hr, zf + inner(zf) - hr]), line([inner(zf), zf]), arc([inner(s + 0.4 mm), s + 0.4 mm], center: [axis_x, 0], way: cw))
+  }
+  cone = revolve(side, axis: y)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, s], z: [0, 0, -1], x: [1, 0, 0])
+}

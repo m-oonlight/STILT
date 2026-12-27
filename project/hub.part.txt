@@ -1,25 +1,25 @@
-partdown 2
+partdown 3
 part "Leg hub" {
   material "PETG"
   color "#5d6269"
   made by print(walls: 5, infill: 65)
   or made by print(process: "SLS"), material "PA12"
 
-  param foot_r: length = 340 in 325..350 "Feet from the center"
-  param base_z: length = 218 in 212..235 "Hub above the ground"
-  param top_d: length = 76 in 75..84 "Hub diameter"
-  param tall: length = 43 in 42..48 "Hub height"
-  param tube_d: length = 6 in 5..6.4 "Carbon tube diameter"
-  param rod_circle: length = 54 in 53..56 "Body rod circle"
-  param pivot_drop: length = 25 in 25..28 "Upper tilt axis below the hub"
-  param ear_gap: length = 48 in 47..52 "Gap between the ears"
-  param ear_t: length = 5 in 4.5..7 "Ear thickness"
-  param slip: length = 0.2 in 0..0.5 "Extra room for the tubes"
-  param web_t: length = 3.4 in 2.8..7 "Cross web thickness"
+  param foot_r: length = 340 mm in 325..350 mm "Feet from the center"
+  param base_z: length = 218 mm in 212..235 mm "Hub above the ground"
+  param top_d: length = 76 mm in 75..84 mm "Hub diameter"
+  param tall: length = 43 mm in 42..48 mm "Hub height"
+  param tube_d: length = 6 mm in 5..6.4 mm "Carbon tube diameter"
+  param rod_circle: length = 54 mm in 53..56 mm "Body rod circle"
+  param pivot_drop: length = 25 mm in 25..28 mm "Upper tilt axis below the hub"
+  param ear_gap: length = 48 mm in 47..52 mm "Gap between the ears"
+  param ear_t: length = 5 mm in 4.5..7 mm "Ear thickness"
+  param slip: length = 0.2 mm in 0..0.5 mm "Extra room for the tubes"
+  param web_t: length = 3.4 mm in 2.8..7 mm "Cross web thickness"
 
   // The leg's lean from upright comes from where the foot stands.
-  let r0 = 36
-  let z0 = tall - 16
+  let r0 = 36 mm
+  let z0 = tall - 16 mm
   let lean = atan2(foot_r - r0, base_z + z0)
   let c45 = sqrt(0.5)
   let along = [c45 * sin(lean), c45 * sin(lean), -cos(lean)]
@@ -35,126 +35,126 @@ part "Leg hub" {
 
   // The bowl, thick only where the ears and tilt stops hang from it. Its inside leans 45 degrees, so it prints upside down without supports.
   sketch bowl_half on xz {
-    half = path([24.5, 0], line([R - 4.6, 0]), arc([R, 30], radius: 100, way: ccw), line([R, tall]), line([R - 2, tall]), line([R - 2, 30]), arc([R - 5.4, 8.6], radius: 70, way: cw), line([24.5, 0.6]))
+    half = path([24.5 mm, 0], line([R - 4.6 mm, 0]), arc([R, 30 mm], radius: 100 mm, way: ccw), line([R, tall]), line([R - 2 mm, tall]), line([R - 2 mm, 30 mm]), arc([R - 5.4 mm, 8.6 mm], radius: 70 mm, way: cw), line([24.5 mm, 0.6 mm]))
   }
   bowl = revolve(bowl_half, axis: y)
 
   // One leg socket that thins toward its mouth. Then the other three, blended into the bowl.
-  frame root = place(origin: leg(-8, 0), z: along, x: side)
-  frame waist = place(origin: leg(8, 0), z: along, x: side)
-  frame neck = place(origin: leg(19.5, 0), z: along, x: side)
-  frame mouth = place(origin: leg(30, 0), z: along, x: side)
-  sketch s0 on root { outline = rect(17, 19, corner: 6) }
-  sketch s1 on waist { outline = rect(17.6, 19.6, corner: 6.5) }
-  sketch s2 on neck { outline = rect(16.2, 17.6, center: [0, -0.2], corner: 6.8) }
-  sketch s3 on mouth { outline = rect(14, 14, corner: 6.8) }
+  frame root = place(origin: leg(-8 mm, 0), z: along, x: side)
+  frame waist = place(origin: leg(8 mm, 0), z: along, x: side)
+  frame neck = place(origin: leg(19.5 mm, 0), z: along, x: side)
+  frame mouth = place(origin: leg(30 mm, 0), z: along, x: side)
+  sketch s0 on root { outline = rect(17 mm, 19 mm, corner: 6 mm) }
+  sketch s1 on waist { outline = rect(17.6 mm, 19.6 mm, corner: 6.5 mm) }
+  sketch s2 on neck { outline = rect(16.2 mm, 17.6 mm, center: [0, -0.2 mm], corner: 6.8 mm) }
+  sketch s3 on mouth { outline = rect(14 mm, 14 mm, corner: 6.8 mm) }
   arm = loft([s0, s1, s2, s3])
   arms = spin(arm, count: 4, about: z)
-  flow = fillet(edges(arm.sides, bowl.sides, near: [31.6, 20.1, 19.3]) + edges(arms.sides, bowl.sides, near: [-20.1, 31.6, 19.3]) + edges(arms.sides, bowl.sides, near: [-31.6, -20.1, 19.3]) + edges(arms.sides, bowl.sides, near: [20.1, -31.6, 19.3]), 3)
+  flow = fillet(edges(arm.sides, bowl.sides, near: [31.6 mm, 20.1 mm, 19.3 mm]) + edges(arms.sides, bowl.sides, near: [-20.1 mm, 31.6 mm, 19.3 mm]) + edges(arms.sides, bowl.sides, near: [-31.6 mm, -20.1 mm, 19.3 mm]) + edges(arms.sides, bowl.sides, near: [20.1 mm, -31.6 mm, 19.3 mm]), 3 mm)
 
   // why: the pillars are this wide because a fall on its side pulls hardest on the clamp screws' holes.
   // Pillars that hold the body rods, right beside the leg sockets.
-  sketch block_plan on xy(tall) { block = slot(from: [c45 * rr, c45 * rr], to: [c45 * (rr + 6), c45 * (rr + 6)], width: 15) & circle(d: top_d) }
-  block = extrude(block_plan, 25, down: true)
-  sketch block_foot on xy(tall - 25) { foot = slot(from: [c45 * rr, c45 * rr], to: [c45 * (rr + 6), c45 * (rr + 6)], width: 15) & circle(d: top_d) }
-  sketch block_tip on xy(4) { tip = slot(from: [c45 * (rr - 2), c45 * (rr - 2)], to: [c45 * (rr + 3), c45 * (rr + 3)], width: 5) }
+  sketch block_plan on xy(tall) { block = slot(from: [c45 * rr, c45 * rr], to: [c45 * (rr + 6 mm), c45 * (rr + 6 mm)], width: 15 mm) & circle(d: top_d) }
+  block = extrude(block_plan, 25 mm, down: true)
+  sketch block_foot on xy(tall - 25 mm) { foot = slot(from: [c45 * rr, c45 * rr], to: [c45 * (rr + 6 mm), c45 * (rr + 6 mm)], width: 15 mm) & circle(d: top_d) }
+  sketch block_tip on xy(4 mm) { tip = slot(from: [c45 * (rr - 2 mm), c45 * (rr - 2 mm)], to: [c45 * (rr + 3 mm), c45 * (rr + 3 mm)], width: 5 mm) }
   pillar = loft([block_foot, block_tip])
   blocks = spin(block + pillar, count: 4, about: z)
 
   // why: two crossing webs carry the bending from each leg straight to the opposite one; without them a hard landing opens the bowl.
-  sketch web_plan_a on diag_a { web = polygon([[1 - R, tall], [1 - R, 20], [5.6 - R, 0], [R - 5.6, 0], [R - 1, 20], [R - 1, tall]]) }
+  sketch web_plan_a on diag_a { web = polygon([[1 mm - R, tall], [1 mm - R, 20 mm], [5.6 mm - R, 0], [R - 5.6 mm, 0], [R - 1 mm, 20 mm], [R - 1 mm, tall]]) }
   web_a = extrude(web_plan_a, web_t, both: true)
-  sketch web_plan_b on diag_b { web = polygon([[1 - R, tall], [1 - R, 20], [5.6 - R, 0], [R - 5.6, 0], [R - 1, 20], [R - 1, tall]]) }
+  sketch web_plan_b on diag_b { web = polygon([[1 mm - R, tall], [1 mm - R, 20 mm], [5.6 mm - R, 0], [R - 5.6 mm, 0], [R - 1 mm, 20 mm], [R - 1 mm, tall]]) }
   web_b = extrude(web_plan_b, web_t, both: true)
   // Outside the bowl the web goes on as a thicker fin under each leg socket.
-  sketch fin_plan on diag_a { fin = polygon([[29, 0], [33.2, 0], [55, 3], [56.8, 5.2], [46, 14], [32, 24], [29, 24]]) }
-  fin = extrude(fin_plan, 6.5, both: true)
+  sketch fin_plan on diag_a { fin = polygon([[29 mm, 0], [33.2 mm, 0], [55 mm, 3 mm], [56.8 mm, 5.2 mm], [46 mm, 14 mm], [32 mm, 24 mm], [29 mm, 24 mm]]) }
+  fin = extrude(fin_plan, 6.5 mm, both: true)
   fins = spin(fin, count: 4, about: z)
   // A shoulder over each leg socket, where a fall on its side bends the leg hardest.
-  sketch shoulder_plan on diag_a { shoulder = polygon([[33, tall], [39, tall], [51, 28.5], [46, 28.5], [36, 36]]) }
-  shoulder = extrude(shoulder_plan, 8.6, both: true)
+  sketch shoulder_plan on diag_a { shoulder = polygon([[33 mm, tall], [39 mm, tall], [51 mm, 28.5 mm], [46 mm, 28.5 mm], [36 mm, 36 mm]]) }
+  shoulder = extrude(shoulder_plan, 8.6 mm, both: true)
   shoulders = spin(shoulder, count: 4, about: z)
   // A flat strip along the top of the webs keeps them from buckling sideways.
   sketch strip_plan on xy(tall) {
-    arm = turn(rect(rod_circle, 7), 45 deg)
-    pad = slot(from: [c45 * rr, c45 * rr], to: [c45 * (rr + 6), c45 * (rr + 6)], width: 15)
-    strip = round(arm + turn(arm, 90 deg) + spin(pad, count: 4), 4) & circle(d: top_d)
+    arm = turn(rect(rod_circle, 7 mm), 45 deg)
+    pad = slot(from: [c45 * rr, c45 * rr], to: [c45 * (rr + 6 mm), c45 * (rr + 6 mm)], width: 15 mm)
+    strip = round(arm + turn(arm, 90 deg) + spin(pad, count: 4), 4 mm) & circle(d: top_d)
   }
-  strips = extrude(strip_plan, 5.4, down: true)
+  strips = extrude(strip_plan, 5.4 mm, down: true)
 
   // Ears that carry the upper tilt axis, front and back.
-  sketch ear_plan on xz { ear = round(slot(from: [0, 0], to: [0, -pivot_drop], width: 29, end_width: 21) + rect(60, 20, center: [0, 10]), 7) & rect(38, 60, center: [0, -29]) }
+  sketch ear_plan on xz { ear = round(slot(from: [0, 0], to: [0, -pivot_drop], width: 29 mm, end_width: 21 mm) + rect(60 mm, 20 mm, center: [0, 10 mm]), 7 mm) & rect(38 mm, 60 mm, center: [0, -29 mm]) }
   front_ear = extrude(ear_plan, ear_t, from: ear_gap / 2)
   back_ear = extrude(ear_plan, ear_t, from: -ear_gap / 2 - ear_t)
   // Their roots reach up into the bowl, sloped so that they print without supports.
-  sketch root_side on yz { back = polygon([[24, 6], [24, -0.5], [29, -0.5], [30, 12]]) + polygon([[-24, 6], [-24, -0.5], [-29, -0.5], [-30, 12]]) }
-  ear_roots = extrude(root_side, 32, both: true)
+  sketch root_side on yz { back = polygon([[24 mm, 6 mm], [24 mm, -0.5 mm], [29 mm, -0.5 mm], [30 mm, 12 mm]]) + polygon([[-24 mm, 6 mm], [-24 mm, -0.5 mm], [-29 mm, -0.5 mm], [-30 mm, 12 mm]]) }
+  ear_roots = extrude(root_side, 32 mm, both: true)
   // Two stubs that the gimbal block's wing meets flat at the end of its travel.
   use gimbal = part("gimbal_block.part")
   let stub_z = formula(x, is: (gimbal.top + x * sin(gimbal.stop)) / cos(gimbal.stop) - pivot_drop)
-  sketch stop_plan on xz { stub = polygon([[24.5, 1], [24.5, stub_z(24.5)], [29.5, stub_z(29.5)], [31, 1]]) }
-  right_stop = extrude(stop_plan, 15, both: true)
+  sketch stop_plan on xz { stub = polygon([[24.5 mm, 1 mm], [24.5 mm, stub_z(24.5 mm)], [29.5 mm, stub_z(29.5 mm)], [31 mm, 1 mm]]) }
+  right_stop = extrude(stop_plan, 15 mm, both: true)
   stops = spin(right_stop, count: 2, about: z)
 
   // Pointed openings between the legs: lighter, a way to the clamp screws and wires, and printable without supports.
-  sketch opening_plan on xz(42) { opening = polygon([[-20.5, tall + 1], [-20.5, tall - 9], [-4.5, tall - 25], [4.5, tall - 25], [20.5, tall - 9], [20.5, tall + 1]], corner: [0, 4, 6, 6, 4, 0]) }
-  opening = cut(opening_plan, depth: 12.4)
+  sketch opening_plan on xz(42 mm) { opening = polygon([[-20.5 mm, tall + 1 mm], [-20.5 mm, tall - 9 mm], [-4.5 mm, tall - 25 mm], [4.5 mm, tall - 25 mm], [20.5 mm, tall - 9 mm], [20.5 mm, tall + 1 mm]], corner: [0, 4 mm, 6 mm, 6 mm, 4 mm, 0]) }
+  opening = cut(opening_plan, depth: 12.4 mm)
   openings = spin(opening, count: 4, about: z)
 
   // One screw at each corner. Its nut sits in a raised collar, so that the pocket doesn't weaken the pillar.
-  let pr = 34.6
-  let pz = tall - 6.5
+  let pr = 34.6 mm
+  let pz = tall - 6.5 mm
   let off = formula(t, is: [c45 * (pr + t), c45 * (pr - t), pz])
-  frame nut_side = place(origin: off(-9.4), z: [-c45, c45, 0], x: [0, 0, 1])
-  sketch collar_plan on nut_side { collar = (circle(d: 12) + rect(6.5, 12, center: [3.25, 0])) & rect(13, 8, center: [0, -2]) }
-  collar = extrude(collar_plan, 6.2, down: true)
+  frame nut_side = place(origin: off(-9.4 mm), z: [-c45, c45, 0], x: [0, 0, 1])
+  sketch collar_plan on nut_side { collar = (circle(d: 12 mm) + rect(6.5 mm, 12 mm, center: [3.25 mm, 0])) & rect(13 mm, 8 mm, center: [0, -2 mm]) }
+  collar = extrude(collar_plan, 6.2 mm, down: true)
   collars = spin(collar, count: 4, about: z)
 
   // Tubes: four upright for the body, four leaning for the legs. Each leg's bore is closed near its mouth, where it carries the bending.
-  rod_holes = hole(bowl.top + block.start, at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg), d: bore, depth: 22)
+  rod_holes = hole(bowl.top + block.start, at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg), d: bore, depth: 22 mm)
   sketch leg_bore on mouth { hole = circle(d: bore) }
-  leg_hole = cut(leg_bore, from: 1.5, depth: 24.3)
+  leg_hole = cut(leg_bore, from: 1.5 mm, depth: 24.3 mm)
   leg_holes = spin(leg_hole, count: 4, about: z)
-  sketch lead_in on mouth { hole = circle(d: bore + 0.8) }
-  leg_lead = cut(lead_in, depth: 1.5)
+  sketch lead_in on mouth { hole = circle(d: bore + 0.8 mm) }
+  leg_lead = cut(lead_in, depth: 1.5 mm)
   leg_leads = spin(leg_lead, count: 4, about: z)
-  sketch leg_grip on mouth { hole = circle(d: bore + 0.1) }
-  leg_end = cut(leg_grip, from: 25.8, depth: 7.6)
+  sketch leg_grip on mouth { hole = circle(d: bore + 0.1 mm) }
+  leg_end = cut(leg_grip, from: 25.8 mm, depth: 7.6 mm)
   leg_ends = spin(leg_end, count: 4, about: z)
 
   // why: one slit runs through both tubes at each corner, so a single screw grips the rod and the leg together.
-  sketch slit_plan on diag_a { slit = polygon([[rr, tall + 1], [rr, tall - 16], [sx(-3, 0), sz(-3, 0)], [sx(4, 0), sz(4, 0)], [sx(4, 18), sz(4, 18)], [sx(4, 18), tall + 1]]) }
-  slit = cut(slit_plan, depth: 1.6, both: true)
+  sketch slit_plan on diag_a { slit = polygon([[rr, tall + 1 mm], [rr, tall - 16 mm], [sx(-3 mm, 0), sz(-3 mm, 0)], [sx(4 mm, 0), sz(4 mm, 0)], [sx(4 mm, 18 mm), sz(4 mm, 18 mm)], [sx(4 mm, 18 mm), tall + 1 mm]]) }
+  slit = cut(slit_plan, depth: 1.6 mm, both: true)
   slits = spin(slit, count: 4, about: z)
-  sketch screw_plan on diag_a { screw = circle(d: 3.3, center: [pr, pz]) }
-  screw_hole = cut(screw_plan, depth: 40, both: true)
+  sketch screw_plan on diag_a { screw = circle(d: 3.3 mm, center: [pr, pz]) }
+  screw_hole = cut(screw_plan, depth: 40 mm, both: true)
   screw_holes = spin(screw_hole, count: 4, about: z)
-  frame head_side = place(origin: off(17), z: [c45, -c45, 0], x: [0, 0, 1])
-  sketch head_plan on head_side { seat = slot(from: [0, 0], to: [0, -12], width: 6.4) }
-  head_seat = cut(head_plan, depth: 9.5)
+  frame head_side = place(origin: off(17 mm), z: [c45, -c45, 0], x: [0, 0, 1])
+  sketch head_plan on head_side { seat = slot(from: [0, 0], to: [0, -12 mm], width: 6.4 mm) }
+  head_seat = cut(head_plan, depth: 9.5 mm)
   head_seats = spin(head_seat, count: 4, about: z)
-  frame nut_far = place(origin: off(-17), z: [-c45, c45, 0], x: [0, 0, 1])
-  sketch nut_plan on nut_far { nut = ngon(6, across: 5.7) + polygon([[-3.2, 0], [4, 0], [4, 9], [1.8, 8.4]]) }
-  nut_trap = cut(nut_plan, depth: 11)
+  frame nut_far = place(origin: off(-17 mm), z: [-c45, c45, 0], x: [0, 0, 1])
+  sketch nut_plan on nut_far { nut = ngon(6, across: 5.7 mm) + polygon([[-3.2 mm, 0], [4 mm, 0], [4 mm, 9 mm], [1.8 mm, 8.4 mm]]) }
+  nut_trap = cut(nut_plan, depth: 11 mm)
   nut_traps = spin(nut_trap, count: 4, about: z)
 
   // Front ear: the servo's own horn screws on from outside. The slots take any hole circle from 12 to 17.
-  sketch horn_plan on front_ear.end { slots = move(spin(slot(from: [6, 0], to: [8.5, 0], width: 2.3), count: 4) + circle(d: 6.6), [0, -pivot_drop]) }
-  horn_slots = cut(horn_plan, depth: ear_t + 1)
+  sketch horn_plan on front_ear.end { slots = move(spin(slot(from: [6 mm, 0], to: [8.5 mm, 0], width: 2.3 mm), count: 4) + circle(d: 6.6 mm), [0, -pivot_drop]) }
+  horn_slots = cut(horn_plan, depth: ear_t + 1 mm)
   // Back ear: a flanged bearing drops in from inside, its screw goes in from outside.
-  sketch bearing_plan on back_ear.end { seat = circle(d: 10.1, center: [0, -pivot_drop]) }
-  bearing_seat = cut(bearing_plan, depth: 3.1)
-  pivot_hole = hole(back_ear.start, at: [0, -pivot_drop], d: 7, depth: ear_t + 1)
+  sketch bearing_plan on back_ear.end { seat = circle(d: 10.1 mm, center: [0, -pivot_drop]) }
+  bearing_seat = cut(bearing_plan, depth: 3.1 mm)
+  pivot_hole = hole(back_ear.start, at: [0, -pivot_drop], d: 7 mm, depth: ear_t + 1 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame roll = place(origin: [0, 0, -pivot_drop], z: [0, -1, 0], x: [1, 0, 0])
   frame front_horn = place(origin: [0, -ear_gap / 2, -pivot_drop], z: [0, -1, 0], x: [1, 0, 0])
   frame back_bearing = place(origin: [0, ear_gap / 2, -pivot_drop], z: [0, 1, 0], x: [1, 0, 0])
-  frame back_pivot = place(origin: [0, ear_gap / 2 + 3, -pivot_drop], z: [0, 1, 0], x: [1, 0, 0])
-  frame horn_screws = place(front_ear.end, at: [[0, 7 - pivot_drop], [7, -pivot_drop], [0, -7 - pivot_drop], [-7, -pivot_drop]])
-  frame rod_seats = spin(place(origin: [c45 * rr, c45 * rr, tall - 22], z: [0, 0, 1], x: [c45, c45, 0]), count: 4, about: z)
-  frame leg_seats = spin(place(origin: leg(-3, 0), z: along, x: side), count: 4, about: z)
-  frame clamp_heads = spin(place(origin: off(7.5), z: [c45, -c45, 0], x: [0, 0, 1]), count: 4, about: z)
-  frame clamp_nuts = spin(place(origin: off(-6), z: [-c45, c45, 0], x: [0, 0, 1]), count: 4, about: z)
+  frame back_pivot = place(origin: [0, ear_gap / 2 + 3 mm, -pivot_drop], z: [0, 1, 0], x: [1, 0, 0])
+  frame horn_screws = place(front_ear.end, at: [[0, 7 mm - pivot_drop], [7 mm, -pivot_drop], [0, -7 mm - pivot_drop], [-7 mm, -pivot_drop]])
+  frame rod_seats = spin(place(origin: [c45 * rr, c45 * rr, tall - 22 mm], z: [0, 0, 1], x: [c45, c45, 0]), count: 4, about: z)
+  frame leg_seats = spin(place(origin: leg(-3 mm, 0), z: along, x: side), count: 4, about: z)
+  frame clamp_heads = spin(place(origin: off(7.5 mm), z: [c45, -c45, 0], x: [0, 0, 1]), count: 4, about: z)
+  frame clamp_nuts = spin(place(origin: off(-6 mm), z: [-c45, c45, 0], x: [0, 0, 1]), count: 4, about: z)
   frame print_bed = place(strips.start, at: [0, 0])
 }

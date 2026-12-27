@@ -1,57 +1,65 @@
-partdown 2
-part "Circuit board" {
-  material "FR4" (density: 0.00185 g/mm3)
-  color "#565b62"
-  bought
-  designation "Custom circuit board, 58 x 100 x 1.6 mm, 2 layers"
-  // rough: outline, holes and slots are real; the small parts on it are stand-ins until the circuit is drawn.
-  // Front is +z here. In the rocket it faces the front, with the power parts; the two boards plug in on the back.
-  param w: length = 58 in 56..62 "Width"
-  param h: length = 100 in 96..100 "Height"
-  param t: length = 1.6 "Thickness"
-  param corner_x: length = 26 in 25..28 "Corner holes from the middle"
-  param corner_y: length = 4.75 "Corner holes from the edge"
-  param fc_y: length = 21 in 20..24 "Flight board height"
-  param fc_holes: length = 25.5 in 20..30.5 "Flight board hole spacing"
-  param radio_y: length = 69.5 in 69..72 "ESP32 height"
-  param plug_y: length = 84 in 83..86 "Battery plug height"
-  param fuse_y: length = 59.4 in 59..60 "Fuse height"
+partdown 3
+part "Electronics plate" {
+  material "PETG"
+  color "#727882"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // why: the user chose a printed plate with loose wiring over a custom circuit board, which would have taken too long.
+  // Front is +z here. In the rocket it faces the front, with the power parts. The flight stack and the ESP32 are on the back.
+  param w: length = 58 mm in 56..62 mm "Width"
+  param h: length = 100 mm in 96..100 mm "Height"
+  param t: length = 3 mm in 2.6..3.6 mm "Thickness"
+  param corner_x: length = 26 mm in 25..28 mm "Corner holes from the middle"
+  param corner_y: length = 4.75 mm "Corner holes from the edge"
+  param fc_y: length = 18.5 mm in 17..20 mm "Flight stack height"
+  param fc_holes: length = 20 mm in 19..26 mm "Flight stack hole spacing"
+  param boss: length = 2 mm in 1.5..4 mm "Flight stack clear of the plate"
+  param radio_y: length = 69.5 mm in 69..71 mm "ESP32 height"
+  param radio_w: length = 28 mm in 25..29 mm "ESP32 width"
+  param radio_long: length = 55 mm in 48..56 mm "ESP32 length"
+  param radio_rise: length = 4.5 mm in 4..8 mm "ESP32 clear of the plate"
+  param plug_y: length = 83.5 mm in 83..86 mm "Battery plug height"
+  param fuse_y: length = 59.4 mm in 59..60 mm "Fuse height"
+  param bec_y: length = 23 mm in 22..24 mm "Servo regulator height"
 
-  sketch board_plan on xy {
-    board = rect(w, h, center: [0, h / 2], corner: 2)
-    corners = repeat(circle(d: 3.3), at: [[-corner_x, corner_y], [corner_x, corner_y], [-corner_x, h - corner_y], [corner_x, h - corner_y]])
-    flight = repeat(circle(d: 3.3), at: grid(center: [0, fc_y], count: [2, 2], step: [fc_holes, fc_holes]))
-    ties = repeat(rect(3.4, 1.8, corner: 0.6), at: [[-9.3, plug_y - 9.4], [-9.3, plug_y + 9.4], [-5.5, fuse_y - 12.4], [5.5, fuse_y - 12.4], [-5.5, fuse_y + 12.4], [5.5, fuse_y + 12.4]])
-    // Way for the two thick battery wires to the flight board on the back.
-    wires = slot(from: [-5, fc_y + 21.4], to: [5, fc_y + 21.4], width: 5.2)
-    outline = board - corners - flight - ties - wires
+  let r_end = radio_long / 2
+  let r_side = radio_w / 2 + 0.3 mm
+  let tie_x = r_side + 2.5 mm
+  let stack = grid(center: [0, fc_y], count: [2, 2], step: [fc_holes, fc_holes])
+  sketch plate_plan on xy {
+    plate = rect(w, h, center: [0, h / 2], corner: 2 mm)
+    corners = repeat(circle(d: 3.3 mm), at: [[-corner_x, corner_y], [corner_x, corner_y], [-corner_x, h - corner_y], [corner_x, h - corner_y]])
+    // Slots for the zip ties: battery plug, fuse, servo regulator, and one tie over each end of the ESP32.
+    power_ties = repeat(rect(3.4 mm, 1.8 mm, corner: 0.6 mm), at: [[-9.3 mm, plug_y - 9.4 mm], [-9.3 mm, plug_y + 9.4 mm], [-5.5 mm, fuse_y - 10 mm], [5.5 mm, fuse_y - 10 mm], [-5.5 mm, fuse_y + 10 mm], [5.5 mm, fuse_y + 10 mm], [-19.5 mm, bec_y - 12.4 mm], [19.5 mm, bec_y - 12.4 mm], [-19.5 mm, bec_y + 12.4 mm], [19.5 mm, bec_y + 12.4 mm]])
+    radio_ties = repeat(rect(1.8 mm, 3.4 mm, corner: 0.6 mm), at: [[-tie_x, radio_y - r_end + 2 mm], [tie_x, radio_y - r_end + 2 mm], [-tie_x, radio_y + r_end - 2 mm], [tie_x, radio_y + r_end - 2 mm]])
+    // Way for the thick battery wires to the motor driver on the back.
+    wires = slot(from: [-5 mm, 38.4 mm], to: [5 mm, 38.4 mm], width: 5.2 mm)
+    outline = plate - corners - power_ties - radio_ties - wires
   }
-  board = extrude(board_plan, t)
+  plate = extrude(plate_plan, t)
 
-  // Back: two sockets for the ESP32.
-  sketch socket_plan on board.bottom { rows = rect(2.5, 48.4, center: [12.4, -radio_y]) + rect(2.5, 48.4, center: [-12.4, -radio_y]) }
-  sockets = extrude(socket_plan, 8.5)
-  // Front: 7.2 V supply for the servos, and the two servo plugs.
-  sketch coil_plan on board.top { coil = rect(8, 8, center: [0, 24], corner: 1.4) }
-  coil = extrude(coil_plan, 4)
-  sketch chip_plan on board.top { chips = rect(4, 5, center: [0, 14.5], corner: 0.3) + repeat(rect(3.2, 1.8), at: [[-6.4, 27], [-6.4, 23.6], [-6.4, 20.2], [6.4, 27], [6.4, 23.6], [6.4, 20.2]]) }
-  chips = extrude(chip_plan, 1.4)
-  sketch header_plan on board.top { headers = rect(2.6, 7.8, center: [-23.4, 18.4]) + rect(2.6, 7.8, center: [23.4, 18.4]) }
-  headers = extrude(header_plan, 2.6)
-  sketch pin_plan on headers.top { pins = repeat(rect(0.64, 0.64), at: [[-23.4, 15.86], [-23.4, 18.4], [-23.4, 20.94], [23.4, 15.86], [23.4, 18.4], [23.4, 20.94]]) }
-  pins = extrude(pin_plan, 6)
-  color sockets "#5a5f67"
-  color coil "#7d838c"
-  color chips "#6a7078"
-  color headers "#5a5f67"
-  color pins "#e3b04b"
+  // Four low bosses on the back hold the flight stack clear. Its screw heads sink into the front, under the servo regulator.
+  sketch boss_plan on plate.bottom { bosses = repeat(circle(d: 6.4 mm), at: mirrored([[fc_holes / 2, -fc_y + fc_holes / 2], [fc_holes / 2, -fc_y - fc_holes / 2]], across: y)) }
+  bosses = extrude(boss_plan, boss)
+  stack_screws = hole(plate.top, at: stack, d: 2.4 mm, counterbore_d: 4.4 mm, counterbore_depth: 2.2 mm)
 
-  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame head = place(origin: [0, h, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The ESP32 rests on four corner pads with its chips toward the plate and its pins outward, where the jumper wires push on. Stops keep it from sliding, and a tie at each end holds it down.
+  let pad = formula(sx, sy, is: rect(4.4 mm, 3.8 mm, center: [sx * (r_side - 1.6 mm), -radio_y - sy * (r_end - 0.5 mm)]))
+  sketch pad_plan on plate.bottom { pads = pad(1, 1) + pad(-1, 1) + pad(1, -1) + pad(-1, -1) }
+  pads = extrude(pad_plan, radio_rise)
+  let stop = formula(sx, sy, is: rect(4.4 mm, 1.7 mm, center: [sx * (r_side - 1.6 mm), -radio_y - sy * (r_end + 1.15 mm)]))
+  let side = formula(sx, sy, is: rect(1.6 mm, 7 mm, center: [sx * (r_side + 0.8 mm), -radio_y - sy * (r_end - 8 mm)]))
+  sketch stop_plan on plate.bottom { stops = stop(1, 1) + stop(-1, 1) + stop(1, -1) + stop(-1, -1) + side(1, 1) + side(-1, 1) + side(1, -1) + side(-1, -1) }
+  stops = extrude(stop_plan, radio_rise + 1.5 mm)
+
+  frame foot = place(origin: [0, 0, t / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame head = place(origin: [0, h, t / 2], z: [0, 0, 1], x: [1, 0, 0])
   frame plug_seat = place(origin: [0, plug_y, t], z: [0, 0, 1], x: [1, 0, 0])
   frame fuse_seat = place(origin: [0, fuse_y, t], z: [0, 0, 1], x: [0, 1, 0])
-  frame radio_seat = place(origin: [0, radio_y, -11], z: [0, 0, -1], x: [-1, 0, 0])
-  frame flight_seat = place(origin: [0, fc_y, -4.8], z: [0, 0, -1], x: [-1, 0, 0])
-  frame flight_heads = place(board.top, at: grid(center: [0, fc_y], count: [2, 2], step: [fc_holes, fc_holes]))
-  frame flight_backs = place(board.bottom, at: grid(center: [0, -fc_y], count: [2, 2], step: [fc_holes, fc_holes]))
+  frame bec_seat = place(origin: [0, bec_y, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame radio_seat = place(origin: [0, radio_y, -radio_rise - 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // A soft ring lies between each boss and the motor driver.
+  frame flight_seat = place(origin: [0, fc_y, -boss - 1.2 mm], z: [0, 0, -1], x: [-1, 0, 0])
+  frame stack_heads = place(stack_screws.counterbore_floor, at: stack)
+  frame print_bed = place(plate.top, at: [0, 0])
 }

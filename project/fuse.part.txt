@@ -1,20 +1,20 @@
-partdown 2
+partdown 3
 part "Fuse holder" {
   material "Nylon" (density: 0.0012 g/mm3)
   color "#5a5f67"
   bought
   mass 14 g
   designation "Inline ATC blade fuse holder, 12 AWG, with 40 A fuse"
-  // rough: a common waterproof holder; it is tied on, so its exact size doesn't matter.
-  sketch body_plan on xy { body = rect(22, 34, corner: 3) }
-  body = extrude(body_plan, 11)
-  sketch cap_plan on body.top { cap = rect(19, 24, corner: 2.5) }
-  cap = extrude(cap_plan, 3)
-  soft = fillet(edges(cap.end, cap.sides), 1.2)
-  sketch neck_plan on xz(-17) { necks = circle(d: 6, center: [-5, 5.5]) + circle(d: 6, center: [5, 5.5]) }
-  necks = extrude(neck_plan, 5, down: true)
-  sketch number_plan on cap.top { number = text("40", height: 7, font: bold, at: [0, -3.5], align: center) }
-  number = cut(number_plan, depth: 0.4)
+  // rough: width and depth are the listing's; the length without its wires is a guess. It is tied on, so its exact size doesn't matter.
+  sketch body_plan on xy { body = rect(16.5 mm, 34 mm, corner: 3 mm) }
+  body = extrude(body_plan, 11 mm)
+  sketch cap_plan on body.top { cap = rect(14 mm, 24 mm, corner: 2.5 mm) }
+  cap = extrude(cap_plan, 4.7 mm)
+  soft = fillet(edges(cap.end, cap.sides), 1.2 mm)
+  sketch neck_plan on xz(-17 mm) { necks = circle(d: 6 mm, center: [-4.4 mm, 5.5 mm]) + circle(d: 6 mm, center: [4.4 mm, 5.5 mm]) }
+  necks = extrude(neck_plan, 5 mm, down: true)
+  sketch number_plan on cap.top { number = text("40", height: 6 mm, font: bold, at: [0, -3 mm], align: center) }
+  number = cut(number_plan, depth: 0.4 mm)
   color cap "#ff7a1a"
   frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

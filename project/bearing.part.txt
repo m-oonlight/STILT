@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Flanged bearing" {
   material "52100 steel" (density: 0.0078 g/mm3)
   color "#c4c9cf"
@@ -6,11 +6,11 @@ part "Flanged bearing" {
   mass 1.3 g
   designation "F623ZZ flanged bearing, 3 x 10 x 4 mm"
   // Flange on top, body below the origin plane.
-  sketch body_plan on xy { body = circle(d: 10) - circle(d: 3) }
-  body = extrude(body_plan, 3, down: true)
-  sketch flange_plan on xy { flange = circle(d: 11.5) - circle(d: 3) }
-  flange = extrude(flange_plan, 1)
-  sketch shield_plan on xy(1) { shield = circle(d: 9) - circle(d: 5.4) }
-  shield = cut(shield_plan, depth: 0.2)
+  sketch body_plan on xy { body = circle(d: 10 mm) - circle(d: 3 mm) }
+  body = extrude(body_plan, 3 mm, down: true)
+  sketch flange_plan on xy { flange = circle(d: 11.5 mm) - circle(d: 3 mm) }
+  flange = extrude(flange_plan, 1 mm)
+  sketch shield_plan on xy(1 mm) { shield = circle(d: 9 mm) - circle(d: 5.4 mm) }
+  shield = cut(shield_plan, depth: 0.2 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

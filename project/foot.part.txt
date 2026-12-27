@@ -1,25 +1,25 @@
-partdown 2
+partdown 3
 part "Foot" {
   material "PETG"
   color "#5d6269"
   made by print(walls: 4, infill: 50)
   or made by print, material "TPU"
-  param lean: angle = 48.5 in 40..56 "Leg angle from upright"
-  param tube_d: length = 6 in 5..8 "Leg tube diameter"
-  param pad_d: length = 24 in 18..34 "Pad diameter"
+  param lean: angle = 48.5 deg in 40..56 deg "Leg angle from upright"
+  param tube_d: length = 6 mm in 5..8 mm "Leg tube diameter"
+  param pad_d: length = 24 mm in 18..34 mm "Pad diameter"
 
   // The leg's axis meets the ground at the origin and rises toward -X.
   let up = [-sin(lean), 0, cos(lean)]
   let on_leg = formula(s, is: [-s * sin(lean), 0, s * cos(lean)])
-  sketch pad_plan on xy { pad = circle(d: pad_d, center: [-3, 0]) }
-  pad = extrude(pad_plan, 3)
-  sketch ankle on xy(2) { outline = circle(d: pad_d - 5, center: [-4, 0]) }
-  frame collar = place(origin: on_leg(26), z: up, x: [0, 1, 0])
-  sketch cuff on collar { outline = circle(d: tube_d + 5) }
+  sketch pad_plan on xy { pad = circle(d: pad_d, center: [-3 mm, 0]) }
+  pad = extrude(pad_plan, 3 mm)
+  sketch ankle on xy(2 mm) { outline = circle(d: pad_d - 5 mm, center: [-4 mm, 0]) }
+  frame collar = place(origin: on_leg(26 mm), z: up, x: [0, 1, 0])
+  sketch cuff on collar { outline = circle(d: tube_d + 5 mm) }
   boot = loft([ankle, cuff])
-  sole_edge = chamfer(edges(pad.bottom, pad.sides), 0.8)
-  frame seat = place(origin: on_leg(9.4), z: up, x: [0, 1, 0])
+  sole_edge = chamfer(edges(pad.bottom, pad.sides), 0.8 mm)
+  frame seat = place(origin: on_leg(9.4 mm), z: up, x: [0, 1, 0])
   frame print_bed = place(pad.bottom, at: [0, 0])
-  sketch bore_plan on collar { bore = circle(d: tube_d + 0.2) }
-  bore = cut(bore_plan, depth: 17)
+  sketch bore_plan on collar { bore = circle(d: tube_d + 0.2 mm) }
+  bore = cut(bore_plan, depth: 17 mm)
 }

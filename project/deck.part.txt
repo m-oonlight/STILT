@@ -1,154 +1,155 @@
-partdown 2
+partdown 3
 part "Battery deck" {
   material "PETG"
   color "#727882"
   made by print(walls: 4, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
-  param d: length = 76 in 75..84 "Body diameter"
-  param rod_circle: length = 54 in 53..56 "Body rod circle"
-  param tube_d: length = 6 in 5..6.4 "Carbon tube diameter"
-  param plate_t: length = 2.4 in 2..4 "Plate thickness"
-  param rib_t: length = 5.4 in 4.5..8 "Rib height"
-  param beam_t: length = 9 in 4..10 "Side beam width"
-  param beam_h: length = 14.2 in 6..15 "Side beam height"
-  param rim_h: length = 17 in 12..18 "Height inside the body tube"
-  param board_z: length = 11 in 10.8..30 "Circuit board below the top"
-  param board_w: length = 58 in 56..62 "Circuit board width"
-  param screw_x: length = 26 in 25..28 "Board screws from the middle"
-  param pack_w: length = 26.5 in 18..30 "Battery thickness, side to side"
-  param pack_d: length = 34 in 28..36 "Battery width, front to back"
+  param d: length = 76 mm in 75..84 mm "Body diameter"
+  param rod_circle: length = 54 mm in 53..56 mm "Body rod circle"
+  param tube_d: length = 6 mm in 5..6.4 mm "Carbon tube diameter"
+  param plate_t: length = 2.4 mm in 2..4 mm "Plate thickness"
+  param rib_t: length = 5.4 mm in 4.5..8 mm "Rib height"
+  param beam_t: length = 9 mm in 4..10 mm "Side beam width"
+  param beam_h: length = 14.2 mm in 6..15 mm "Side beam height"
+  param rim_h: length = 17 mm in 12..18 mm "Height inside the body tube"
+  param board_z: length = 11 mm in 10.8..30 mm "Electronics plate below the top"
+  param board_w: length = 58 mm in 56..62 mm "Electronics plate width"
+  param board_t: length = 3 mm in 2.6..3.6 mm "Electronics plate thickness"
+  param screw_x: length = 26 mm in 25..28 mm "Board screws from the middle"
+  param pack_w: length = 26.5 mm in 18..30 mm "Battery thickness, side to side"
+  param pack_d: length = 34 mm in 28..36 mm "Battery width, front to back"
 
   // Origin in the middle of the top face. It prints upside down, on that face, without supports.
   let c45 = sqrt(0.5)
   let rr = rod_circle / 2
   let q = rr * c45
-  let inside = d / 2 - 1.4
-  let hw = pack_w / 2 - 2.05
-  let back = pack_d / 2 - 2.05
+  let inside = d / 2 - 1.4 mm
+  let hw = pack_w / 2 - 2.05 mm
+  let back = pack_d / 2 - 2.05 mm
   sketch plate_plan on xy { disc = circle(r: inside) }
   plate = extrude(plate_plan, plate_t, down: true)
 
   // Clamps for the four body rods, each closed by one screw.
-  sketch boss_plan on xy { boss = circle(d: tube_d + 5.8, center: [q, q]) }
-  boss = extrude(boss_plan, 15.5, down: true)
-  sketch ear_plan on xy { ear = turn(rect(12, 11, center: [rr + 6, 0]), 45 deg) & circle(r: inside) }
-  ear = extrude(ear_plan, 14.2, down: true)
+  sketch boss_plan on xy { boss = circle(d: tube_d + 5.8 mm, center: [q, q]) }
+  boss = extrude(boss_plan, 15.5 mm, down: true)
+  sketch ear_plan on xy { ear = turn(rect(12 mm, 11 mm, center: [rr + 6 mm, 0]), 45 deg) & circle(r: inside) }
+  ear = extrude(ear_plan, 14.2 mm, down: true)
   clamps = spin(boss + ear, count: 4, about: z)
 
-  // Lugs that grip the upper corners of the circuit board. Beside them are the blocks for the two screws that hold the body tube, rounded into the side beams.
-  let far = board_w / 2 + 2
-  sketch lug_plan on xy { lugs = rect(9.4, 11.4, center: [far - 4.7, 0]) + rect(9.4, 11.4, center: [4.7 - far, 0]) }
-  lugs = extrude(lug_plan, board_z + 9.4, down: true)
+  // Lugs that grip the upper corners of the electronics plate. Beside them are the blocks for the two screws that hold the body tube, rounded into the side beams.
+  let far = board_w / 2 + 2 mm
+  sketch lug_plan on xy { lugs = rect(9.4 mm, 11.4 mm, center: [far - 4.7 mm, 0]) + rect(9.4 mm, 11.4 mm, center: [4.7 mm - far, 0]) }
+  lugs = extrude(lug_plan, board_z + 9.4 mm, down: true)
   sketch block_plan on xy {
-    bar = rect(beam_t, 2 * q, center: [q + 2.6, 0])
-    out = polygon([[20, 11], [38, 10], [38, -10], [20, -11]])
-    block = round(bar + out, 5) & circle(r: inside)
+    bar = rect(beam_t, 2 * q, center: [q + 2.6 mm, 0])
+    out = polygon([[20 mm, 11 mm], [38 mm, 10 mm], [38 mm, -10 mm], [20 mm, -11 mm]])
+    block = round(bar + out, 5 mm) & circle(r: inside)
   }
-  block = extrude(block_plan, 10.8, down: true)
+  block = extrude(block_plan, 10.8 mm, down: true)
   other_block = spin(block, count: 2, about: z)
   // why: these slopes keep the layers from splitting where a lug meets its block, when the body tube pulls on the screw in a fall.
-  sketch heel_side on xz { heel = polygon([[far - 1, -10], [far + 4.6, -10], [far + 4.6, -10.8], [far - 1, -16.4]]) + polygon([[1 - far, -10], [-far - 4.6, -10], [-far - 4.6, -10.8], [1 - far, -16.4]]) }
-  heels = extrude(heel_side, 13, both: true)
+  sketch heel_side on xz { heel = polygon([[far - 1 mm, -10 mm], [far + 4.6 mm, -10 mm], [far + 4.6 mm, -10.8 mm], [far - 1 mm, -16.4 mm]]) + polygon([[1 mm - far, -10 mm], [-far - 4.6 mm, -10 mm], [-far - 4.6 mm, -10.8 mm], [1 mm - far, -16.4 mm]]) }
+  heels = extrude(heel_side, 13 mm, both: true)
 
   // Ribs: around the opening, and across the front and back where the safety cord pulls.
   sketch rib_plan on xy {
-    around = rect(2 * hw + 6, pack_d + 4, center: [0, 0])
-    front_bar = rect(2 * q, 9, center: [0, -29.8])
-    back_bar = rect(2 * q, 10, center: [0, 26])
+    around = rect(2 * hw + 6 mm, pack_d + 4 mm, center: [0, 0])
+    front_bar = rect(2 * q, 9 mm, center: [0, -29.8 mm])
+    back_bar = rect(2 * q, 10 mm, center: [0, 26 mm])
     outline = around + front_bar + back_bar
   }
   ribs = extrude(rib_plan, rib_t, down: true)
   // why: two deep beams from rod to rod. In a fall the body tube pulls on its two screws, and these carry that to the rods. That's also why the deck is printed solid.
-  sketch beam_plan on xy { beams = rect(beam_t, 2 * q, center: [q + 2.6, 0]) + rect(beam_t, 2 * q, center: [-q - 2.6, 0]) }
+  sketch beam_plan on xy { beams = rect(beam_t, 2 * q, center: [q + 2.6 mm, 0]) + rect(beam_t, 2 * q, center: [-q - 2.6 mm, 0]) }
   beams = extrude(beam_plan, beam_h, down: true)
   // The body tube slides over all this and rests on this slope, all round the top edge.
-  sketch rim_half on xz { rim = polygon([[inside - 2, 0], [inside - 2, 1], [inside + 2, 1], [inside + 2, -4]]) }
+  sketch rim_half on xz { rim = polygon([[inside - 2 mm, 0], [inside - 2 mm, 1 mm], [inside + 2 mm, 1 mm], [inside + 2 mm, -4 mm]]) }
   rim = cut(rim_half, axis: y)
   // why: at the front and back the edge is cut away, so that the tube leans on the rod clamps in a fall. The thin edge between them would break.
   frame gap_plane = place(origin: [0, 0, 0], z: [sin(124 deg), -cos(124 deg), 0], x: [cos(124 deg), sin(124 deg), 0])
-  sketch gap_half on gap_plane { gap = polygon([[inside - 3, 0], [inside - 3, 1], [inside + 2, 1], [inside + 2, -20], [inside - 1.4, -20], [inside - 1.4, -1.6]]) }
+  sketch gap_half on gap_plane { gap = polygon([[inside - 3 mm, 0], [inside - 3 mm, 1 mm], [inside + 2 mm, 1 mm], [inside + 2 mm, -20 mm], [inside - 1.4 mm, -20 mm], [inside - 1.4 mm, -1.6 mm]]) }
   gap = cut(gap_half, axis: y, angle: 68 deg)
   other_gap = spin(gap, count: 2, about: z)
   sketch trim_plan on xy { disc = circle(r: inside) }
   trim = cut(trim_plan, outside: true)
 
   // Opening under the battery. The front of it is the way out for the battery's plug.
-  sketch opening_plan on xy { opening = rect(2 * hw, back + 25, center: [0, (back - 25) / 2]) }
+  sketch opening_plan on xy { opening = rect(2 * hw, back + 25 mm, center: [0, (back - 25 mm) / 2]) }
   opening = cut(opening_plan)
   // The battery's soft edges settle into this slope, so it can't slide sideways.
-  seat_slope = chamfer(edges(plate.top, opening.wall(left) + opening.wall(right) + opening.wall(top)), 2.4)
+  seat_slope = chamfer(edges(plate.top, opening.wall(left) + opening.wall(right) + opening.wall(top)), 2.4 mm)
   // Slots for the battery strap, and holes for the safety cord.
-  sketch strap_plan on xy { slots = rect(3.3, 21.5, center: [hw + 4.65, 1.5], corner: 0.8) + rect(3.3, 21.5, center: [-hw - 4.65, 1.5], corner: 0.8) }
+  sketch strap_plan on xy { slots = rect(3.3 mm, 21.5 mm, center: [hw + 4.65 mm, 1.5 mm], corner: 0.8 mm) + rect(3.3 mm, 21.5 mm, center: [-hw - 4.65 mm, 1.5 mm], corner: 0.8 mm) }
   strap_slots = cut(strap_plan)
-  sketch cord_plan on xy { holes = circle(d: 4.6, center: [0, 26]) + circle(d: 4.6, center: [0, -29.8]) }
+  sketch cord_plan on xy { holes = circle(d: 4.6 mm, center: [0, 26 mm]) + circle(d: 4.6 mm, center: [0, -29.8 mm]) }
   cord_holes = cut(cord_plan)
 
   // Rod bores, slits, clamp screws and their nuts. The slits stop well below the plate, which keeps it whole where the body tube leans on it.
-  rod_holes = hole(plate.top, at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg), d: tube_d + 0.2)
-  let pr = rr + 6
-  let pz = -10
+  rod_holes = hole(plate.top, at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg), d: tube_d + 0.2 mm)
+  let pr = rr + 6 mm
+  let pz = -10 mm
   frame diag = place(origin: [0, 0, 0], z: [c45, -c45, 0], x: [c45, c45, 0])
-  sketch slit_plan on diag { slit = rect(14, 14, center: [-rr - 7, -12]) }
-  slit = cut(slit_plan, depth: 1.5, both: true)
+  sketch slit_plan on diag { slit = rect(14 mm, 14 mm, center: [-rr - 7 mm, -12 mm]) }
+  slit = cut(slit_plan, depth: 1.5 mm, both: true)
   slits = spin(slit, count: 4, about: z)
-  sketch hole_plan on diag { screw = circle(d: 3.3, center: [-pr, pz]) }
-  screw_hole = cut(hole_plan, depth: 30, both: true)
+  sketch hole_plan on diag { screw = circle(d: 3.3 mm, center: [-pr, pz]) }
+  screw_hole = cut(hole_plan, depth: 30 mm, both: true)
   screw_holes = spin(screw_hole, count: 4, about: z)
-  frame nut_side = place(origin: [c45 * (pr - 9), c45 * (pr + 9), pz], z: [-c45, c45, 0], x: [0, 0, 1])
-  sketch nut_plan on nut_side { nut = ngon(6, across: 5.7) }
-  nut_trap = cut(nut_plan, depth: 4.9)
+  frame nut_side = place(origin: [c45 * (pr - 9 mm), c45 * (pr + 9 mm), pz], z: [-c45, c45, 0], x: [0, 0, 1])
+  sketch nut_plan on nut_side { nut = ngon(6, across: 5.7 mm) }
+  nut_trap = cut(nut_plan, depth: 4.9 mm)
   // The screw heads sit 1 mm deep, so that the body tube slides past them.
-  frame head_side = place(origin: [c45 * (pr + 9), c45 * (pr - 9), pz], z: [c45, -c45, 0], x: [0, 0, 1])
-  sketch head_plan on head_side { seat = rect(12.4, 11.4, center: [-2.9, -2.4]) }
-  head_seat = cut(head_plan, depth: 4.5)
+  frame head_side = place(origin: [c45 * (pr + 9 mm), c45 * (pr - 9 mm), pz], z: [c45, -c45, 0], x: [0, 0, 1])
+  sketch head_plan on head_side { seat = rect(12.4 mm, 11.4 mm, center: [-2.9 mm, -2.4 mm]) }
+  head_seat = cut(head_plan, depth: 4.5 mm)
   head_seats = spin(head_seat, count: 4, about: z)
   nut_traps = spin(nut_trap, count: 4, about: z)
 
-  // Slot and screws for the circuit board. The slot is closed at both ends, which keeps the lugs whole. The screws lie just low enough for a hex key to reach them under the rod clamps.
-  sketch slot_plan on yz(board_w / 2 + 0.6) { slot = rect(1.75, 12, center: [0, -board_z - 6], corner: [0, 0, 0.4, 0.4]) }
-  board_slot = cut(slot_plan, depth: board_w + 1.2)
-  sketch board_screw_plan on xz { screws = circle(d: 3.3, center: [screw_x, -board_z - 4.95]) + circle(d: 3.3, center: [-screw_x, -board_z - 4.95]) }
+  // Slot and screws for the electronics plate. The slot is closed at both ends, which keeps the lugs whole. The screws lie just low enough for a hex key to reach them under the rod clamps.
+  sketch slot_plan on yz(board_w / 2 + 0.6 mm) { slot = rect(board_t + 0.35 mm, 12 mm, center: [0, -board_z - 6 mm], corner: [0, 0, 0.4 mm, 0.4 mm]) }
+  board_slot = cut(slot_plan, depth: board_w + 1.2 mm)
+  sketch board_screw_plan on xz { screws = circle(d: 3.3 mm, center: [screw_x, -board_z - 4.95 mm]) + circle(d: 3.3 mm, center: [-screw_x, -board_z - 4.95 mm]) }
   board_screws = cut(board_screw_plan)
   // Room under the side beams for those two screws and their nuts to go in, from the front and from behind.
-  sketch head_room_plan on xz(19.8) { heads = circle(d: 6.6, center: [screw_x, -board_z - 4.95]) + circle(d: 6.6, center: [-screw_x, -board_z - 4.95]) }
-  head_room = cut(head_room_plan, depth: 14.1)
+  sketch head_room_plan on xz(19.8 mm) { heads = circle(d: 6.6 mm, center: [screw_x, -board_z - 4.95 mm]) + circle(d: 6.6 mm, center: [-screw_x, -board_z - 4.95 mm]) }
+  head_room = cut(head_room_plan, depth: 14.1 mm)
   nut_room = mirror(head_room, across: xz)
-  sketch board_nut_plan on xz(-4.3) { nuts = move(ngon(6, across: 5.7), [screw_x, -board_z - 4.95]) + move(ngon(6, across: 5.7), [-screw_x, -board_z - 4.95]) }
-  board_nuts = cut(board_nut_plan, depth: 4)
+  sketch board_nut_plan on xz(-4.3 mm) { nuts = move(ngon(6, across: 5.7 mm), [screw_x, -board_z - 4.95 mm]) + move(ngon(6, across: 5.7 mm), [-screw_x, -board_z - 4.95 mm]) }
+  board_nuts = cut(board_nut_plan, depth: 4 mm)
 
   // The thick pads of the body tube stand in these two recesses.
-  let recess_r = 33.4
+  let recess_r = 33.4 mm
   frame recess_plane = place(origin: [0, 0, 0], z: [sin(22 deg), -cos(22 deg), 0], x: [cos(22 deg), sin(22 deg), 0])
-  sketch recess_half on recess_plane { recess = rect(6, 40, center: [recess_r + 3, -15]) }
+  sketch recess_half on recess_plane { recess = rect(6 mm, 40 mm, center: [recess_r + 3 mm, -15 mm]) }
   recess = cut(recess_half, axis: y, angle: 44 deg)
   other_recess = spin(recess, count: 2, about: z)
 
   // why: the body tube's two screws tighten against this deck, not against the tube, so it can't matter how hard they're done up. Their heads stand in the tube's holes. In a fall they crush their way down the tube's slots, at an estimated 145 N each, and the deck is meant to hold twice that.
-  let nz = -6.2
-  let nut_x = 30.9
-  sketch side_plan on yz(d / 2) { screw = circle(d: 3.5, center: [0, nz]) }
-  side_hole = cut(side_plan, depth: d / 2 - 20.9)
+  let nz = -6.2 mm
+  let nut_x = 30.9 mm
+  sketch side_plan on yz(d / 2) { screw = circle(d: 3.5 mm, center: [0, nz]) }
+  side_hole = cut(side_plan, depth: d / 2 - 20.9 mm)
   // why: a nut under each head fills this pocket. It's wider than the screw, so the push doesn't split the layers at the mouth of the hole.
-  sketch pocket_plan on yz(d / 2) { pocket = circle(d: 6.6, center: [0, nz]) }
+  sketch pocket_plan on yz(d / 2) { pocket = circle(d: 6.6 mm, center: [0, nz]) }
   side_pocket = cut(pocket_plan, depth: d / 2 - nut_x)
   other_hole = spin(side_hole + side_pocket, count: 2, about: z)
   // Their own nuts drop into slots from above, deep in the side beams, so that the long screws spread the pull.
-  sketch side_nut_plan on xy { nuts = rect(2.7, 5.7, center: [23.4, 0]) + rect(2.7, 5.7, center: [-23.4, 0]) }
-  side_nuts = cut(side_nut_plan, depth: 3.4 - nz)
+  sketch side_nut_plan on xy { nuts = rect(2.7 mm, 5.7 mm, center: [23.4 mm, 0]) + rect(2.7 mm, 5.7 mm, center: [-23.4 mm, 0]) }
+  side_nuts = cut(side_nut_plan, depth: 3.4 mm - nz)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  // Upper edge of the circuit board, its front face toward the front.
-  frame board = place(origin: [0, 0.8, -board_z - 0.2], z: [0, -1, 0], x: [1, 0, 0])
-  frame board_heads = place(lugs.front, at: [[screw_x, -board_z - 4.95], [-screw_x, -board_z - 4.95]])
-  frame board_nut_seats = place(board_nuts.start, at: [[-screw_x, -board_z - 4.95], [screw_x, -board_z - 4.95]])
-  frame clamp_heads = spin(place(origin: [c45 * (pr + 4.5), c45 * (pr - 4.5), pz], z: [c45, -c45, 0], x: [0, 0, 1]), count: 4, about: z)
-  frame clamp_nuts = spin(place(origin: [c45 * (pr - 4.1), c45 * (pr + 4.1), pz], z: [-c45, c45, 0], x: [0, 0, 1]), count: 4, about: z)
-  frame nose_seat = place(origin: [0, 0, 0.5 - rim_h], z: [0, 0, 1], x: [1, 0, 0])
-  frame tube_nuts = spin(place(origin: [24.7, 0, nz], z: [-1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
+  // Upper edge of the electronics plate, its front face toward the front.
+  frame board = place(origin: [0, 0, -board_z - 0.2 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame board_heads = place(lugs.front, at: [[screw_x, -board_z - 4.95 mm], [-screw_x, -board_z - 4.95 mm]])
+  frame board_nut_seats = place(board_nuts.start, at: [[-screw_x, -board_z - 4.95 mm], [screw_x, -board_z - 4.95 mm]])
+  frame clamp_heads = spin(place(origin: [c45 * (pr + 4.5 mm), c45 * (pr - 4.5 mm), pz], z: [c45, -c45, 0], x: [0, 0, 1]), count: 4, about: z)
+  frame clamp_nuts = spin(place(origin: [c45 * (pr - 4.1 mm), c45 * (pr + 4.1 mm), pz], z: [-c45, c45, 0], x: [0, 0, 1]), count: 4, about: z)
+  frame nose_seat = place(origin: [0, 0, 0.5 mm - rim_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame tube_nuts = spin(place(origin: [24.7 mm, 0, nz], z: [-1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
   frame tube_spacers = spin(place(origin: [nut_x, 0, nz], z: [1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
-  frame tube_heads = spin(place(origin: [nut_x + 2.4, 0, nz], z: [1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
-  frame pack = place(origin: [0, 0, -1.2], z: [0, 0, 1], x: [0, 1, 0])
-  frame strap = place(origin: [0, -8.5, 34.2], z: [0, 1, 0], x: [1, 0, 0])
+  frame tube_heads = spin(place(origin: [nut_x + 2.4 mm, 0, nz], z: [1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
+  frame pack = place(origin: [0, 0, -1.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame strap = place(origin: [0, -8.5 mm, 34.2 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame print_bed = place(plate.top, at: [0, 0])
 }

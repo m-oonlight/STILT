@@ -1,12 +1,12 @@
-partdown 2
+partdown 3
 part "Nut" {
   material "304 stainless"
   color "#aeb4bb"
   bought
-  designation "M3 nut"
-  param across: length = 5.5 "Across the flats"
-  param tall: length = 2.4 "Height"
-  param bore: length = 3 "Thread"
+  designation "M{bore:mm} nut"
+  param across: length = 5.5 mm "Across the flats"
+  param tall: length = 2.4 mm "Height"
+  param bore: length = 3 mm "Thread"
   sketch nut_plan on xy { nut = ngon(6, across: across) - circle(d: bore) }
   nut = extrude(nut_plan, tall)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

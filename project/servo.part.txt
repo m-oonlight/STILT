@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Micro servo" {
   material "Aluminum" (density: 0.0023 g/mm3)
   color "#5b6068"
@@ -6,14 +6,14 @@ part "Micro servo" {
   mass 21 g
   designation "FrSky M5213H servo, 23 x 12 x 27.5 mm"
   // rough: only the case size is published; the lugs and shaft position are those usual for a 23 mm servo.
-  sketch case_plan on xy(-16) { case = rect(23, 12, center: [-5.6, 0], corner: 0.8) }
-  case = extrude(case_plan, 24.5)
-  sketch lug_plan on xy { lugs = rect(32.2, 11.8, center: [-5.6, 0], corner: 1) - circle(d: 2.2, center: [-19.4, 0]) - circle(d: 2.2, center: [8.2, 0]) }
-  lugs = extrude(lug_plan, 2)
-  sketch dome_plan on case.top { dome = circle(d: 11.4) + circle(d: 5.6, center: [-8, 0]) }
-  dome = extrude(dome_plan, 0.6)
-  sketch spline_plan on dome.top { spline = circle(d: 5) }
-  spline = extrude(spline_plan, 2.4)
+  sketch case_plan on xy(-16 mm) { case = rect(23 mm, 12 mm, center: [-5.6 mm, 0], corner: 0.8 mm) }
+  case = extrude(case_plan, 24.5 mm)
+  sketch lug_plan on xy { lugs = rect(32.2 mm, 11.8 mm, center: [-5.6 mm, 0], corner: 1 mm) - circle(d: 2.2 mm, center: [-19.4 mm, 0]) - circle(d: 2.2 mm, center: [8.2 mm, 0]) }
+  lugs = extrude(lug_plan, 2 mm)
+  sketch dome_plan on case.top { dome = circle(d: 11.4 mm) + circle(d: 5.6 mm, center: [-8 mm, 0]) }
+  dome = extrude(dome_plan, 0.6 mm)
+  sketch spline_plan on dome.top { spline = circle(d: 5 mm) }
+  spline = extrude(spline_plan, 2.4 mm)
   color lugs "#aeb4bb"
   color spline "#c9a24a"
   frame shaft = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

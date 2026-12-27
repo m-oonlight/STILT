@@ -1,31 +1,43 @@
-partdown 2
+partdown 3
 part "Flight controller and motor driver" {
   material "FR4" (density: 0.00185 g/mm3)
   color "#3f5a78"
   bought
-  mass 10 g
-  designation "MicoAir H743 v2 AIO 35A, 36 x 36 mm, 25.5 mm holes"
-  // rough: the outline, holes and 8 mm height are published; where each chip sits is simplified.
-  sketch board_plan on xy { board = rect(36, 36, corner: 3) - repeat(circle(d: 3.2), at: grid(center: [0, 0], count: [2, 2], step: [25.5, 25.5])) }
-  board = extrude(board_plan, 1.6)
-  sketch chip_plan on board.top {
-    fets = repeat(rect(5.2, 6.2, corner: 0.3), at: grid(center: [0, 2.5], count: [2, 2], step: [6.6, 7.6]))
-    logic = rect(7, 7, center: [0, -9.5], corner: 0.3)
-  }
-  chips = extrude(chip_plan, 1)
-  sketch pad_plan on board.top { pads = repeat(rect(3, 3.4), at: [[-16, 7], [-16, 2.4], [-16, -2.2], [16, 7], [16, 2.4], [16, -2.2]]) }
-  pads = extrude(pad_plan, 0.4)
-  sketch power_plan on board.top { pads = rect(4.6, 4, center: [-4, 15.6]) + rect(4.6, 4, center: [4, 15.6]) }
-  power = extrude(power_plan, 0.8)
-  sketch plug_plan on board.top { plugs = rect(7.2, 3.6, center: [-4.8, -15.6]) + rect(6.2, 3.6, center: [4.8, -15.6]) }
-  plugs = extrude(plug_plan, 2.8)
-  sketch under_plan on board.bottom { chip = rect(14, 14, corner: 0.4) }
-  under = extrude(under_plan, 1.6)
-  color chips "#4b4f56"
+  mass 17 g
+  designation "NxtPX4v2 flight controller stack with 4-in-1 33 A motor driver, 20 mm holes"
+  // rough: both boards' outlines, holes and heights are published. The gap between them, where each chip and plug sits, and the grams of wires and capacitor are guesses.
+  param drive_w: length = 29 mm in 27..32 mm "Motor driver width"
+  param drive_h: length = 31 mm in 28..34 mm "Motor driver height"
+  param brain_w: length = 27 mm in 25..32 mm "Flight controller width"
+  param brain_h: length = 32 mm in 27..34 mm "Flight controller height"
+  param hole_step: length = 20 mm in 19..26 mm "Hole spacing"
+  param gap: length = 6.4 mm in 5..9 mm "Gap between the boards"
+  let spots = grid(center: [0, 0], count: [2, 2], step: [hole_step, hole_step])
+  // Motor driver, nearest the plate.
+  sketch drive_plan on xy { drive = rect(drive_w, drive_h, corner: 2 mm) - repeat(circle(d: 3.1 mm), at: spots) }
+  drive = extrude(drive_plan, 1.6 mm)
+  sketch fet_plan on drive.top { fets = repeat(rect(3.3 mm, 3.3 mm, corner: 0.2 mm), at: grid(center: [0, 0], count: [3, 4], step: [4.6 mm, 4.4 mm])) }
+  fets = extrude(fet_plan, 1 mm)
+  sketch pad_plan on drive.top { pads = repeat(rect(2.4 mm, 2.2 mm), at: mirrored(row(from: [13 mm, -6 mm], to: [13 mm, 6 mm], count: 6), across: y)) + rect(5 mm, 2.6 mm, center: [-3.6 mm, 14 mm]) + rect(5 mm, 2.6 mm, center: [3.6 mm, 14 mm]) }
+  pads = extrude(pad_plan, 0.4 mm)
+  // Soft rings, between the plate and the lower board, between the boards, and on top.
+  sketch ring_plan on xy(-1.2 mm) { rings = repeat(circle(d: 5 mm) - circle(d: 2.2 mm), at: spots) }
+  rings = extrude(ring_plan, 1.6 mm + gap + 1.6 mm + 2.2 mm)
+  // Flight controller, nearest the back.
+  sketch brain_plan on xy(1.6 mm + gap) { brain = rect(brain_w, brain_h, corner: 2 mm) - repeat(circle(d: 3.1 mm), at: spots) }
+  brain = extrude(brain_plan, 1.6 mm)
+  sketch chip_plan on brain.top { chips = rect(10 mm, 10 mm, corner: 0.4 mm) + rect(3 mm, 4.4 mm, center: [0, 9.4 mm], corner: 0.2 mm) }
+  chips = extrude(chip_plan, 1.2 mm)
+  sketch usb_plan on brain.top { usb = rect(7.2 mm, 9 mm, center: [-10 mm, 0], corner: 0.6 mm) }
+  usb = extrude(usb_plan, 3.2 mm)
+  sketch plug_plan on brain.top { plugs = rect(7.6 mm, 3.8 mm, center: [0, -13.6 mm]) + rect(7.6 mm, 3.8 mm, center: [0, 14 mm]) + rect(3.8 mm, 9 mm, center: [11.4 mm, 0]) }
+  plugs = extrude(plug_plan, 3 mm)
+  color fets "#4b4f56"
   color pads "#e3b04b"
-  color power "#e3b04b"
+  color rings "#3c4046"
+  color chips "#4b4f56"
+  color usb "#c4c9cf"
   color plugs "#ece8dc"
-  color under "#4b4f56"
-  frame screw_seats = place(board.top, at: grid(center: [0, 0], count: [2, 2], step: [25.5, 25.5]))
   frame holes = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_seats = place(rings.end, at: spots)
 }

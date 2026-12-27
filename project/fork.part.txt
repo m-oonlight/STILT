@@ -1,83 +1,83 @@
-partdown 2
+partdown 3
 part "Motor fork" {
   material "PETG"
   color "#5d6269"
   made by print(walls: 4, infill: 40)
   or made by print(process: "SLS"), material "PA12"
 
-  param span: length = 48 in 47..54 "Gap between the arms"
-  param arm_t: length = 5.5 in 5..8 "Arm thickness"
-  param seat: length = 21.5 in 21..30 "From tilt axis to motor ring"
-  param plate_t: length = 6 in 5.6..8 "Plate thickness"
-  param stop_h: length = 18.1 in 17..19 "Arm top above the tilt axis"
-  param ring_from: length = 33 in 28..40 "Smallest motor screw circle"
-  param ring_to: length = 41 in 30..42 "Largest motor screw circle"
+  param span: length = 48 mm in 47..54 mm "Gap between the arms"
+  param arm_t: length = 5.5 mm in 5..8 mm "Arm thickness"
+  param seat: length = 21.5 mm in 21..30 mm "From tilt axis to motor ring"
+  param plate_t: length = 6 mm in 5.6..8 mm "Plate thickness"
+  param stop_h: length = 18.1 mm in 17..19 mm "Arm top above the tilt axis"
+  param ring_from: length = 33 mm in 28..40 mm "Smallest motor screw circle"
+  param ring_to: length = 41 mm in 30..42 mm "Largest motor screw circle"
 
   let out = span / 2 + arm_t
   let c45 = sqrt(0.5)
   // The motor's ring bolts up against this plate, so thrust presses it home.
   sketch plate_plan on xy(-seat) {
-    disc = circle(d: 41)
-    lobe = slot(from: [0, 0], to: [ring_to / 2 * c45, ring_to / 2 * c45], width: 11)
-    bridge = rect(2 * out, 23)
-    outline = round(disc + spin(lobe, count: 4) + bridge, 2)
+    disc = circle(d: 41 mm)
+    lobe = slot(from: [0, 0], to: [ring_to / 2 * c45, ring_to / 2 * c45], width: 11 mm)
+    bridge = rect(2 * out, 23 mm)
+    outline = round(disc + spin(lobe, count: 4) + bridge, 2 mm)
   }
   plate = extrude(plate_plan, plate_t)
 
   // Arms, wide where the load turns the corner. Their tops move between the walls under the gimbal block's wing, which stop the tilt.
   sketch arm_plan on yz {
-    arm = polygon([[9, stop_h], [12.2, 0], [11.5, -seat], [-11.5, -seat], [-12.2, 0], [-9, stop_h]], corner: [1, 16, 0, 0, 16, 1])
+    arm = polygon([[9 mm, stop_h], [12.2 mm, 0], [11.5 mm, -seat], [-11.5 mm, -seat], [-12.2 mm, 0], [-9 mm, stop_h]], corner: [1 mm, 16 mm, 0, 0, 16 mm, 1 mm])
   }
   right_arm = extrude(arm_plan, arm_t, from: span / 2)
   left_arm = extrude(arm_plan, arm_t, from: -out)
   // Soft inside corners, where a hard landing would start a crack.
-  knees = fillet(edges(plate.end, right_arm.start + left_arm.end), 5)
+  knees = fillet(edges(plate.end, right_arm.start + left_arm.end), 5 mm)
 
   // Hollow in the middle, around a small bearing seat.
   sketch hollow_plan on xy(-seat + plate_t) {
-    dish = circle(d: 24.2) - circle(d: 15)
-    cross = turn(slot(from: [-14, 0], to: [14, 0], width: 5), 45 deg) + turn(slot(from: [-14, 0], to: [14, 0], width: 5), -45 deg)
+    dish = circle(d: 24.2 mm) - circle(d: 15 mm)
+    cross = turn(slot(from: [-14 mm, 0], to: [14 mm, 0], width: 5 mm), 45 deg) + turn(slot(from: [-14 mm, 0], to: [14 mm, 0], width: 5 mm), -45 deg)
     outline = dish - cross
   }
-  hollow = cut(hollow_plan, depth: plate_t + 1)
+  hollow = cut(hollow_plan, depth: plate_t + 1 mm)
 
   // why: slots, because the maker doesn't state the ring's screw circle. They take any circle in the range above.
   sketch slot_plan on xy(-seat + plate_t) {
-    long = slot(from: [ring_from / 2 * c45, ring_from / 2 * c45], to: [ring_to / 2 * c45, ring_to / 2 * c45], width: 3.4)
+    long = slot(from: [ring_from / 2 * c45, ring_from / 2 * c45], to: [ring_to / 2 * c45, ring_to / 2 * c45], width: 3.4 mm)
     outline = spin(long, count: 4)
   }
-  slots = cut(slot_plan, depth: plate_t + 1)
+  slots = cut(slot_plan, depth: plate_t + 1 mm)
   // The nuts drop in from above and can slide but not turn, so the motor comes off with four screws from below.
   sketch nut_plan on xy(-seat + plate_t) {
-    lane = turn(rect(ring_to / 2 - ring_from / 2 + 6.6, 5.7, center: [(ring_to + ring_from) / 4, 0]), 45 deg)
+    lane = turn(rect(ring_to / 2 - ring_from / 2 + 6.6 mm, 5.7 mm, center: [(ring_to + ring_from) / 4, 0]), 45 deg)
     outline = spin(lane, count: 4)
   }
-  nut_lanes = cut(nut_plan, depth: 2.6)
+  nut_lanes = cut(nut_plan, depth: 2.6 mm)
 
   // Seat for the bearing behind the motor's shaft, pushed in from below.
-  sketch rest_plan on plate.start { seat = circle(d: 10.1) }
-  rest_seat = cut(rest_plan, depth: 3.1)
-  rest_hole = hole(plate.end, at: [0, 0], d: 7.4, depth: plate_t + 1)
+  sketch rest_plan on plate.start { seat = circle(d: 10.1 mm) }
+  rest_seat = cut(rest_plan, depth: 3.1 mm)
+  rest_hole = hole(plate.end, at: [0, 0], d: 7.4 mm, depth: plate_t + 1 mm)
 
   // Right arm: the servo's horn screws on from outside. Slots take any hole circle from 12 to 17.
-  sketch horn_plan on right_arm.end { slots = spin(slot(from: [6, 0], to: [8.5, 0], width: 2.3), count: 4) + circle(d: 7.4) }
-  horn_slots = cut(horn_plan, depth: arm_t + 1)
+  sketch horn_plan on right_arm.end { slots = spin(slot(from: [6 mm, 0], to: [8.5 mm, 0], width: 2.3 mm), count: 4) + circle(d: 7.4 mm) }
+  horn_slots = cut(horn_plan, depth: arm_t + 1 mm)
 
   // Left arm: a flanged bearing from inside, its screw from outside.
-  sketch bearing_plan on left_arm.end { seat = circle(d: 10.1) }
-  bearing_seat = cut(bearing_plan, depth: 3.1)
-  pivot_hole = hole(left_arm.start, at: [0, 0], d: 7, depth: arm_t + 1)
+  sketch bearing_plan on left_arm.end { seat = circle(d: 10.1 mm) }
+  bearing_seat = cut(bearing_plan, depth: 3.1 mm)
+  pivot_hole = hole(left_arm.start, at: [0, 0], d: 7 mm, depth: arm_t + 1 mm)
 
   frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame mount = place(origin: [0, 0, -seat], z: [0, 0, 1], x: [1, 0, 0])
   frame horn = place(origin: [span / 2, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  frame horn_screws = spin(place(origin: [out, 7, 0], z: [1, 0, 0], x: [0, 1, 0]), count: 4, about: x)
+  frame horn_screws = spin(place(origin: [out, 7 mm, 0], z: [1, 0, 0], x: [0, 1, 0]), count: 4, about: x)
   frame left_bearing = place(origin: [-span / 2, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
-  frame left_pivot = place(origin: [-span / 2 - 3, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
-  frame motor_nuts = spin(place(origin: [18.5 * c45, 18.5 * c45, -seat + plate_t - 2.6], z: [0, 0, 1], x: [c45, c45, 0]), count: 4, about: z)
+  frame left_pivot = place(origin: [-span / 2 - 3 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame motor_nuts = spin(place(origin: [18.5 mm * c45, 18.5 mm * c45, -seat + plate_t - 2.6 mm], z: [0, 0, 1], x: [c45, c45, 0]), count: 4, about: z)
   frame rest_bearing = place(origin: [0, 0, -seat], z: [0, 0, -1], x: [1, 0, 0])
-  frame rest_screw = place(origin: [0, 0, -seat - 5], z: [0, 0, -1], x: [1, 0, 0])
-  frame rest_nut_low = place(origin: [0, 0, -seat - 3.4], z: [0, 0, 1], x: [1, 0, 0])
-  frame rest_nut_high = place(origin: [0, 0, -seat + 3], z: [0, 0, 1], x: [1, 0, 0])
+  frame rest_screw = place(origin: [0, 0, -seat - 5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame rest_nut_low = place(origin: [0, 0, -seat - 3.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rest_nut_high = place(origin: [0, 0, -seat + 3 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(plate.start, at: [0, 0])
 }

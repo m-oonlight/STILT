@@ -1,15 +1,15 @@
-partdown 2
+partdown 3
 part "Battery" {
   material "Lithium polymer pack" (density: 0.00205 g/mm3)
   color "#3d6fb0"
   bought
   mass 137 g
   designation "3S 2200 mAh 50C LiPo with XT60, 75 x 34 x 26.5 mm"
-  param w: length = 34 in 28..36 "Width"
-  param t: length = 26.5 in 18..30 "Thickness"
-  param long: length = 75 in 70..108 "Length"
-  sketch pack_plan on xy { pack = rect(w, t, corner: 4) }
+  param w: length = 34 mm in 28..36 mm "Width"
+  param t: length = 26.5 mm in 18..30 mm "Thickness"
+  param long: length = 75 mm in 70..108 mm "Length"
+  sketch pack_plan on xy { pack = rect(w, t, corner: 4 mm) }
   pack = extrude(pack_plan, long)
-  soft_ends = fillet(edges(pack.end, pack.sides) + edges(pack.start, pack.sides), 1.5)
+  soft_ends = fillet(edges(pack.end, pack.sides) + edges(pack.start, pack.sides), 1.5 mm)
   frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

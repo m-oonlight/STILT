@@ -1,19 +1,19 @@
-partdown 2
+partdown 3
 part "Servo disc horn" {
   material "Aluminum 6061"
   color "#c9ced4"
   bought
   designation ""
   // rough: a 20 mm disc horn; measure the one in the servo's bag.
-  param d: length = 20 in 16..26 "Disc diameter"
-  param screws: length = 14 in 10..18 "Screw circle"
-  sketch disc_plan on xy(-2.2) { disc = circle(d: d) }
-  disc = extrude(disc_plan, 2.2)
-  sketch hub_plan on xy(-2.2) { hub = circle(d: 9) }
-  hub = extrude(hub_plan, 1.6, down: true)
-  sketch spline_plan on hub.end { spline = circle(d: 5.1) }
-  spline = cut(spline_plan, depth: 2.4)
-  bore = hole(disc.top, at: [0, 0], d: 2.6)
-  tapped = hole(disc.top, at: ring(center: [0, 0], d: screws, count: 4, start: 0 deg), d: 2)
+  param d: length = 20 mm in 16..26 mm "Disc diameter"
+  param screws: length = 14 mm in 10..18 mm "Screw circle"
+  sketch disc_plan on xy(-2.2 mm) { disc = circle(d: d) }
+  disc = extrude(disc_plan, 2.2 mm)
+  sketch hub_plan on xy(-2.2 mm) { hub = circle(d: 9 mm) }
+  hub = extrude(hub_plan, 1.6 mm, down: true)
+  sketch spline_plan on hub.end { spline = circle(d: 5.1 mm) }
+  spline = cut(spline_plan, depth: 2.4 mm)
+  bore = hole(disc.top, at: [0, 0], d: 2.6 mm)
+  tapped = hole(disc.top, at: ring(center: [0, 0], d: screws, count: 4, start: 0 deg), d: 2 mm)
   frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,11 +1,11 @@
 {
  "title": "Tilt stop in a fall",
- "format": "3.145",
+ "format": "5.159",
  "target": 2,
  "body": "block",
  "inputs": [
-  "motor.grams + fork.grams + prop_upper.grams + prop_lower.grams",
-  "battery.grams + motor.grams + hub.grams + block.grams + fork.grams + deck.grams + body_tube.grams + nose.grams + legs.grams + feet.grams",
+  "motor.mass + fork.mass + prop_upper.mass + prop_lower.mass",
+  "battery.mass + motor.mass + hub.mass + block.mass + fork.mass + deck.mass + body_tube.mass + nose.mass + nose_tip.mass + board.mass + servo_bec.mass + flight_board.mass + legs.mass + feet.mass",
   "(2.75 mm - body_tube.slot_w / 2) * (36.3 mm - body_tube.pad_x) * 2 * 53.7 MPa",
   "main.foot_r",
   "main.hub_z",
@@ -13,10 +13,10 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d9lnqxy2166136261;axis=z;parts=067zc,3,2 155qd,4,0 1y3aj,2,2 2exv5,1,0 4h9r5,2,2 54xfu,38,2 593qj,1,0 6bgmv,1,0 991gl,1,0 c3dxe,1,0 cie9w,4,0 czyni,35,6 dybfw,1,1 gr9li,1,0 i0q8d,1,0 mmu5r,1,0 npji3,1,0 ow00m,4,4 p1bpw,1,0 stak5,1,0 tp2r7,1,0 v3fcz,2,0 x7wfd,1,0 xkx4e,1,0 yn7b3,1,1;067zc:contact=-31.5,31.5,-27,-5.8,-23,5.8 -19.5,22.8,-5.8,22.8,5.8,22.8 -24.6,9,-21.3,-5.8,-9.8,5.8;1y3aj:contact=-31.5,31.5,-10,20.2,10,24 -19.5,22.8,-19.5,-10,-19.5,10 -24.6,9,-24.6,-10,-5.5,9;4h9r5:contact=-31.5,31.5,-21.7,-5,10.5,22.5 -19.5,22.8,-19.5,-10.5,5,21.7 -24.6,9,-21.5,-6,-9.5,6;54xfu:contact=-31.5,31.5,-8.9,-3.2,-6.5,3.2 -19.5,22.8,-3.2,6.5,3.2,8.9 -24.6,9,-18.3,-2.8,-12.8,2.8;czyni:contact=-31.5,31.5,-30,-2.7,21.5,21.5,21.5,21.5,-7,2.8,31.5,31.5,31.5,31.5 -19.5,22.8,-8.9,-2.7,-1.9,-1.9,5.1,7,-5.1,1.9,1.9,2.8,8.9,22.8 -24.6,9,-24.4,-18.2,-17.4,-17.4,-10.4,-2.7,-20.6,-13.6,-13.6,-12.8,-6.6,2.7;dybfw:contact=-31.5,31.5,-29.5,29.5 -19.5,22.8,-19.5,20.5 -24.6,9,-24.6,2.6;ow00m:contact=-31.5,31.5,-31.5,-31.5,20.4,20.5,-20.5,-20.4,31.5,31.5 -19.5,22.8,-19.5,-19.5,20.4,20.5,-19.5,-19.5,22.8,22.8 -24.6,9,-24.6,-24.6,-24.6,-24.6,9,9,9,9;yn7b3:contact=-31.5,31.5,-31.5,31.5 -19.5,22.8,-19.5,22.8 -24.6,9,-10.5,9;yn7b3:material=PETG;czyni:material=304 stainless;dybfw:material=PETG;motor.grams + fork.grams + prop_upper.grams + prop_lower.grams=209.5086;battery.grams + motor.grams + hub.grams + block.grams + fork.grams + deck.grams + body_tube.grams + nose.grams + legs.grams + feet.grams=648.429;(2.75 mm - body_tube.slot_w / 2) * (36.3 mm - body_tube.pad_x) * 2 * 53.7 MPa=144.99;main.foot_r=340;main.hub_z=218;main.tube_long + nose.long=376;#=1nyi5yg",
+  "loads": "source=dv9u48q2166136261@3;axis=z;parts=067zc,3,2 155qd,4,0 1y3aj,2,2 2exv5,1,0 4h9r5,2,2 54xfu,30,2 593qj,1,0 6bgmv,1,0 991gl,1,0 c3dxe,1,0 cie9w,4,0 czyni,35,6 dybfw,1,1 fqe4j,1,0 gr9li,1,0 i0q8d,1,0 mmu5r,1,0 npji3,1,0 ow00m,4,4 p1bpw,1,0 sng46,1,0 stak5,1,0 tp2r7,1,0 v3fcz,2,0 x7wfd,1,0 xkx4e,1,0 yn7b3,1,1;067zc:contact=-31.5,31.5,-27,-5.8,-23,5.8 -19.5,22.8,-5.8,22.8,5.8,22.8 -24.6,9,-21.3,-5.8,-9.8,5.8;1y3aj:contact=-31.5,31.5,-10,20.2,10,24 -19.5,22.8,-19.5,-10,-19.5,10 -24.6,9,-24.6,-10,-5.5,9;4h9r5:contact=-31.5,31.5,-21.7,-5,10.5,22.5 -19.5,22.8,-19.5,-10.5,5,21.7 -24.6,9,-21.5,-6,-9.5,6;54xfu:contact=-31.5,31.5,-8.9,-3.2,-6.5,3.2 -19.5,22.8,-3.2,6.5,3.2,8.9 -24.6,9,-18.3,-2.8,-12.8,2.8;czyni:contact=-31.5,31.5,-30,-2.7,21.5,21.5,21.5,21.5,-7,2.8,31.5,31.5,31.5,31.5 -19.5,22.8,-8.9,-2.7,-1.9,-1.9,5.1,7,-5.1,1.9,1.9,2.8,8.9,22.8 -24.6,9,-24.4,-18.2,-17.4,-17.4,-10.4,-2.7,-20.6,-13.6,-13.6,-12.8,-6.6,2.7;dybfw:contact=-31.5,31.5,-29.5,29.5 -19.5,22.8,-19.5,20.5 -24.6,9,-24.6,2.6;ow00m:contact=-31.5,31.5,-31.5,-31.5,20.4,20.5,-20.5,-20.4,31.5,31.5 -19.5,22.8,-19.5,-19.5,20.4,20.5,-19.5,-19.5,22.8,22.8 -24.6,9,-24.6,-24.6,-24.6,-24.6,9,9,9,9;yn7b3:contact=-31.5,31.5,-31.5,31.5 -19.5,22.8,-19.5,22.8 -24.6,9,-10.5,9;yn7b3:material=PETG;czyni:material=304 stainless;dybfw:material=PETG;motor.mass + fork.mass + prop_upper.mass + prop_lower.mass @ motor.mass:g1:170 fork.mass:g1:17.50864 prop_upper.mass:g1:11 prop_lower.mass:g1:11 @ motor.mass+fork.mass+prop_upper.mass+prop_lower.mass=209.5086;battery.mass + motor.mass + hub.mass + block.mass + fork.mass + deck.mass + body_tube.mass + nose.mass + nose_tip.mass + board.mass + servo_bec.mass + flight_board.mass + legs.mass + feet.mass @ battery.mass:g1:137 motor.mass:g1:170 hub.mass:g1:116.1292 block.mass:g1:28.5258 fork.mass:g1:17.50864 deck.mass:g1:29.2972 body_tube.mass:g1:49.47539 nose.mass:g1:33.7905 nose_tip.mass:g1:18.387 board.mass:g1:22.29909 servo_bec.mass:g1:14 flight_board.mass:g1:17 legs.mass:g1:37.40112 feet.mass:g1:15.15114 @ battery.mass+motor.mass+hub.mass+block.mass+fork.mass+deck.mass+body_tube.mass+nose.mass+nose_tip.mass+board.mass+servo_bec.mass+flight_board.mass+legs.mass+feet.mass=705.9651;(2.75 mm - body_tube.slot_w / 2) * (36.3 mm - body_tube.pad_x) * 2 * 53.7 MPa @ body_tube.slot_w:mm1:4.5 body_tube.pad_x:mm1:33.6=144.99;main.foot_r @ main.foot_r:mm1:340=340;main.hub_z @ main.hub_z:mm1:218=218;main.tube_long + nose.long @ main.tube_long:mm1:126 nose.long:mm1:250=376;yn7b3:layout=9170,0,0,0,28.8,63,42.3,33.6;ow00m:layout=9120,183.2,0,0,-66.6,63,42.3,33.6;cie9w:layout=3140,332.7,0,0,-182.7,63,42.3,33.6;czyni:layout=2820,93.7,2.5,-1.2,80.2,63,42.3,33.6;4h9r5:layout=1770,12.8,1.6,-1.6,-7.8,63,42.3,33.6;dybfw:layout=2420,0,0,0,-17.2,63,42.3,33.6;2exv5:layout=3690,0,0,0,-79,63,42.3,33.6;v3fcz:layout=9950,9,0,0,-108.7,63,42.3,33.6;gr9li:layout=5800,0,0,3,142.4,63,42.3,33.6;tp2r7:layout=4780,0,0,0,193.4,63,42.3,33.6;6bgmv:layout=10400,0,0,0,255.4,63,42.3,33.6;x7wfd:layout=9570,0,0,0,376.1,63,42.3,33.6;fqe4j:layout=7430,0,0,0,486,63,42.3,33.6;stak5:layout=2550,0,0,0,239.9,63,42.3,33.6;sng46:layout=1060,0,0,-5,115.4,63,42.3,33.6;mmu5r:layout=928,0,0,10.5,110.9,63,42.3,33.6;making=xd35ed;weighed=16v8kmn,jbqc2c 12p7nc8,1o5yncp rr7gro,93zxmd gy1ozy,jbqc2c 1rfa1c,1pwshzv muy8vg,qhhciq 1xalr0h,3xya6z e3id99,jbqc2c lwip1w,jbqc2c zwxkc8,1pwshzv 15xkqzp,1pwshzv xpjacv,1pwshzv 102t6c8,qhhciq gb2uyp,qhhciq xo3kus,qhhciq;#=gbelt2",
   "touches": "0=1;0:yn7b3=1;0:czyni=1;0:dybfw=0.9;1=1;1:yn7b3=1;2=0.99;2:yn7b3=0.42;2:4h9r5=0.49;2:dybfw=0.93;3=1;3:czyni=1;3:dybfw=1;4=1;4:yn7b3=1;4:4h9r5=0.54;4:dybfw=0.63",
   "strength": "formed=",
-  "answer": "source=d9lnqxy2166136261;axis=z;solid=2842047393;strength=2483018929;up=[0,0,1];asked=3682558987;seconds=15",
+  "answer": "source=dv9u48q2166136261@3;axis=z;solid=2842047393;strength=2483018929;up=[0,0,1];asked=3682558987;seconds=15",
   "edges": "b29uwg=none;1yucrj1=none;15x6iw8=none;1x83jbf=none"
  },
  "partBox": [
@@ -25,7 +25,7 @@
  ],
  "partUp": [0,0,1],
  "down": [0,0,0],
- "seconds": 0,
+ "loadDuration": 0,
  "allowances": [
   {
    "name": "weaker print",
@@ -46,8 +46,8 @@
    "faces": [
     "wing flat [0,0,1] from [-31.5,-19.5,9] to [31.5,22.6,9] 0t7z-lpm3-71-@ll1j"
    ],
-   "spot": [-29.36,0.25,9],
-   "newtons": [0,0,-66.8],
+   "spot": ["-29.36 mm","0.25 mm","9 mm"],
+   "force": [0,0,"-66.8 N"],
    "supports": false
   },
   {
@@ -55,8 +55,8 @@
    "faces": [
     "lower_flange flat [1,0,0] from [11,-12,-24.6] to [11,22.8,5.8] 0t7z-lpm3-34-@lmfl"
    ],
-   "through": [24,0,-15.5],
-   "newtons": [0,0,-41.4],
+   "through": ["24 mm",0,"-15.5 mm"],
+   "force": [0,0,"-41.4 N"],
    "supports": false
   },
   {
@@ -64,8 +64,8 @@
    "faces": [
     "left_screw hole [1,0,0] from [-22.8,-1.6,-17.1] to [-9,1.6,-13.9] 0t7z-lpm3-313-@co2r"
    ],
-   "through": [-23.4,0,-15.5],
-   "newtons": [0,0,41.4],
+   "through": ["-23.4 mm",0,"-15.5 mm"],
+   "force": [0,0,"41.4 N"],
    "supports": false
   },
   {
@@ -73,8 +73,8 @@
    "faces": [
     "wing flat [0,-1,0] from [-22.3,-11,-8.6] to [15,-11,9] 0t7z-eikz-49-guev-zjnr-@mi2g"
    ],
-   "through": [0,-24,0],
-   "newtons": [0,0,26.2010365],
+   "through": [0,"-24 mm",0],
+   "force": [0,0,"26.2010365 N"],
    "supports": true
   }
  ]

@@ -1,54 +1,57 @@
-partdown 2
+partdown 3
 part "Balance collar" {
   material "PETG"
   color "#727882"
   made by print(walls: 3, infill: 30)
   or made by print(process: "SLS"), material "PA12"
 
-  param rod_circle: length = 54 in 53..56 "Body rod circle"
-  param tube_d: length = 6 in 5..6.4 "Carbon tube diameter"
-  param first_hole: length = 10.4 in 6..14 "Lowest test tube hole"
-  param step: length = 8 in 7.5..10 "Distance between test tube holes"
-  param board_z: length = 24.4 in 20..40 "Lower edge of the circuit board"
-  param board_w: length = 58 in 56..62 "Circuit board width"
-  param screw_x: length = 26 in 25..28 "Board screws from the middle"
+  param rod_circle: length = 54 mm in 53..56 mm "Body rod circle"
+  param tube_d: length = 6 mm in 5..6.4 mm "Carbon tube diameter"
+  param first_hole: length = 10.4 mm in 6..14 mm "Lowest test bar hole"
+  param step: length = 8.4 mm in 7.5..10 mm "Distance between test bar holes"
+  param board_z: length = 24.4 mm in 20..40 mm "Lower edge of the electronics plate"
+  param board_w: length = 58 mm in 56..62 mm "Electronics plate width"
+  param board_t: length = 3 mm in 2.6..3.6 mm "Electronics plate thickness"
+  param bar_d: length = 6.35 mm in 6..6.5 mm "Test bar diameter"
+  param screw_x: length = 26 mm in 25..28 mm "Board screws from the middle"
 
   let q = rod_circle / 2 * sqrt(0.5)
-  let wall = 2.4
-  let hole = tube_d + 0.3
-  let top = board_z - 0.6
+  let wall = 2.4 mm
+  // why: 1/4 inch steel rod, which the user is buying as the test bar.
+  let hole = bar_d + 0.35 mm
+  let top = board_z - 0.6 mm
   // Sleeves around the four body rods. They stand on the leg hub.
-  sketch sleeve_plan on xy { sleeves = repeat(circle(d: tube_d + 3.8), at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg)) }
-  sleeves = extrude(sleeve_plan, top - 4)
-  // Four panels between them, tallest in the middle, where the test tube goes through.
+  sketch sleeve_plan on xy { sleeves = repeat(circle(d: tube_d + 3.8 mm), at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg)) }
+  sleeves = extrude(sleeve_plan, top - 4 mm)
+  // Four panels between them, tallest in the middle, where the test bar goes through.
   sketch panel_plan on xz(q - wall / 2) {
-    panel = polygon([[-6, 0], [6, 0], [q - 4.4, q - 10.4], [q, q - 10.4], [q, top - 5], [q - 4.4, top - 5], [6, top], [-6, top], [4.4 - q, top - 5], [-q, top - 5], [-q, q - 10.4], [4.4 - q, q - 10.4]])
+    panel = polygon([[-6 mm, 0], [6 mm, 0], [q - 4.4 mm, q - 10.4 mm], [q, q - 10.4 mm], [q, top - 5 mm], [q - 4.4 mm, top - 5 mm], [6 mm, top], [-6 mm, top], [4.4 mm - q, top - 5 mm], [-q, top - 5 mm], [-q, q - 10.4 mm], [4.4 mm - q, q - 10.4 mm]])
   }
   panel = extrude(panel_plan, wall)
   panels = spin(panel, count: 4, about: z)
 
-  // Lugs that grip the lower corners of the circuit board, sloped below so that they print without supports.
-  let far = board_w / 2 + 1.4
-  let lug = formula(s, is: polygon([[s * (q - 1.2), board_z - far + q - 2], [s * far, board_z - 1.2], [s * far, board_z + 9.4], [s * (q + 3), board_z + 9.4], [s * (q - 0.2), board_z + 6.2], [s * (q - 0.2), board_z + 2], [s * (q - 1.2), board_z + 1]]))
-  sketch lug_plan on xz(-5.7) { lugs = lug(1) + lug(-1) }
-  lugs = extrude(lug_plan, 11.4)
-  sketch slot_plan on yz { slot = rect(1.75, 12, center: [0, board_z + 6]) }
+  // Lugs that grip the lower corners of the electronics plate, sloped below so that they print without supports.
+  let far = board_w / 2 + 1.4 mm
+  let lug = formula(s, is: polygon([[s * (q - 1.2 mm), board_z - far + q - 2 mm], [s * far, board_z - 1.2 mm], [s * far, board_z + 9.4 mm], [s * (q + 3 mm), board_z + 9.4 mm], [s * (q - 0.2 mm), board_z + 6.2 mm], [s * (q - 0.2 mm), board_z + 2 mm], [s * (q - 1.2 mm), board_z + 1 mm]]))
+  sketch lug_plan on xz(-5.7 mm) { lugs = lug(1) + lug(-1) }
+  lugs = extrude(lug_plan, 11.4 mm)
+  sketch slot_plan on yz { slot = rect(board_t + 0.35 mm, 12 mm, center: [0, board_z + 6 mm]) }
   slot = cut(slot_plan)
-  sketch screw_plan on xz { screws = circle(d: 3.3, center: [screw_x, board_z + 4.75]) + circle(d: 3.3, center: [-screw_x, board_z + 4.75]) }
+  sketch screw_plan on xz { screws = circle(d: 3.3 mm, center: [screw_x, board_z + 4.75 mm]) + circle(d: 3.3 mm, center: [-screw_x, board_z + 4.75 mm]) }
   screw_holes = cut(screw_plan)
-  sketch nut_plan on xz(-4.3) { nuts = move(ngon(6, across: 5.7), [screw_x, board_z + 4.75]) + move(ngon(6, across: 5.7), [-screw_x, board_z + 4.75]) }
-  nut_traps = cut(nut_plan, depth: 4)
+  sketch nut_plan on xz(-4.3 mm) { nuts = move(ngon(6, across: 5.7 mm), [screw_x, board_z + 4.75 mm]) + move(ngon(6, across: 5.7 mm), [-screw_x, board_z + 4.75 mm]) }
+  nut_traps = cut(nut_plan, depth: 4 mm)
 
-  // why: a spare 6 mm tube goes level through these holes, along either tilt axis, so the rocket can rock between two supports at its balance point.
+  // why: a 1/4 inch rod goes level through these holes, along either tilt axis, so the rocket can rock between two supports at its balance point.
   sketch cross_plan on yz { holes = circle(d: hole, center: [0, first_hole]) + circle(d: hole, center: [0, first_hole + step]) }
   cross_holes = cut(cross_plan)
   sketch along_plan on xz { holes = circle(d: hole, center: [0, first_hole]) + circle(d: hole, center: [0, first_hole + step]) }
   along_holes = cut(along_plan)
-  rod_holes = hole(sleeves.top, at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg), d: tube_d + 0.3)
+  rod_holes = hole(sleeves.top, at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg), d: tube_d + 0.3 mm)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame board = place(origin: [0, 0.8, board_z], z: [0, -1, 0], x: [1, 0, 0])
-  frame screw_heads = place(lugs.end, at: [[screw_x, board_z + 4.75], [-screw_x, board_z + 4.75]])
-  frame nut_seats = place(nut_traps.start, at: [[-screw_x, board_z + 4.75], [screw_x, board_z + 4.75]])
+  frame board = place(origin: [0, 0, board_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_heads = place(lugs.end, at: [[screw_x, board_z + 4.75 mm], [-screw_x, board_z + 4.75 mm]])
+  frame nut_seats = place(nut_traps.start, at: [[-screw_x, board_z + 4.75 mm], [screw_x, board_z + 4.75 mm]])
   frame print_bed = place(sleeves.start, at: [0, 0])
 }

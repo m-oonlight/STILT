@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "9 x 5 propeller" {
   material "Nylon" (density: 0.00115 g/mm3)
   color "#5a5f67"
@@ -6,15 +6,15 @@ part "9 x 5 propeller" {
   mass 11 g
   designation "GWS 9050 propeller, 9 x 5 inch"
   // rough: the blade shape is a stand-in with the right diameter and pitch.
-  param d: length = 228.6 "Diameter"
-  param pitch: length = 127 "Pitch"
-  param hub_d: length = 13 "Hub diameter"
-  param hub_t: length = 8 "Hub thickness"
-  param bore: length = 7 "Bore"
+  param d: length = 228.6 mm "Diameter"
+  param pitch: length = 127 mm "Pitch"
+  param hub_d: length = 13 mm "Hub diameter"
+  param hub_t: length = 8 mm "Hub thickness"
+  param bore: length = 7 mm "Bore"
   param hand: ratio = 1 "Turns 1 or -1"
 
   let size = d / 254
-  let r = formula(v, is: 5 + (d / 2 - 5) * v)
+  let r = formula(v, is: 5 mm + (d / 2 - 5 mm) * v)
   let chord = formula(v, is: size * (13 + 78 * v - 134 * v * v + 52 * v * v * v))
   let thick = formula(v, is: chord(v) * (0.2 - 0.1 * v))
   let twist = formula(v, is: atan(pitch / (2 * pi * max(r(v), 24 * size))))

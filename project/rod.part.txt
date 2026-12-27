@@ -1,12 +1,12 @@
-partdown 2
+partdown 3
 part "Body rod" {
   material "Carbon fiber tube" (density: 0.00155 g/mm3)
   color "#565b62"
   made by saw
-  designation "Carbon fiber tube 6 x 4 mm, cut to {long} mm"
-  param d: length = 6 in 5..8 "Outside diameter"
-  param bore: length = 4 in 3..7 "Inside diameter"
-  param long: length = 155 in 100..500 "Length"
+  designation "Carbon fiber tube 6 x 4 mm, cut to {long:mm} mm"
+  param d: length = 6 mm in 5..8 mm "Outside diameter"
+  param bore: length = 4 mm in 3..7 mm "Inside diameter"
+  param long: length = 155 mm in 100..500 mm "Length"
   sketch section on xy { ring = circle(d: d) - circle(d: bore) }
   tube = extrude(section, long)
   frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

@@ -1,16 +1,16 @@
-partdown 2
+partdown 3
 assembly "Electric hopper rocket" {
-  param foot_r: length = 340 in 325..350 "Feet from the center"
-  param hub_z: length = 218 in 212..235 "Hub above the ground"
-  param tube_long: length = 126 in 60..170 "Body tube under the nose"
+  param foot_r: length = 340 mm in 325..350 mm "Feet from the center"
+  param hub_z: length = 218 mm in 212..235 mm "Hub above the ground"
+  param tube_long: length = 126 mm in 60..170 mm "Body tube under the nose"
 
   // The legs' lean and length, and the body rods' length, follow from where the feet stand and what is stacked on the hub.
-  let lean = atan2(foot_r - 36, hub_z + 27)
-  let leg_long = (hub_z + 27) / cos(lean) + 3 - 9.4
-  let board_foot = 24.4
-  let board_h = 100
-  let deck_top = board_foot + board_h + 0.2 + 11
-  let rods_long = 22 + deck_top - 0.5
+  let lean = atan2(foot_r - 36 mm, hub_z + 27 mm)
+  let leg_long = (hub_z + 27 mm) / cos(lean) + 3 mm - 9.4 mm
+  let board_foot = 24.4 mm
+  let board_h = 100 mm
+  let deck_top = board_foot + board_h + 0.2 mm + 11 mm
+  let rods_long = 22 mm + deck_top - 0.5 mm
 
   use hub = part("hub.part", foot_r: foot_r, base_z: hub_z)
   frame hub_place = place(origin: [0, 0, hub_z], z: [0, 0, 1], x: [1, 0, 0])
@@ -23,7 +23,7 @@ assembly "Electric hopper rocket" {
   use rods = part("rod.part", long: rods_long, copies: 4)
   joint rod_fix = fixed(hub.rod_seats, rods.foot, same_way: true)
   // One screw at each corner grips a leg and a body rod together.
-  use hub_screws = part("screw.part", long: 16, copies: 4)
+  use hub_screws = part("screw.part", long: 16 mm, copies: 4)
   joint hub_screw_fix = fixed(hub.clamp_heads, hub_screws.under_head, same_way: true)
   use hub_nuts = part("plain_nut.part", copies: 4)
   joint hub_nut_fix = fixed(hub.clamp_nuts, hub_nuts.seat, same_way: true)
@@ -41,9 +41,9 @@ assembly "Electric hopper rocket" {
   joint horn_a_fix = fixed(hub.front_horn, horn_a.face, same_way: true)
   use horn_b = part("horn.part")
   joint horn_b_fix = fixed(fork.horn, horn_b.face, same_way: true)
-  use horn_a_screws = part("screw.part", d: 2, long: 8, head_d: 3.8, head_h: 2, key: 1.5, copies: 4)
+  use horn_a_screws = part("screw.part", d: 2 mm, long: 8 mm, head_d: 3.8 mm, head_h: 2 mm, key: 1.5 mm, copies: 4)
   joint horn_a_screw_fix = fixed(hub.horn_screws, horn_a_screws.under_head, same_way: true)
-  use horn_b_screws = part("screw.part", d: 2, long: 8, head_d: 3.8, head_h: 2, key: 1.5, copies: 4)
+  use horn_b_screws = part("screw.part", d: 2 mm, long: 8 mm, head_d: 3.8 mm, head_h: 2 mm, key: 1.5 mm, copies: 4)
   joint horn_b_screw_fix = fixed(fork.horn_screws, horn_b_screws.under_head, same_way: true)
 
   // The far side of each axis turns on a small flanged bearing.
@@ -51,9 +51,9 @@ assembly "Electric hopper rocket" {
   joint bearing_back_fix = fixed(hub.back_bearing, bearing_back.seat)
   use bearing_left = part("bearing.part")
   joint bearing_left_fix = fixed(fork.left_bearing, bearing_left.seat)
-  use pivot_back = part("screw.part", long: 20)
+  use pivot_back = part("screw.part", long: 20 mm)
   joint pivot_back_fix = fixed(hub.back_pivot, pivot_back.under_head, same_way: true)
-  use pivot_left = part("screw.part", long: 20)
+  use pivot_left = part("screw.part", long: 20 mm)
   joint pivot_left_fix = fixed(fork.left_pivot, pivot_left.under_head, same_way: true)
   use pivot_nut_back = part("plain_nut.part")
   joint pivot_nut_back_fix = fixed(block.back_nut_seat, pivot_nut_back.seat, same_way: true)
@@ -63,13 +63,13 @@ assembly "Electric hopper rocket" {
   // The motor bolts up against the fork. A bearing behind it stops its rear half from sliding up.
   use motor = part("motor.part")
   joint motor_fix = fixed(fork.mount, motor.mount, same_way: true)
-  use motor_screws = part("screw.part", long: 10, copies: 4)
+  use motor_screws = part("screw.part", long: 10 mm, copies: 4)
   joint motor_screw_fix = fixed(motor.ring_heads, motor_screws.under_head, same_way: true)
   use motor_nuts = part("plain_nut.part", copies: 4)
   joint motor_nut_fix = fixed(fork.motor_nuts, motor_nuts.seat, same_way: true)
   use rest_bearing = part("bearing.part")
   joint rest_bearing_fix = fixed(fork.rest_bearing, rest_bearing.seat, same_way: true)
-  use rest_screw = part("screw.part", long: 12)
+  use rest_screw = part("screw.part", long: 12 mm)
   joint rest_screw_fix = fixed(fork.rest_screw, rest_screw.under_head, same_way: true)
   use rest_nut_a = part("plain_nut.part")
   joint rest_nut_a_fix = fixed(fork.rest_nut_low, rest_nut_a.seat, same_way: true)
@@ -84,9 +84,9 @@ assembly "Electric hopper rocket" {
   use spinner = part("spinner.part")
   joint spinner_fix = fixed(prop_lower.seat, spinner.prop, same_way: true)
 
-  // The body stacks on the rods: collar on the hub, circuit board, battery deck, body tube, nose.
+  // The body stacks on the rods: collar on the hub, electronics plate, battery deck, body tube, and a nose in two glued halves.
   use collar = part("collar.part", board_z: board_foot)
-  frame hub_top = place(origin: [0, 0, hub_z + 43], z: [0, 0, 1], x: [1, 0, 0])
+  frame hub_top = place(origin: [0, 0, hub_z + 43 mm], z: [0, 0, 1], x: [1, 0, 0])
   joint collar_fix = fixed(hub_top, collar.seat, same_way: true)
   use board = part("carrier.part", h: board_h)
   joint board_fix = fixed(collar.board, board.foot, same_way: true)
@@ -97,52 +97,51 @@ assembly "Electric hopper rocket" {
   joint tube_fix = fixed(deck.nose_seat, body_tube.seat, same_way: true)
   use nose = part("nose.part")
   joint nose_fix = fixed(body_tube.nose_seat, nose.seat, same_way: true)
-  use board_screws = part("screw.part", long: 16, copies: 2)
+  use nose_tip = part("nose_tip.part")
+  joint nose_tip_fix = fixed(nose.seat, nose_tip.seat, same_way: true)
+  use board_screws = part("screw.part", long: 16 mm, copies: 2)
   joint board_screw_fix = fixed(collar.screw_heads, board_screws.under_head, same_way: true)
   use board_nuts = part("plain_nut.part", copies: 2)
   joint board_nut_fix = fixed(collar.nut_seats, board_nuts.seat, same_way: true)
-  use board_screws_top = part("screw.part", long: 16, copies: 2)
+  use board_screws_top = part("screw.part", long: 16 mm, copies: 2)
   joint board_screw_top_fix = fixed(deck.board_heads, board_screws_top.under_head, same_way: true)
   use board_nuts_top = part("plain_nut.part", copies: 2)
   joint board_nut_top_fix = fixed(deck.board_nut_seats, board_nuts_top.seat, same_way: true)
-  use deck_screws = part("screw.part", long: 16, copies: 4)
+  use deck_screws = part("screw.part", long: 16 mm, copies: 4)
   joint deck_screw_fix = fixed(deck.clamp_heads, deck_screws.under_head, same_way: true)
   use deck_nuts = part("plain_nut.part", copies: 4)
   joint deck_nut_fix = fixed(deck.clamp_nuts, deck_nuts.seat, same_way: true)
   // why: these tighten onto the deck, with a nut under each head, and not onto the tube. So a fall shouldn't tear the deck, however hard they're done up.
   use tube_spacers = part("plain_nut.part", copies: 2)
   joint tube_spacer_fix = fixed(deck.tube_spacers, tube_spacers.seat, same_way: true)
-  use tube_screws = part("screw.part", long: 12, copies: 2)
+  use tube_screws = part("screw.part", long: 12 mm, copies: 2)
   joint tube_screw_fix = fixed(deck.tube_heads, tube_screws.under_head, same_way: true)
   use tube_nuts = part("plain_nut.part", copies: 2)
   joint tube_nut_fix = fixed(deck.tube_nuts, tube_nuts.seat, same_way: true)
-  use nose_screws = part("screw.part", long: 10, copies: 2)
+  use nose_screws = part("screw.part", long: 10 mm, copies: 2)
   joint nose_screw_fix = fixed(nose.screw_heads, nose_screws.under_head, same_way: true)
   use nose_nuts = part("plain_nut.part", copies: 2)
   joint nose_nut_fix = fixed(body_tube.nose_nuts, nose_nuts.seat, same_way: true)
 
   use battery = part("battery.part")
   joint battery_fix = fixed(deck.pack, battery.foot, same_way: true)
-  use strap = part("strap.part", inner_w: 29, inner_d: 80.8)
+  use strap = part("strap.part", inner_w: 29 mm, inner_d: 80.8 mm)
   joint strap_fix = fixed(deck.strap, strap.foot, same_way: true)
 
-  // Power on the front of the circuit board, the two electronics boards on its back.
+  // Power on the front of the plate, the flight stack and the ESP32 on its back.
   use battery_plug = part("battery_plug.part")
   joint plug_fix = fixed(board.plug_seat, battery_plug.back, same_way: true)
   use fuse = part("fuse.part")
   joint fuse_fix = fixed(board.fuse_seat, fuse.back, same_way: true)
   use radio = part("esp32.part")
   joint radio_fix = fixed(board.radio_seat, radio.back, same_way: true)
+  use servo_bec = part("servo_bec.part")
+  joint servo_bec_fix = fixed(board.bec_seat, servo_bec.back, same_way: true)
   use flight_board = part("flight_board.part")
   joint flight_fix = fixed(board.flight_seat, flight_board.holes, same_way: true)
-  use flight_screws = part("screw.part", long: 16, copies: 4)
-  joint flight_screw_fix = fixed(board.flight_heads, flight_screws.under_head, same_way: true)
-  // Two nuts under each corner hold the flight board clear of the circuit board.
-  use flight_nuts_a = part("plain_nut.part", copies: 4)
-  joint flight_nut_a_fix = fixed(board.flight_backs, flight_nuts_a.seat, same_way: true)
-  use flight_nuts_b = part("plain_nut.part", copies: 4)
-  joint flight_nut_b_fix = fixed(board.flight_backs, flight_nuts_b.seat, same_way: true, offset_a: place(origin: [0, 0, 2.4], z: [0, 0, 1]))
-  use flight_nuts_c = part("plain_nut.part", copies: 4)
-  joint flight_nut_c_fix = fixed(board.flight_backs, flight_nuts_c.seat, same_way: true, offset_a: place(origin: [0, 0, 6.4], z: [0, 0, 1]))
+  use flight_screws = part("screw.part", d: 2 mm, long: 20 mm, head_d: 3.8 mm, head_h: 2 mm, key: 1.5 mm, copies: 4)
+  joint flight_screw_fix = fixed(board.stack_heads, flight_screws.under_head, same_way: true)
+  use flight_nuts = part("plain_nut.part", across: 4 mm, tall: 1.6 mm, bore: 2 mm, copies: 4)
+  joint flight_nut_fix = fixed(flight_board.nut_seats, flight_nuts.seat, same_way: true)
   check no_collisions(sweep: [])
 }

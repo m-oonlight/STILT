@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Propeller cup" {
   material "Aluminum" (density: 0.0027 g/mm3)
   color "#c9ced4"
@@ -7,18 +7,18 @@ part "Propeller cup" {
   designation ""
   // rough: read from photos. It bolts the first propeller to the motor's front face.
   // Origin on the motor's front face, z away from the motor.
-  sketch wall_plan on xy { wall = circle(d: 31.5) - circle(d: 29) }
-  wall = extrude(wall_plan, 13.2)
-  sketch face_plan on xy(10.8) { face = circle(d: 31.5) - circle(d: 15) }
-  face = extrude(face_plan, 2.4)
+  sketch wall_plan on xy { wall = circle(d: 31.5 mm) - circle(d: 29 mm) }
+  wall = extrude(wall_plan, 13.2 mm)
+  sketch face_plan on xy(10.8 mm) { face = circle(d: 31.5 mm) - circle(d: 15 mm) }
+  face = extrude(face_plan, 2.4 mm)
   // Two windows for the blades.
-  sketch window_plan on yz { window = rect(17, 13, center: [0, 5.6], corner: 1) }
+  sketch window_plan on yz { window = rect(17 mm, 13 mm, center: [0, 5.6 mm], corner: 1 mm) }
   windows = cut(window_plan)
-  screw_holes = hole(face.top, at: ring(center: [0, 0], d: 21, count: 6, start: 0 deg), d: 2.1, depth: 2.4)
-  sketch heads_plan on xy(13.2) { heads = circle(d: 3.6, center: [0, 10.5]) + circle(d: 3.6, center: [0, -10.5]) }
-  heads = extrude(heads_plan, 1.6)
+  screw_holes = hole(face.top, at: ring(center: [0, 0], d: 21 mm, count: 6, start: 0 deg), d: 2.1 mm, depth: 2.4 mm)
+  sketch heads_plan on xy(13.2 mm) { heads = circle(d: 3.6 mm, center: [0, 10.5 mm]) + circle(d: 3.6 mm, center: [0, -10.5 mm]) }
+  heads = extrude(heads_plan, 1.6 mm)
   color heads "#5a5f67"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // It turns with the first propeller, whose middle lies here.
-  frame prop = place(origin: [0, 0, 6], z: [0, 0, -1], x: [1, 0, 0])
+  frame prop = place(origin: [0, 0, 6 mm], z: [0, 0, -1], x: [1, 0, 0])
 }
