@@ -34,8 +34,9 @@ part "Motor fork" {
   knees = fillet(edges(plate.end, right_arm.start + left_arm.end), 5 mm)
 
   // Hollow in the middle, around a small bearing seat.
+  // why: any wider and it runs close to the nuts' slots, where the plate would give first in a crash.
   sketch hollow_plan on xy(-seat + plate_t) {
-    dish = circle(d: 24.2 mm) - circle(d: 15 mm)
+    dish = circle(d: 20.6 mm) - circle(d: 15 mm)
     cross = turn(slot(from: [-14 mm, 0], to: [14 mm, 0], width: 5 mm), 45 deg) + turn(slot(from: [-14 mm, 0], to: [14 mm, 0], width: 5 mm), -45 deg)
     outline = dish - cross
   }

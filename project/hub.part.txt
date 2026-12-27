@@ -16,6 +16,8 @@ part "Leg hub" {
   param ear_t: length = 5 mm in 4.5..7 mm "Ear thickness"
   param slip: length = 0.2 mm in 0..0.5 mm "Extra room for the tubes"
   param web_t: length = 3.4 mm in 2.8..7 mm "Cross web thickness"
+  param socket_w: length = 16 mm in 14..20 mm "Leg socket width at the mouth"
+  param socket_long: length = 35 mm in 30..44 mm "Leg socket length"
 
   // The leg's lean from upright comes from where the foot stands.
   let r0 = 36 mm
@@ -42,12 +44,12 @@ part "Leg hub" {
   // One leg socket that thins toward its mouth. Then the other three, blended into the bowl.
   frame root = place(origin: leg(-8 mm, 0), z: along, x: side)
   frame waist = place(origin: leg(8 mm, 0), z: along, x: side)
-  frame neck = place(origin: leg(19.5 mm, 0), z: along, x: side)
-  frame mouth = place(origin: leg(30 mm, 0), z: along, x: side)
+  frame neck = place(origin: leg(socket_long * 0.65, 0), z: along, x: side)
+  frame mouth = place(origin: leg(socket_long, 0), z: along, x: side)
   sketch s0 on root { outline = rect(17 mm, 19 mm, corner: 6 mm) }
-  sketch s1 on waist { outline = rect(17.6 mm, 19.6 mm, corner: 6.5 mm) }
-  sketch s2 on neck { outline = rect(16.2 mm, 17.6 mm, center: [0, -0.2 mm], corner: 6.8 mm) }
-  sketch s3 on mouth { outline = rect(14 mm, 14 mm, corner: 6.8 mm) }
+  sketch s1 on waist { outline = rect(max(17.6 mm, socket_w), 19.6 mm, corner: 6.5 mm) }
+  sketch s2 on neck { outline = rect(max(16.2 mm, socket_w), 17.6 mm, center: [0, -0.2 mm], corner: 6.8 mm) }
+  sketch s3 on mouth { outline = rect(socket_w, 14.4 mm, corner: 6.8 mm) }
   arm = loft([s0, s1, s2, s3])
   arms = spin(arm, count: 4, about: z)
   flow = fillet(edges(arm.sides, bowl.sides, near: [31.6 mm, 20.1 mm, 19.3 mm]) + edges(arms.sides, bowl.sides, near: [-20.1 mm, 31.6 mm, 19.3 mm]) + edges(arms.sides, bowl.sides, near: [-31.6 mm, -20.1 mm, 19.3 mm]) + edges(arms.sides, bowl.sides, near: [20.1 mm, -31.6 mm, 19.3 mm]), 3 mm)
@@ -67,7 +69,7 @@ part "Leg hub" {
   sketch web_plan_b on diag_b { web = polygon([[1 mm - R, tall], [1 mm - R, 20 mm], [5.6 mm - R, 0], [R - 5.6 mm, 0], [R - 1 mm, 20 mm], [R - 1 mm, tall]]) }
   web_b = extrude(web_plan_b, web_t, both: true)
   // Outside the bowl the web goes on as a thicker fin under each leg socket.
-  sketch fin_plan on diag_a { fin = polygon([[29 mm, 0], [33.2 mm, 0], [55 mm, 3 mm], [56.8 mm, 5.2 mm], [46 mm, 14 mm], [32 mm, 24 mm], [29 mm, 24 mm]]) }
+  sketch fin_plan on diag_a { fin = polygon([[29 mm, 0], [33.2 mm, 0], [sx(socket_long - 1.2 mm, -6.7 mm), sz(socket_long - 1.2 mm, -6.7 mm)], [sx(socket_long - 0.6 mm, -4 mm), sz(socket_long - 0.6 mm, -4 mm)], [46 mm, 14 mm], [32 mm, 24 mm], [29 mm, 24 mm]]) }
   fin = extrude(fin_plan, 6.5 mm, both: true)
   fins = spin(fin, count: 4, about: z)
   // A shoulder over each leg socket, where a fall on its side bends the leg hardest.
@@ -113,13 +115,13 @@ part "Leg hub" {
   // Tubes: four upright for the body, four leaning for the legs. Each leg's bore is closed near its mouth, where it carries the bending.
   rod_holes = hole(bowl.top + block.start, at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg), d: bore, depth: 22 mm)
   sketch leg_bore on mouth { hole = circle(d: bore) }
-  leg_hole = cut(leg_bore, from: 1.5 mm, depth: 24.3 mm)
+  leg_hole = cut(leg_bore, from: 1.5 mm, depth: socket_long - 5.7 mm)
   leg_holes = spin(leg_hole, count: 4, about: z)
   sketch lead_in on mouth { hole = circle(d: bore + 0.8 mm) }
   leg_lead = cut(lead_in, depth: 1.5 mm)
   leg_leads = spin(leg_lead, count: 4, about: z)
   sketch leg_grip on mouth { hole = circle(d: bore + 0.1 mm) }
-  leg_end = cut(leg_grip, from: 25.8 mm, depth: 7.6 mm)
+  leg_end = cut(leg_grip, from: socket_long - 4.2 mm, depth: 7.6 mm)
   leg_ends = spin(leg_end, count: 4, about: z)
 
   // why: one slit runs through both tubes at each corner, so a single screw grips the rod and the leg together.

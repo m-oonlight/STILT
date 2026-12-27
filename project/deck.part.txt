@@ -77,10 +77,15 @@ part "Battery deck" {
   // Opening under the battery. The front of it is the way out for the battery's plug.
   sketch opening_plan on xy { opening = rect(2 * hw, back + 25 mm, center: [0, (back - 25 mm) / 2]) }
   opening = cut(opening_plan)
+  // why: in a crash the battery's strap pulls the two thin strips beside its slots toward each other, and its lower edge pushes on the back of the opening. This bar and these corners are meant to keep both from snapping. The bar's ends slope, so that it prints without supports.
+  sketch tie_side on xz(-1.5 mm) { tie = polygon([[-hw - 0.5 mm, -2.4 mm], [-hw, -2.4 mm], [-hw + 1.6 mm, -2.8 mm], [hw - 1.6 mm, -2.8 mm], [hw, -2.4 mm], [hw + 0.5 mm, -2.4 mm], [hw + 0.5 mm, -rib_t], [-hw - 0.5 mm, -rib_t]]) }
+  strap_tie = extrude(tie_side, 4 mm, both: true)
+  sketch corner_plan on xy(-plate_t) { corners = polygon([[hw + 0.5 mm, back + 0.5 mm], [hw + 0.5 mm, back - 5 mm], [hw, back - 5 mm], [hw - 5 mm, back], [hw - 5 mm, back + 0.5 mm]]) + polygon([[-hw - 0.5 mm, back + 0.5 mm], [-hw - 0.5 mm, back - 5 mm], [-hw, back - 5 mm], [5 mm - hw, back], [5 mm - hw, back + 0.5 mm]]) }
+  seat_corners = extrude(corner_plan, rib_t - plate_t, down: true)
   // The battery's soft edges settle into this slope, so it can't slide sideways.
   seat_slope = chamfer(edges(plate.top, opening.wall(left) + opening.wall(right) + opening.wall(top)), 2.4 mm)
   // Slots for the battery strap, and holes for the safety cord.
-  sketch strap_plan on xy { slots = rect(3.3 mm, 21.5 mm, center: [hw + 4.65 mm, 1.5 mm], corner: 0.8 mm) + rect(3.3 mm, 21.5 mm, center: [-hw - 4.65 mm, 1.5 mm], corner: 0.8 mm) }
+  sketch strap_plan on xy { slots = rect(3.3 mm, 22.5 mm, center: [hw + 4.65 mm, 1.5 mm], corner: 1.6 mm) + rect(3.3 mm, 22.5 mm, center: [-hw - 4.65 mm, 1.5 mm], corner: 1.6 mm) }
   strap_slots = cut(strap_plan)
   sketch cord_plan on xy { holes = circle(d: 4.6 mm, center: [0, 26 mm]) + circle(d: 4.6 mm, center: [0, -29.8 mm]) }
   cord_holes = cut(cord_plan)

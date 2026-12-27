@@ -1,1 +1,1126 @@
-{"title":"Try it","show":"world","format":"4.159","migratedFrom":"1lil80j=5wgnir","physics":6,"result":"simulated","place":"airfield","air":{},"let":{"kp":1.2,"kd":"0.36 s","hop":480,"hoverspin":"6560 rpm","rod_z":"collar.zmin + collar.first_hole + collar.step"},"joints":{"upper_spin":{"sound":"motor"},"lower_spin":{"sound":"motor"},"roll":{"sound":"motor"},"pitch":{"sound":"motor"}},"props":{"pad_a":{"material":"rubber","fixed":true,"at":[0,0,0],"shapes":[{"cylinder":["840 mm","3 mm"],"at":[0,0,"-0.4 mm"],"color":"#33404d","finish":"matte","ghost":true},{"tube":[["386 mm",0.0,0],["381.2 mm","60.4 mm",0],["367.1 mm","119.3 mm",0],["343.9 mm","175.2 mm",0],["312.3 mm","226.9 mm",0],["272.9 mm","272.9 mm",0],["226.9 mm","312.3 mm",0],["175.2 mm","343.9 mm",0],["119.3 mm","367.1 mm",0],["60.4 mm","381.2 mm",0],[0.0,"386 mm",0],["-60.4 mm","381.2 mm",0],["-119.3 mm","367.1 mm",0],["-175.2 mm","343.9 mm",0],["-226.9 mm","312.3 mm",0],["-272.9 mm","272.9 mm",0],["-312.3 mm","226.9 mm",0],["-343.9 mm","175.2 mm",0],["-367.1 mm","119.3 mm",0],["-381.2 mm","60.4 mm",0],["-386 mm",0.0,0],["-381.2 mm","-60.4 mm",0],["-367.1 mm","-119.3 mm",0],["-343.9 mm","-175.2 mm",0],["-312.3 mm","-226.9 mm",0],["-272.9 mm","-272.9 mm",0],["-226.9 mm","-312.3 mm",0],["-175.2 mm","-343.9 mm",0],["-119.3 mm","-367.1 mm",0],["-60.4 mm","-381.2 mm",0],[-0.0,"-386 mm",0],["60.4 mm","-381.2 mm",0],["119.3 mm","-367.1 mm",0],["175.2 mm","-343.9 mm",0],["226.9 mm","-312.3 mm",0],["272.9 mm","-272.9 mm",0],["312.3 mm","-226.9 mm",0],["343.9 mm","-175.2 mm",0],["367.1 mm","-119.3 mm",0],["381.2 mm","-60.4 mm",0],["386 mm",-0.0,0]],"d":"13 mm","color":"#ff7a1a","finish":"matte","ghost":true},{"box":["44 mm","230 mm","1.6 mm"],"at":["-74 mm",0,"1.4 mm"],"color":"#f2f2ee","finish":"matte","ghost":true},{"box":["44 mm","230 mm","1.6 mm"],"at":["74 mm",0,"1.4 mm"],"color":"#f2f2ee","finish":"matte","ghost":true},{"box":["110 mm","44 mm","1.6 mm"],"at":[0,0,"1.4 mm"],"color":"#f2f2ee","finish":"matte","ghost":true}]},"pad_b":{"material":"rubber","fixed":true,"at":["1000 mm",0,0],"shapes":[{"cylinder":["840 mm","3 mm"],"at":[0,0,"-0.4 mm"],"color":"#33404d","finish":"matte","ghost":true},{"tube":[["386 mm",0.0,0],["381.2 mm","60.4 mm",0],["367.1 mm","119.3 mm",0],["343.9 mm","175.2 mm",0],["312.3 mm","226.9 mm",0],["272.9 mm","272.9 mm",0],["226.9 mm","312.3 mm",0],["175.2 mm","343.9 mm",0],["119.3 mm","367.1 mm",0],["60.4 mm","381.2 mm",0],[0.0,"386 mm",0],["-60.4 mm","381.2 mm",0],["-119.3 mm","367.1 mm",0],["-175.2 mm","343.9 mm",0],["-226.9 mm","312.3 mm",0],["-272.9 mm","272.9 mm",0],["-312.3 mm","226.9 mm",0],["-343.9 mm","175.2 mm",0],["-367.1 mm","119.3 mm",0],["-381.2 mm","60.4 mm",0],["-386 mm",0.0,0],["-381.2 mm","-60.4 mm",0],["-367.1 mm","-119.3 mm",0],["-343.9 mm","-175.2 mm",0],["-312.3 mm","-226.9 mm",0],["-272.9 mm","-272.9 mm",0],["-226.9 mm","-312.3 mm",0],["-175.2 mm","-343.9 mm",0],["-119.3 mm","-367.1 mm",0],["-60.4 mm","-381.2 mm",0],[-0.0,"-386 mm",0],["60.4 mm","-381.2 mm",0],["119.3 mm","-367.1 mm",0],["175.2 mm","-343.9 mm",0],["226.9 mm","-312.3 mm",0],["272.9 mm","-272.9 mm",0],["312.3 mm","-226.9 mm",0],["343.9 mm","-175.2 mm",0],["367.1 mm","-119.3 mm",0],["381.2 mm","-60.4 mm",0],["386 mm",-0.0,0]],"d":"13 mm","color":"#ff7a1a","finish":"matte","ghost":true},{"box":["44 mm","230 mm","1.6 mm"],"at":["-74 mm",0,"1.4 mm"],"color":"#f2f2ee","finish":"matte","ghost":true},{"box":["44 mm","230 mm","1.6 mm"],"at":["74 mm",0,"1.4 mm"],"color":"#f2f2ee","finish":"matte","ghost":true},{"box":["110 mm","44 mm","1.6 mm"],"at":[0,0,"1.4 mm"],"color":"#f2f2ee","finish":"matte","ghost":true}]},"cones":{"model":"traffic_cone","fixed":true,"size":["150 mm","150 mm","240 mm"],"copies":[{"at":["-640 mm","430 mm",0]},{"at":["1640 mm","430 mm",0]},{"at":["500 mm","700 mm",0]}]},"gamepad":{"model":"game_controller","at":["-893 mm","5030 mm","1062 mm"],"turn":["35 deg",0,"12 deg"],"fixed":true},"toolbox":{"model":"toolbox","at":["-1650 mm","4900 mm",0],"turn":[0,0,"20 deg"]},"extinguisher":{"model":"extinguisher","at":["-1950 mm","5150 mm",0]}},"actors":{"pilot":{"model":"teen","at":["-950 mm","5300 mm",0],"facing":"-78 deg","pose":"fly","poses":{"fly":{"hand_l":["285 mm","85 mm","1050 mm"]}}}},"grips":{"design":{"kind":"wrap","at":[0,0,"455 mm"],"from":[0.35,-1,0],"thumb":[0,0,1]}},"electronics":{"sensors":{"p":{"track":"hub","from":[0,0,0]},"a":{"tilt":"hub"}},"outputs":[{"motor":"roll","to":"cr","speed":"700 deg/s","most":"0.8 N\u00b7m"},{"motor":"pitch","to":"cp","speed":"700 deg/s","most":"0.8 N\u00b7m"},{"motor":"upper_spin","speed":"w + dw"},{"motor":"lower_spin","speed":"dw - w"}]},"camera":{"from":["-16 deg","8 deg"],"at":[0,0,"370 mm"],"span":"1450 mm"},"scenes":[{"title":"Hop and land","duration":"22 s","expect":["design stays upright"],"electronics":{"loop":{"z0":"if(time < 0.05 s, p.z, z0)","x0":"if(time < 0.05 s, p.x, x0)","y0":"if(time < 0.05 s, p.y, y0)","vx":"smooth(rate(p.x), 0.03 s)","vy":"smooth(rate(p.y), 0.03 s)","vz":"smooth(rate(p.z), 0.03 s)","h":"p.z - z0","chg":"abs(xt - xl) > 1 mm","xl":"xt","near":"(abs(xt + x0 - p.x) < 80 mm) * (abs(vx) < 130 mm/s) * (h > 0.8 * hop * 1 mm)","st":"if(chg, 1, if(is(st, 1) * (held(near) > 0.25 s), 2, if(is(st, 2) * (held(h < 14 mm) > 0.3 s), 0, st)))","tip":"max(tip, a > 50 deg)","on":"(st > 0) * not(tip)","zt":"if(is(st, 2), 0 - 60, hop * is(st, 1))","zr":"on * (zr + clamp(zt - zr, -(100 + 0.9 * max(zr, 0)) * dt / 1 s, 430 * dt / 1 s))","xg":"if(h > 0.6 * hop * 1 mm, xt, xg)","xr":"xr + clamp(xg - xr, -380 mm/s * dt, 380 mm/s * dt)","zs":"on * smooth(zr, 0.2 s) * 1 mm","xa":"smooth(xr, 0.4 s)","xs":"smooth(xa, 0.4 s)","vs":"rate(xs)","vzs":"rate(zs)","ix":"(h > 60 mm) * clamp(ix + 0.6 * clamp(xs + x0 - p.x, -120 mm, 120 mm) / 1 mm * dt / 1 s, -1200, 1200)","iy":"(h > 60 mm) * clamp(iy + 0.6 * clamp(y0 - p.y, -120 mm, 120 mm) / 1 mm * dt / 1 s, -1200, 1200)","axw":"clamp(1.960 * (xs + x0 - p.x) / 1 mm + 2.660 * (vs - vx) / 1 mm/s + 0.9 * smooth(rate(vs), 0.05 s) / 1 mm/s2 + ix, -1400, 1400)","ayw":"clamp(1.960 * (y0 - p.y) / 1 mm - 2.660 * vy / 1 mm/s + iy, -1400, 1400)","tx":"5.84 * (axw * cos(a.heading) + ayw * sin(a.heading)) / 1000 * 1 deg","ty":"5.84 * (ayw * cos(a.heading) - axw * sin(a.heading)) / 1000 * 1 deg","rx":"smooth(rate(a.x), 0.01 s)","ry":"smooth(rate(a.y), 0.01 s)","rz":"smooth(rate(a.heading), 0.02 s)","cr":"on * clamp(kp * (tx + a.x) + kd * rx, -12 deg, 12 deg)","cp":"on * clamp(kp * (ty + a.y) + kd * ry, -12 deg, 12 deg)","iz":"on * clamp(iz + 2 * (zs - h) / 1 mm * dt / 1 s, -5000, 5000)","acc":"on * clamp(9810 + 9 * (zs - h) / 1 mm + 5 * (vzs - vz) / 1 mm/s + iz, 1000, 9810 * 2.1)","w":"on * smooth(hoverspin * sqrt(max(acc, 0) / 9810), 0.04 s)","yi":"on * clamp(yi + clamp(a.heading, -30 deg, 30 deg) * dt, -40 deg * 1 s, 40 deg * 1 s)","dw":"w * clamp(0.004 * a.heading / 1 deg + 0.0025 * rz / 1 deg/s + 0.002 * yi / 1 deg / 1 s, -0.12, 0.12)"}},"steps":[{"t":"0.6 s","for":"0.1 s","set":"xt","to":"1000 mm","button":"Hop across"},{"t":"0.6 s","for":"1.6 s","camera":{"from":["-14 deg","8 deg"],"at":["500 mm",0,"560 mm"],"span":"2350 mm"}},{"t":"11.5 s","for":"0.1 s","set":"xt","to":0,"button":"Hop back"},{"t":"11.5 s","for":"0.8 s","camera":{"from":["-14 deg","8 deg"],"at":["500 mm",0,"560 mm"],"span":"2350 mm"}}]},{"title":"Rocking test","duration":"10 s","expect":["design stays upright"],"design":{"at":[0,0,"150 mm"]},"props":{"pad_b":null,"cones":null,"left":{"material":"pine","fixed":true,"at":["-285 mm",0,0],"shapes":[{"box":["240 mm","240 mm","18 mm"],"at":[0,0,"9 mm"],"color":"#d8b27a","finish":"wood"},{"box":["45 mm","70 mm","150 mm + rod_z - 3 mm - 18 mm"],"at":[0,0,"(150 mm + rod_z - 3 mm - 18 mm) / 2 + 18 mm"],"color":"#d8b27a","finish":"wood"},{"box":["45 mm","31 mm","26 mm"],"at":[0,"19.2 mm","150 mm + rod_z - 3 mm + 13 mm"],"color":"#d8b27a","finish":"wood"},{"box":["45 mm","31 mm","26 mm"],"at":[0,"-19.2 mm","150 mm + rod_z - 3 mm + 13 mm"],"color":"#d8b27a","finish":"wood"}]},"right":{"material":"pine","fixed":true,"at":["285 mm",0,0],"shapes":[{"box":["240 mm","240 mm","18 mm"],"at":[0,0,"9 mm"],"color":"#d8b27a","finish":"wood"},{"box":["45 mm","70 mm","150 mm + rod_z - 3 mm - 18 mm"],"at":[0,0,"(150 mm + rod_z - 3 mm - 18 mm) / 2 + 18 mm"],"color":"#d8b27a","finish":"wood"},{"box":["45 mm","31 mm","26 mm"],"at":[0,"19.2 mm","150 mm + rod_z - 3 mm + 13 mm"],"color":"#d8b27a","finish":"wood"},{"box":["45 mm","31 mm","26 mm"],"at":[0,"-19.2 mm","150 mm + rod_z - 3 mm + 13 mm"],"color":"#d8b27a","finish":"wood"}]},"tube":{"material":"steel","mass":"227 g","on":"collar","at":[0,0,"collar.first_hole + collar.step"],"shapes":[{"cylinder":["6.35 mm","914 mm"],"turn":[0,"90 deg",0],"color":"#565b62"}]}},"camera":{"from":["34 deg","9 deg"],"at":[0,0,"470 mm"],"span":"1650 mm"},"electronics":{"loop":{"z0":"if(time < 0.4 s, p.z, z0)","x0":"if(time < 0.4 s, p.x, x0)","y0":"if(time < 0.4 s, p.y, y0)","vx":"smooth(rate(p.x), 0.03 s)","vy":"smooth(rate(p.y), 0.03 s)","vz":"smooth(rate(p.z), 0.03 s)","h":"p.z - z0","on":"fly > 0","rx":"smooth(rate(a.x), 0.01 s)","ry":"smooth(rate(a.y), 0.01 s)","rz":"smooth(rate(a.heading), 0.02 s)","cr":"0","cp":"on * clamp(kp * a.y + kd * ry, -12 deg, 12 deg)","w":"on * smooth(hoverspin * 0.75, 0.4 s)","yi":"on * clamp(yi + clamp(a.heading, -30 deg, 30 deg) * dt, -40 deg * 1 s, 40 deg * 1 s)","dw":"w * clamp(0.004 * a.heading / 1 deg + 0.0025 * rz / 1 deg/s + 0.002 * yi / 1 deg / 1 s, -0.12, 0.12)","up":"0"}},"steps":[{"t":"0.8 s","for":"0.1 s","set":"fly","to":1,"button":"Start the motor"},{"t":"3.2 s","for":"0.35 s","push":["nose_tip",0,0,"170 mm"],"force":[0,"0.35 N",0],"button":"Nudge the nose"},{"t":"6.4 s","for":"0.35 s","push":["nose_tip",0,0,"170 mm"],"force":[0,"-0.35 N",0],"button":"Nudge it back"}]},{"title":"Safety cord","duration":"11 s","expect":["design stays upright"],"design":{"at":[0,0,"170 mm"]},"props":{"pad_b":null,"cones":null,"frame":{"material":"steel","fixed":true,"at":[0,0,0],"shapes":[{"tube":[["-820 mm",0,"40 mm"],["-820 mm",0,"1650 mm"],["820 mm",0,"1650 mm"],["820 mm",0,"40 mm"]],"d":"44 mm","color":"#d9a441","finish":"gloss"},{"box":["64 mm","760 mm","46 mm"],"at":["-820 mm",0,"23 mm"],"color":"#d9a441","finish":"gloss"},{"box":["64 mm","760 mm","46 mm"],"at":["820 mm",0,"23 mm"],"color":"#d9a441","finish":"gloss"},{"tube":[["-820 mm","330 mm","46 mm"],["-820 mm",0,"560 mm"]],"d":"28 mm","color":"#d9a441","finish":"gloss"},{"tube":[["820 mm","330 mm","46 mm"],["820 mm",0,"560 mm"]],"d":"28 mm","color":"#d9a441","finish":"gloss"}]}},"ropes":[{"path":[[0,0,"1628 mm"],["nose_tip",0,0,"nose.seam_z + nose_tip.zsize"],["deck",0,"-2 mm",0]],"color":"#ff7a1a","d":"4 mm","length":"1628 mm - deck.zmax - 170 mm","stiffness":"2 N/mm"}],"camera":{"from":["-14 deg","7 deg"],"at":[0,0,"800 mm"],"span":"2700 mm"},"electronics":{"loop":{"z0":"if(time < 0.4 s, p.z, z0)","x0":"if(time < 0.4 s, p.x, x0)","y0":"if(time < 0.4 s, p.y, y0)","vx":"smooth(rate(p.x), 0.03 s)","vy":"smooth(rate(p.y), 0.03 s)","vz":"smooth(rate(p.z), 0.03 s)","h":"p.z - z0","on":"fly > 0","zr":"on * (zr + clamp(up - zr, -200 * dt / 1 s, 260 * dt / 1 s))","zs":"on * smooth(zr, 0.2 s) * 1 mm","vzs":"rate(zs)","ix":"on * clamp(ix + 0.6 * clamp(x0 - p.x, -120 mm, 120 mm) / 1 mm * dt / 1 s, -1200, 1200)","iy":"on * clamp(iy + 0.6 * clamp(y0 - p.y, -120 mm, 120 mm) / 1 mm * dt / 1 s, -1200, 1200)","axw":"clamp(1.96 * (x0 - p.x) / 1 mm - 2.66 * vx / 1 mm/s + ix, -1400, 1400)","ayw":"clamp(1.96 * (y0 - p.y) / 1 mm - 2.66 * vy / 1 mm/s + iy, -1400, 1400)","tx":"5.84 * (axw * cos(a.heading) + ayw * sin(a.heading)) / 1000 * 1 deg","ty":"5.84 * (ayw * cos(a.heading) - axw * sin(a.heading)) / 1000 * 1 deg","rx":"smooth(rate(a.x), 0.01 s)","ry":"smooth(rate(a.y), 0.01 s)","rz":"smooth(rate(a.heading), 0.02 s)","cr":"on * clamp(kp * (tx + a.x) + kd * rx, -12 deg, 12 deg)","cp":"on * clamp(kp * (ty + a.y) + kd * ry, -12 deg, 12 deg)","iz":"on * clamp(iz + 2 * (zs - h) / 1 mm * dt / 1 s, -5000, 5000)","acc":"on * clamp(9810 + 9 * (zs - h) / 1 mm + 5 * (vzs - vz) / 1 mm/s + iz, 1000, 9810 * 1.8)","w":"on * smooth(hoverspin * sqrt(max(acc, 0) / 9810), 0.04 s)","yi":"on * clamp(yi + clamp(a.heading, -30 deg, 30 deg) * dt, -40 deg * 1 s, 40 deg * 1 s)","dw":"w * clamp(0.004 * a.heading / 1 deg + 0.0025 * rz / 1 deg/s + 0.002 * yi / 1 deg / 1 s, -0.12, 0.12)","up":"250"}},"steps":[{"t":"0.8 s","for":"0.1 s","set":"fly","to":1,"button":"Lift off"},{"t":"6.2 s","for":"0.05 s","set":"fly","to":0,"button":"Cut the motor"}]},{"title":"Tip it over","duration":"5 s","expect":["design tips"],"props":{"pad_b":null,"cones":null},"camera":{"from":["-8 deg","6 deg"],"at":["330 mm",0,"230 mm"],"span":"1500 mm"},"electronics":{"loop":{"w":"0","dw":"0","cr":"0","cp":"0"}},"steps":[{"t":"0.6 s","for":"1.2 s","push":["nose_tip",0,0,"170 mm"],"force":["7 N",0,0],"reach":"520 mm","button":"Push it over"}]}]}
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "migratedFrom": "1lil80j=5wgnir",
+ "physics": 6,
+ "result": "simulated",
+ "place": "airfield",
+ "floor": {
+  "z": 0
+ },
+ "air": {},
+ "let": {
+  "kp": 1.2,
+  "kd": "0.36 s",
+  "hop": 480,
+  "hoverspin": "6560 rpm"
+ },
+ "joints": {
+  "upper_spin": {
+   "sound": "motor"
+  },
+  "lower_spin": {
+   "sound": "motor"
+  },
+  "roll": {
+   "sound": "motor"
+  },
+  "pitch": {
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "pad_a": {
+   "material": "rubber",
+   "fixed": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "840 mm",
+      "3 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "-0.4 mm"
+     ],
+     "color": "#33404d",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "386 mm",
+       0.0,
+       0
+      ],
+      [
+       "381.2 mm",
+       "60.4 mm",
+       0
+      ],
+      [
+       "367.1 mm",
+       "119.3 mm",
+       0
+      ],
+      [
+       "343.9 mm",
+       "175.2 mm",
+       0
+      ],
+      [
+       "312.3 mm",
+       "226.9 mm",
+       0
+      ],
+      [
+       "272.9 mm",
+       "272.9 mm",
+       0
+      ],
+      [
+       "226.9 mm",
+       "312.3 mm",
+       0
+      ],
+      [
+       "175.2 mm",
+       "343.9 mm",
+       0
+      ],
+      [
+       "119.3 mm",
+       "367.1 mm",
+       0
+      ],
+      [
+       "60.4 mm",
+       "381.2 mm",
+       0
+      ],
+      [
+       0.0,
+       "386 mm",
+       0
+      ],
+      [
+       "-60.4 mm",
+       "381.2 mm",
+       0
+      ],
+      [
+       "-119.3 mm",
+       "367.1 mm",
+       0
+      ],
+      [
+       "-175.2 mm",
+       "343.9 mm",
+       0
+      ],
+      [
+       "-226.9 mm",
+       "312.3 mm",
+       0
+      ],
+      [
+       "-272.9 mm",
+       "272.9 mm",
+       0
+      ],
+      [
+       "-312.3 mm",
+       "226.9 mm",
+       0
+      ],
+      [
+       "-343.9 mm",
+       "175.2 mm",
+       0
+      ],
+      [
+       "-367.1 mm",
+       "119.3 mm",
+       0
+      ],
+      [
+       "-381.2 mm",
+       "60.4 mm",
+       0
+      ],
+      [
+       "-386 mm",
+       0.0,
+       0
+      ],
+      [
+       "-381.2 mm",
+       "-60.4 mm",
+       0
+      ],
+      [
+       "-367.1 mm",
+       "-119.3 mm",
+       0
+      ],
+      [
+       "-343.9 mm",
+       "-175.2 mm",
+       0
+      ],
+      [
+       "-312.3 mm",
+       "-226.9 mm",
+       0
+      ],
+      [
+       "-272.9 mm",
+       "-272.9 mm",
+       0
+      ],
+      [
+       "-226.9 mm",
+       "-312.3 mm",
+       0
+      ],
+      [
+       "-175.2 mm",
+       "-343.9 mm",
+       0
+      ],
+      [
+       "-119.3 mm",
+       "-367.1 mm",
+       0
+      ],
+      [
+       "-60.4 mm",
+       "-381.2 mm",
+       0
+      ],
+      [
+       -0.0,
+       "-386 mm",
+       0
+      ],
+      [
+       "60.4 mm",
+       "-381.2 mm",
+       0
+      ],
+      [
+       "119.3 mm",
+       "-367.1 mm",
+       0
+      ],
+      [
+       "175.2 mm",
+       "-343.9 mm",
+       0
+      ],
+      [
+       "226.9 mm",
+       "-312.3 mm",
+       0
+      ],
+      [
+       "272.9 mm",
+       "-272.9 mm",
+       0
+      ],
+      [
+       "312.3 mm",
+       "-226.9 mm",
+       0
+      ],
+      [
+       "343.9 mm",
+       "-175.2 mm",
+       0
+      ],
+      [
+       "367.1 mm",
+       "-119.3 mm",
+       0
+      ],
+      [
+       "381.2 mm",
+       "-60.4 mm",
+       0
+      ],
+      [
+       "386 mm",
+       -0.0,
+       0
+      ]
+     ],
+     "d": "13 mm",
+     "color": "#ff7a1a",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "box": [
+      "44 mm",
+      "230 mm",
+      "1.6 mm"
+     ],
+     "at": [
+      "-74 mm",
+      0,
+      "1.4 mm"
+     ],
+     "color": "#f2f2ee",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "box": [
+      "44 mm",
+      "230 mm",
+      "1.6 mm"
+     ],
+     "at": [
+      "74 mm",
+      0,
+      "1.4 mm"
+     ],
+     "color": "#f2f2ee",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "box": [
+      "110 mm",
+      "44 mm",
+      "1.6 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "1.4 mm"
+     ],
+     "color": "#f2f2ee",
+     "finish": "matte",
+     "ghost": true
+    }
+   ]
+  },
+  "pad_b": {
+   "material": "rubber",
+   "fixed": true,
+   "at": [
+    "1000 mm",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "840 mm",
+      "3 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "-0.4 mm"
+     ],
+     "color": "#33404d",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "386 mm",
+       0.0,
+       0
+      ],
+      [
+       "381.2 mm",
+       "60.4 mm",
+       0
+      ],
+      [
+       "367.1 mm",
+       "119.3 mm",
+       0
+      ],
+      [
+       "343.9 mm",
+       "175.2 mm",
+       0
+      ],
+      [
+       "312.3 mm",
+       "226.9 mm",
+       0
+      ],
+      [
+       "272.9 mm",
+       "272.9 mm",
+       0
+      ],
+      [
+       "226.9 mm",
+       "312.3 mm",
+       0
+      ],
+      [
+       "175.2 mm",
+       "343.9 mm",
+       0
+      ],
+      [
+       "119.3 mm",
+       "367.1 mm",
+       0
+      ],
+      [
+       "60.4 mm",
+       "381.2 mm",
+       0
+      ],
+      [
+       0.0,
+       "386 mm",
+       0
+      ],
+      [
+       "-60.4 mm",
+       "381.2 mm",
+       0
+      ],
+      [
+       "-119.3 mm",
+       "367.1 mm",
+       0
+      ],
+      [
+       "-175.2 mm",
+       "343.9 mm",
+       0
+      ],
+      [
+       "-226.9 mm",
+       "312.3 mm",
+       0
+      ],
+      [
+       "-272.9 mm",
+       "272.9 mm",
+       0
+      ],
+      [
+       "-312.3 mm",
+       "226.9 mm",
+       0
+      ],
+      [
+       "-343.9 mm",
+       "175.2 mm",
+       0
+      ],
+      [
+       "-367.1 mm",
+       "119.3 mm",
+       0
+      ],
+      [
+       "-381.2 mm",
+       "60.4 mm",
+       0
+      ],
+      [
+       "-386 mm",
+       0.0,
+       0
+      ],
+      [
+       "-381.2 mm",
+       "-60.4 mm",
+       0
+      ],
+      [
+       "-367.1 mm",
+       "-119.3 mm",
+       0
+      ],
+      [
+       "-343.9 mm",
+       "-175.2 mm",
+       0
+      ],
+      [
+       "-312.3 mm",
+       "-226.9 mm",
+       0
+      ],
+      [
+       "-272.9 mm",
+       "-272.9 mm",
+       0
+      ],
+      [
+       "-226.9 mm",
+       "-312.3 mm",
+       0
+      ],
+      [
+       "-175.2 mm",
+       "-343.9 mm",
+       0
+      ],
+      [
+       "-119.3 mm",
+       "-367.1 mm",
+       0
+      ],
+      [
+       "-60.4 mm",
+       "-381.2 mm",
+       0
+      ],
+      [
+       -0.0,
+       "-386 mm",
+       0
+      ],
+      [
+       "60.4 mm",
+       "-381.2 mm",
+       0
+      ],
+      [
+       "119.3 mm",
+       "-367.1 mm",
+       0
+      ],
+      [
+       "175.2 mm",
+       "-343.9 mm",
+       0
+      ],
+      [
+       "226.9 mm",
+       "-312.3 mm",
+       0
+      ],
+      [
+       "272.9 mm",
+       "-272.9 mm",
+       0
+      ],
+      [
+       "312.3 mm",
+       "-226.9 mm",
+       0
+      ],
+      [
+       "343.9 mm",
+       "-175.2 mm",
+       0
+      ],
+      [
+       "367.1 mm",
+       "-119.3 mm",
+       0
+      ],
+      [
+       "381.2 mm",
+       "-60.4 mm",
+       0
+      ],
+      [
+       "386 mm",
+       -0.0,
+       0
+      ]
+     ],
+     "d": "13 mm",
+     "color": "#ff7a1a",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "box": [
+      "44 mm",
+      "230 mm",
+      "1.6 mm"
+     ],
+     "at": [
+      "-74 mm",
+      0,
+      "1.4 mm"
+     ],
+     "color": "#f2f2ee",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "box": [
+      "44 mm",
+      "230 mm",
+      "1.6 mm"
+     ],
+     "at": [
+      "74 mm",
+      0,
+      "1.4 mm"
+     ],
+     "color": "#f2f2ee",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "box": [
+      "110 mm",
+      "44 mm",
+      "1.6 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "1.4 mm"
+     ],
+     "color": "#f2f2ee",
+     "finish": "matte",
+     "ghost": true
+    }
+   ]
+  },
+  "cones": {
+   "model": "traffic_cone",
+   "fixed": true,
+   "size": [
+    "150 mm",
+    "150 mm",
+    "240 mm"
+   ],
+   "copies": [
+    {
+     "at": [
+      "-640 mm",
+      "430 mm",
+      0
+     ]
+    },
+    {
+     "at": [
+      "1640 mm",
+      "430 mm",
+      0
+     ]
+    },
+    {
+     "at": [
+      "500 mm",
+      "700 mm",
+      0
+     ]
+    }
+   ]
+  },
+  "gamepad": {
+   "model": "game_controller",
+   "at": [
+    "-893 mm",
+    "5030 mm",
+    "1062 mm"
+   ],
+   "turn": [
+    "35 deg",
+    0,
+    "12 deg"
+   ],
+   "fixed": true
+  },
+  "toolbox": {
+   "model": "toolbox",
+   "at": [
+    "-1650 mm",
+    "4900 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "20 deg"
+   ]
+  },
+  "extinguisher": {
+   "model": "extinguisher",
+   "at": [
+    "-1950 mm",
+    "5150 mm",
+    0
+   ]
+  }
+ },
+ "actors": {
+  "pilot": {
+   "model": "teen",
+   "at": [
+    "-950 mm",
+    "5300 mm",
+    0
+   ],
+   "facing": "-78 deg",
+   "pose": "fly",
+   "poses": {
+    "fly": {
+     "hand_l": [
+      "285 mm",
+      "85 mm",
+      "1050 mm"
+     ]
+    }
+   }
+  }
+ },
+ "grips": {
+  "design": {
+   "kind": "wrap",
+   "at": [
+    0,
+    0,
+    "455 mm"
+   ],
+   "from": [
+    0.35,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "p": {
+    "track": "hub",
+    "from": [
+     0,
+     0,
+     0
+    ]
+   },
+   "a": {
+    "tilt": "hub"
+   }
+  },
+  "outputs": [
+   {
+    "motor": "roll",
+    "to": "cr",
+    "speed": "700 deg/s",
+    "most": "0.8 N·m"
+   },
+   {
+    "motor": "pitch",
+    "to": "cp",
+    "speed": "700 deg/s",
+    "most": "0.8 N·m"
+   },
+   {
+    "motor": "upper_spin",
+    "speed": "w + dw"
+   },
+   {
+    "motor": "lower_spin",
+    "speed": "dw - w"
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "-16 deg",
+   "8 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "370 mm"
+  ],
+  "span": "1450 mm"
+ },
+ "scenes": [
+  {
+   "title": "Hop with the sensor",
+   "duration": "22 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "design": {
+    "at": [
+     0,
+     0,
+     "0 mm - boots.zmin"
+    ]
+   },
+   "electronics": {
+    "loop": {
+     "z0": "if(time < 0.05 s, p.z, z0)",
+     "x0": "if(time < 0.05 s, p.x, x0)",
+     "y0": "if(time < 0.05 s, p.y, y0)",
+     "vx": "smooth(rate(p.x), 0.03 s)",
+     "vy": "smooth(rate(p.y), 0.03 s)",
+     "vz": "smooth(rate(p.z), 0.03 s)",
+     "h": "p.z - z0",
+     "chg": "abs(xt - xl) > 1 mm",
+     "xl": "xt",
+     "near": "(abs(xt + x0 - p.x) < 80 mm) * (abs(vx) < 130 mm/s) * (h > 0.8 * hop * 1 mm)",
+     "st": "if(chg, 1, if(is(st, 1) * (held(near) > 0.25 s), 2, if(is(st, 2) * (held(h < 14 mm) > 0.3 s), 0, st)))",
+     "tip": "max(tip, a > 50 deg)",
+     "on": "(st > 0) * not(tip)",
+     "zt": "if(is(st, 2), 0 - 60, hop * is(st, 1))",
+     "zr": "on * (zr + clamp(zt - zr, -(100 + 0.9 * max(zr, 0)) * dt / 1 s, 430 * dt / 1 s))",
+     "xg": "if(h > 0.6 * hop * 1 mm, xt, xg)",
+     "xr": "xr + clamp(xg - xr, -380 mm/s * dt, 380 mm/s * dt)",
+     "zs": "on * smooth(zr, 0.2 s) * 1 mm",
+     "xa": "smooth(xr, 0.4 s)",
+     "xs": "smooth(xa, 0.4 s)",
+     "vs": "rate(xs)",
+     "vzs": "rate(zs)",
+     "ix": "(h > 60 mm) * clamp(ix + 0.6 * clamp(xs + x0 - p.x, -120 mm, 120 mm) / 1 mm * dt / 1 s, -1200, 1200)",
+     "iy": "(h > 60 mm) * clamp(iy + 0.6 * clamp(y0 - p.y, -120 mm, 120 mm) / 1 mm * dt / 1 s, -1200, 1200)",
+     "axw": "clamp(1.960 * (xs + x0 - p.x) / 1 mm + 2.660 * (vs - vx) / 1 mm/s + 0.9 * smooth(rate(vs), 0.05 s) / 1 mm/s2 + ix, -1400, 1400)",
+     "ayw": "clamp(1.960 * (y0 - p.y) / 1 mm - 2.660 * vy / 1 mm/s + iy, -1400, 1400)",
+     "tx": "5.84 * (axw * cos(a.heading) + ayw * sin(a.heading)) / 1000 * 1 deg",
+     "ty": "5.84 * (ayw * cos(a.heading) - axw * sin(a.heading)) / 1000 * 1 deg",
+     "rx": "smooth(rate(a.x), 0.01 s)",
+     "ry": "smooth(rate(a.y), 0.01 s)",
+     "rz": "smooth(rate(a.heading), 0.02 s)",
+     "cr": "on * clamp(kp * (tx + a.x) + kd * rx, -12 deg, 12 deg)",
+     "cp": "on * clamp(kp * (ty + a.y) + kd * ry, -12 deg, 12 deg)",
+     "iz": "on * clamp(iz + 2 * (zs - h) / 1 mm * dt / 1 s, -5000, 5000)",
+     "acc": "on * clamp(9810 + 9 * (zs - h) / 1 mm + 5 * (vzs - vz) / 1 mm/s + iz, 1000, 9810 * 2.1)",
+     "w": "on * smooth(hoverspin * sqrt(max(acc, 0) / 9810), 0.04 s)",
+     "yi": "on * clamp(yi + clamp(a.heading, -30 deg, 30 deg) * dt, -40 deg * 1 s, 40 deg * 1 s)",
+     "dw": "w * clamp(0.004 * a.heading / 1 deg + 0.0025 * rz / 1 deg/s + 0.002 * yi / 1 deg / 1 s, -0.12, 0.12)"
+    }
+   },
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.1 s",
+     "set": "xt",
+     "to": "1000 mm",
+     "button": "Hop across"
+    },
+    {
+     "t": "0.6 s",
+     "for": "1.6 s",
+     "camera": {
+      "from": [
+       "-14 deg",
+       "8 deg"
+      ],
+      "at": [
+       "500 mm",
+       0,
+       "560 mm"
+      ],
+      "span": "2350 mm"
+     }
+    },
+    {
+     "t": "11.5 s",
+     "for": "0.1 s",
+     "set": "xt",
+     "to": 0,
+     "button": "Hop back"
+    },
+    {
+     "t": "11.5 s",
+     "for": "0.8 s",
+     "camera": {
+      "from": [
+       "-14 deg",
+       "8 deg"
+      ],
+      "at": [
+       "500 mm",
+       0,
+       "560 mm"
+      ],
+      "span": "2350 mm"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Safety cord",
+   "duration": "11 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "design": {
+    "at": [
+     0,
+     0,
+     "170 mm"
+    ]
+   },
+   "props": {
+    "pad_b": null,
+    "cones": null,
+    "frame": {
+     "material": "steel",
+     "fixed": true,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-820 mm",
+         0,
+         "40 mm"
+        ],
+        [
+         "-820 mm",
+         0,
+         "1650 mm"
+        ],
+        [
+         "820 mm",
+         0,
+         "1650 mm"
+        ],
+        [
+         "820 mm",
+         0,
+         "40 mm"
+        ]
+       ],
+       "d": "44 mm",
+       "color": "#d9a441",
+       "finish": "gloss"
+      },
+      {
+       "box": [
+        "64 mm",
+        "760 mm",
+        "46 mm"
+       ],
+       "at": [
+        "-820 mm",
+        0,
+        "23 mm"
+       ],
+       "color": "#d9a441",
+       "finish": "gloss"
+      },
+      {
+       "box": [
+        "64 mm",
+        "760 mm",
+        "46 mm"
+       ],
+       "at": [
+        "820 mm",
+        0,
+        "23 mm"
+       ],
+       "color": "#d9a441",
+       "finish": "gloss"
+      },
+      {
+       "tube": [
+        [
+         "-820 mm",
+         "330 mm",
+         "46 mm"
+        ],
+        [
+         "-820 mm",
+         0,
+         "560 mm"
+        ]
+       ],
+       "d": "28 mm",
+       "color": "#d9a441",
+       "finish": "gloss"
+      },
+      {
+       "tube": [
+        [
+         "820 mm",
+         "330 mm",
+         "46 mm"
+        ],
+        [
+         "820 mm",
+         0,
+         "560 mm"
+        ]
+       ],
+       "d": "28 mm",
+       "color": "#d9a441",
+       "finish": "gloss"
+      }
+     ]
+    }
+   },
+   "ropes": [
+    {
+     "path": [
+      [
+       0,
+       0,
+       "1628 mm"
+      ],
+      [
+       "nose_tip",
+       0,
+       0,
+       "nose.seam_z + nose_tip.zsize"
+      ],
+      [
+       "deck",
+       0,
+       "-2 mm",
+       0
+      ]
+     ],
+     "color": "#ff7a1a",
+     "d": "4 mm",
+     "length": "1628 mm - deck.zmax - 170 mm",
+     "stiffness": "2 N/mm"
+    }
+   ],
+   "camera": {
+    "from": [
+     "-14 deg",
+     "7 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "800 mm"
+    ],
+    "span": "2700 mm"
+   },
+   "electronics": {
+    "loop": {
+     "z0": "if(time < 0.4 s, p.z, z0)",
+     "x0": "if(time < 0.4 s, p.x, x0)",
+     "y0": "if(time < 0.4 s, p.y, y0)",
+     "vx": "smooth(rate(p.x), 0.03 s)",
+     "vy": "smooth(rate(p.y), 0.03 s)",
+     "vz": "smooth(rate(p.z), 0.03 s)",
+     "h": "p.z - z0",
+     "on": "fly > 0",
+     "zr": "on * (zr + clamp(up - zr, -200 * dt / 1 s, 260 * dt / 1 s))",
+     "zs": "on * smooth(zr, 0.2 s) * 1 mm",
+     "vzs": "rate(zs)",
+     "ix": "on * clamp(ix + 0.6 * clamp(x0 - p.x, -120 mm, 120 mm) / 1 mm * dt / 1 s, -1200, 1200)",
+     "iy": "on * clamp(iy + 0.6 * clamp(y0 - p.y, -120 mm, 120 mm) / 1 mm * dt / 1 s, -1200, 1200)",
+     "axw": "clamp(1.96 * (x0 - p.x) / 1 mm - 2.66 * vx / 1 mm/s + ix, -1400, 1400)",
+     "ayw": "clamp(1.96 * (y0 - p.y) / 1 mm - 2.66 * vy / 1 mm/s + iy, -1400, 1400)",
+     "tx": "5.84 * (axw * cos(a.heading) + ayw * sin(a.heading)) / 1000 * 1 deg",
+     "ty": "5.84 * (ayw * cos(a.heading) - axw * sin(a.heading)) / 1000 * 1 deg",
+     "rx": "smooth(rate(a.x), 0.01 s)",
+     "ry": "smooth(rate(a.y), 0.01 s)",
+     "rz": "smooth(rate(a.heading), 0.02 s)",
+     "cr": "on * clamp(kp * (tx + a.x) + kd * rx, -12 deg, 12 deg)",
+     "cp": "on * clamp(kp * (ty + a.y) + kd * ry, -12 deg, 12 deg)",
+     "iz": "on * clamp(iz + 2 * (zs - h) / 1 mm * dt / 1 s, -5000, 5000)",
+     "acc": "on * clamp(9810 + 9 * (zs - h) / 1 mm + 5 * (vzs - vz) / 1 mm/s + iz, 1000, 9810 * 1.8)",
+     "w": "on * smooth(hoverspin * sqrt(max(acc, 0) / 9810), 0.04 s)",
+     "yi": "on * clamp(yi + clamp(a.heading, -30 deg, 30 deg) * dt, -40 deg * 1 s, 40 deg * 1 s)",
+     "dw": "w * clamp(0.004 * a.heading / 1 deg + 0.0025 * rz / 1 deg/s + 0.002 * yi / 1 deg / 1 s, -0.12, 0.12)",
+     "up": "250"
+    }
+   },
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "0.1 s",
+     "set": "fly",
+     "to": 1,
+     "button": "Lift off"
+    },
+    {
+     "t": "6.2 s",
+     "for": "0.05 s",
+     "set": "fly",
+     "to": 0,
+     "button": "Cut the motor"
+    }
+   ]
+  },
+  {
+   "title": "Tip it over",
+   "duration": "5 s",
+   "expect": [
+    "design tips"
+   ],
+   "design": {
+    "at": [
+     0,
+     0,
+     "0 mm - boots.zmin"
+    ]
+   },
+   "props": {
+    "pad_b": null,
+    "cones": null
+   },
+   "camera": {
+    "from": [
+     "-8 deg",
+     "6 deg"
+    ],
+    "at": [
+     "330 mm",
+     0,
+     "230 mm"
+    ],
+    "span": "1500 mm"
+   },
+   "electronics": {
+    "loop": {
+     "w": "0",
+     "dw": "0",
+     "cr": "0",
+     "cp": "0"
+    }
+   },
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "1.2 s",
+     "push": [
+      "nose_tip",
+      0,
+      0,
+      "170 mm"
+     ],
+     "force": [
+      "7 N",
+      0,
+      0
+     ],
+     "reach": "520 mm",
+     "button": "Push it over"
+    }
+   ]
+  }
+ ]
+}

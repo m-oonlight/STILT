@@ -6,8 +6,8 @@
  "migratedFrom": "qd64h2=1q4mjxj",
  "buy": [
   {
-   "name": "Carbon fiber tubes, {legs.d as length} outside, {legs.bore as length} inside, 400 mm long, pack of 4",
-   "note": "For the four legs.",
+   "name": "Carbon fiber tubes, {legs.d as length} outside, {legs.bore as length} inside, 400 mm long",
+   "note": "Four legs and two spares. They come in packs of 4, so get two.",
    "size": [
     "400 mm",
     "{legs.d}",
@@ -16,7 +16,14 @@
    "color": "#565b62",
    "kerf": "1 mm",
    "pieces": [
-    "legs"
+    {
+     "part": "legs",
+     "size": [
+      "{legs.long}",
+      "{legs.d}"
+     ],
+     "count": 6
+    }
    ],
    "step": {
     "mark": {
@@ -33,8 +40,8 @@
    ]
   },
   {
-   "name": "Carbon fiber tubes, {rods.d as length} outside, {rods.bore as length} inside, 200 mm long, pack of 4",
-   "note": "For the four body rods.",
+   "name": "Carbon fiber tubes, {rods.d as length} outside, {rods.bore as length} inside, 200 mm long",
+   "note": "For the four body rods. One pack of 4.",
    "size": [
     "200 mm",
     "{rods.d}",
@@ -60,8 +67,52 @@
    ]
   },
   {
+   "name": "Firm white polyethylene packing foam, {boots.tall as length} thick, at least 200 × 200 mm",
+   "note": "For the boots and the nose cap, with a spare set. About 32 kg/m³ (2 lb/ft³). Soft upholstery foam and hard floor mats don't suit.",
+   "size": [
+    "200 mm",
+    "200 mm",
+    "{boots.tall}"
+   ],
+   "color": "#e9ebe6",
+   "kerf": "0 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "part": "boots",
+     "size": [
+      "{boots.wide}",
+      "{boots.wide}"
+     ],
+     "count": 8
+    },
+    {
+     "part": "nose_cap",
+     "size": [
+      "{nose_cap.wide}",
+      "{nose_cap.wide}"
+     ],
+     "count": 2
+    }
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark the foam blocks",
+     "note": "Use a marker and a square."
+    },
+    "title": "Cut the foam blocks",
+    "note": "Use a long, sharp bread knife, with light strokes and the blade upright.\nWear a glove on the hand that holds the foam.",
+    "do": {
+     "tool": "bread_knife"
+    }
+   }
+  },
+  {
    "name": "PETG or PETG+ filament, 1 kg spool",
-   "note": "The parts use about {hub.mass + feet.mass + block.mass + fork.mass + collar.mass + board.mass + deck.mass + body_tube.mass + nose.mass + nose_tip.mass as mass}. One color is fine.",
+   "note": "Everything once takes about {hub.mass + feet.mass + block.mass + fork.mass + collar.mass + board.mass + deck.mass + body_tube.mass + nose.mass + nose_tip.mass as mass}, and the spares about {feet.mass / 2 + nose.mass + nose_tip.mass + body_tube.mass + deck.mass + fork.mass as mass}. One color is fine.",
    "count": 1
   },
   {
@@ -73,31 +124,42 @@
    "note": "Match them to the plugs on the motor's leads."
   },
   {
-   "name": "Super glue, heat-shrink tube, small zip ties and masking tape"
+   "name": "Lever connectors for two wires, pack",
+   "note": "For the desk tests, so that nothing needs solder yet."
+  },
+  {
+   "name": "Male-to-male jumper wires, pack",
+   "note": "For the servos and the two boards on the desk."
+  },
+  {
+   "name": "Super glue, heat-shrink tube, small zip ties, masking tape and double-sided tape"
   },
   {
    "name": "Blue threadlocker",
    "count": 1
   },
   {
-   "name": "Smooth steel rod, 1/4 inch, 36 inches long",
-   "note": "The test bar. It isn't part of the rocket. Not wood or threaded rod.",
-   "count": 1
-  },
-  {
    "name": "Nylon paracord, 4 mm (5/32 inch), 5 m, and 0.5 m of 6 mm (1/4 inch) bungee cord",
-   "note": "For the safety line. The bungee softens the catch."
+   "note": "For the safety cord. The bungee softens the catch."
   },
   {
    "name": "Smoke stopper with XT60 connectors",
-   "note": "Limits the current the first time you plug in.",
+   "note": "Limits the current each time you test something new.",
    "count": 1
+  },
+  {
+   "name": "Spare propellers, 9 × 5 inch: two normal and two reverse",
+   "note": "Two spare sets. Check the numbers molded into yours first."
+  },
+  {
+   "name": "PS5 gamepad (DualSense)"
   }
  ],
  "tools": [
   "3D printer that can print PETG, such as the A1 mini",
   "Fine hacksaw",
-  "Loose 6 mm and 1/4 inch drill bits",
+  "Loose 6 mm drill bit",
+  "Bread knife and a thin craft knife",
   "Dust mask and safety glasses",
   "Calipers",
   "1.5 and 2.5 mm hex keys, 5.5 mm wrench",
@@ -106,8 +168,10 @@
   "Wire strippers and side cutters",
   "Multimeter",
   "Luggage scale that reads 10 kg",
+  "Kitchen scale",
+  "Phone with a level app",
   "Balance charger for 3S LiPo",
-  "Computer with QGroundControl and the Arduino IDE"
+  "Computer with QGroundControl, STM32CubeProgrammer and the Arduino IDE"
  ],
  "before": [
   {
@@ -143,13 +207,117 @@
      "by": "print"
     },
     {
+     "title": "Print the spares",
+     "note": "Two more feet, and one more nose, nose tip, body tube, battery deck and motor fork.\nThey're the prints that a crash is most likely to break.",
+     "by": "print"
+    },
+    {
      "title": "Clean out the holes",
-     "note": "Turn the 6 mm bit by hand in every tube hole until a tube slides in.\nTurn the 1/4 inch bit by hand in the collar's four big side holes until the steel rod turns freely.\nTry a nut in every pocket."
+     "note": "Turn the 6 mm bit by hand in every tube hole until a tube slides in.\nTry a nut in every pocket."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "nose_cap.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "steps": [
+    {
+     "title": "Trim the cap's corners",
+     "note": "Cut the four corners off a {nose_cap.wide as length} block, so that it has eight equal sides.",
+     "do": {
+      "tool": "bread_knife",
+      "on": "block.sides"
+     }
+    },
+    {
+     "title": "Hollow out the cap",
+     "note": "Push a long screwdriver straight through the middle, for the cord.\nThen cut a cone-shaped hollow into one end, {nose_cap.mouth as length} wide at the mouth and {nose_cap.deep as length} deep, with a thin knife. Go a little at a time, until the nose tip sits snugly in it.",
+     "do": [
+      {
+       "tool": "awl",
+       "on": "cord_hole"
+      },
+      {
+       "tool": "knife",
+       "on": "socket"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "sensor_clip.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Later: print the sensor's clip",
+     "note": "Flying by hand doesn't need it. Wait until you have the sensor and have measured it.",
+     "by": "print"
     }
    ]
   }
  ],
  "steps": [
+  {
+   "title": "Take the propellers off the motor",
+   "note": "Take a photo first. Note which one sits nearest the motor, and which way its lettering faces.\nKeep the propellers, cup and tip in a box. They go back on last.\nRead the numbers molded into them, and buy two spare sets. Never glue a cracked one.",
+   "show": [
+    "motor"
+   ]
+  },
+  {
+   "title": "Set up the flight controller by USB",
+   "note": "Unplug the lead between the stack's two boards, and put the lower one away. Connect no battery.\nCopy the APM folder from the software files onto the memory card, and put the card in.\nHold the boot button while you plug in USB. Flash arducopter_with_bl.hex (ArduCopter 4.7.3 for NxtPX4v2) with STM32CubeProgrammer.\nIn QGroundControl, load the settings file 1-rocket, restart the board, load it again and restart.\nCalibrate the accelerometers with the board on edge. The side with the USB socket is the rocket's back. Seen from there, level is with the socket at the top and the printed arrow pointing right. Skip the radio calibration.\nAfter the last restart, QGroundControl should show \"steady: ready\".",
+   "show": [
+    "flight_board"
+   ]
+  },
+  {
+   "title": "Set up the ESP32 and gamepad",
+   "note": "It has to be an original ESP32 (ESP32-WROOM-32). An S3 or C3 can't pair with a PS5 gamepad.\nUpload the stilt_gamepad sketch over USB, with STAGE at 1. Hold PS and Create until the gamepad's light flashes fast.\nThe Serial Monitor should say \"gamepad ok\".",
+   "show": [
+    "radio"
+   ]
+  },
+  {
+   "title": "Join the two boards",
+   "note": "Three thin wires, no solder. They go to the 4-pin plug marked RC, on the same side as the USB socket.\nGround to G, ESP32 pin 17 to RCin, and ESP32 pin 16 to Tx. Go by those names, not the wire colors.\nTape over the plug's 5 V wire: for now each board runs from its own USB cable.\nThe gamepad's light should change from dim purple to dim white.\nSwitch the gamepad off. QGroundControl should report a lost radio.",
+   "show": [
+    "flight_board",
+    "radio"
+   ]
+  },
+  {
+   "title": "Run both servos on the desk",
+   "note": "Set the servo regulator's jumper to 7.4 V. Join it to a battery lead with lever connectors, red to red.\nPlug the battery in through the smoke stopper, and measure 7.2 to 7.6 V at the regulator's output. Unplug it.\nConnect one servo at a time with jumper wires: red and brown to the regulator, and the signal wire to CH5 (upper) or CH6 (lower). Those are on the 5-pin plug marked PWM, on the flight controller's other side. Join the regulator's − to GND on that plug.\nThe 7.4 V must never touch either board, and don't use the plug there that's marked 12V.\nBattery in: the servo should center, then follow the right stick by a few degrees. The upper one follows left and right, the lower one forward and back.\nLet go of the stick, unplug the battery, and don't turn the shaft after that.",
+   "show": [
+    "servo_a",
+    "servo_b",
+    "servo_bec"
+   ]
+  },
+  {
+   "title": "Solder leads to the motor driver",
+   "note": "The stack's lower board has only bare pads, so the motor can't be tested without this. Don't use clips: they slip. Practice on scrap wire first.\nThick red and black go on the battery pads, with the capacitor that came with it. Its striped side goes to −.\nSix thinner leads go on the pads for motors 1 and 2, with bullet connectors on their ends. If the motor's wires are bare, give them the other halves, and don't shorten them.\nCheck with the multimeter that + and − aren't joined, and that no motor pad is joined to +, to − or to the pad beside it.\nThen cover every joint with heat-shrink.",
+   "show": [
+    "flight_board"
+   ]
+  },
+  {
+   "title": "Spin the motor without propellers",
+   "note": "Tape the motor's red ring down to something heavy, with both shafts clear. Wear safety glasses. Keep hair and sleeves away.\nJoin the two boards with the lead from the box. Its wires must run in the same order on both: a wrong order can put battery voltage on the processor.\nStand the flight controller on edge with its USB socket at the top, or it won't switch on.\nBattery in through the smoke stopper. If it trips right away or anything gets hot, unplug it and find the short.\nWait half a minute, then hold Options for a second: both shafts should turn slowly. Squeeze R2 a little, for 10 seconds at most. A hard squeeze can trip the smoke stopper too.\nPress Cross: they should stop at once. Then unplug the battery.",
+   "show": [
+    "motor"
+   ]
+  },
   {
    "title": "Put four nuts in the hub",
    "note": "Look for a six-sided pocket beside each slit, on the side that sticks out.\nReach in through the pointed openings, and hold each nut with a dab of super glue.",
@@ -297,7 +465,7 @@
   },
   {
    "title": "Glue on the feet",
-   "note": "Stand it on a flat table. Put a drop of super glue in each foot and push it on.\nTurn the foot until its whole sole touches the table.",
+   "note": "Stand it on a flat table. Put a drop of super glue in each foot and push it on.\nTurn the foot until its whole sole touches the table.\nGlue the two spare feet onto the two spare legs as well, so that they're ready after a crash.",
    "moves": [
     {
      "add": "feet[0]",
@@ -339,14 +507,6 @@
      ],
      "glue": true
     }
-   ]
-  },
-  {
-   "title": "Center both servos",
-   "note": "Run each servo on its own at 1500 µs, from the ESP32 and its 5 V pin.\nUnplug it there, and don't turn the shaft again.",
-   "show": [
-    "servo_a",
-    "servo_b"
    ]
   },
   {
@@ -555,15 +715,8 @@
    ]
   },
   {
-   "title": "Solder leads to the motor driver",
-   "note": "Do this on the bench, away from the plastic. The lower board of the stack is the motor driver.\nThick red and black go on its battery pads, with the capacitor that came with it. Match + and −.\nSix thinner leads go on the pads for motors 1 and 2, with connectors that match the motor's plugs on their ends.\nCover every joint with heat-shrink.",
-   "show": [
-    "flight_board"
-   ]
-  },
-  {
    "title": "Bolt on the flight controller",
-   "note": "It goes on the back of the plate, motor driver against the plate and battery pads at the top.\nFour M{flight_screws.d / 1 mm} × {flight_screws.long / 1 mm} screws come through from the front, one soft ring under each corner of the motor driver.\nKeep the stack's own rings between its two boards, and put an M{flight_screws.d / 1 mm} nut on each end.\nJust snug: the rings should still give a little. They keep the shaking away from the sensors.",
+   "note": "It goes on the back of the plate, motor driver against the plate and battery pads at the top. Turn the flight controller so that its USB socket is at the top and its arrow points right: a rod would block the cable on either side.\nFour M{flight_screws.d / 1 mm} × {flight_screws.long / 1 mm} screws come through from the front, one soft ring under each corner of the motor driver.\nPut the memory card in first. Keep the stack's own rings between its two boards, and put an M{flight_screws.d / 1 mm} nut on each end.\nJust snug: the rings should still give a little. They keep the shaking away from the sensors.",
    "moves": [
     {
      "on": "board",
@@ -628,7 +781,7 @@
   },
   {
    "title": "Wire the power and the link",
-   "note": "Red: plug to fuse, then fuse through the slot to the motor driver's +.\nBlack: plug through the slot to the motor driver's −.\nThe regulator's input joins those same two leads, after the fuse.\nFour thin wires link the ESP32 to the flight controller: 5 V, ground, and each one's TX to the other's RX. The 7.4 V must never reach either board.\nTie every wire down.",
+   "note": "Red: plug to fuse, then fuse through the slot to the motor driver's +.\nBlack: plug through the slot to the motor driver's −.\nThe regulator's input joins those same two leads, after the fuse.\nFour thin wires link the ESP32 to the flight controller's RC plug: 5 V, ground, pin 17 to RCin and pin 16 to Tx. The 7.4 V must never reach either board.\nThe flight controller now feeds the ESP32, so unplug that link before you plug a USB cable into the ESP32.\nTie every wire down.",
    "wires": [
     {
      "color": "red",
@@ -779,8 +932,6 @@
     },
     {
      "color": [
-      "red",
-      "black",
       "green",
       "white"
      ],
@@ -792,14 +943,14 @@
      "from": [
       [
        "flight_board",
-       "2.4 mm",
-       "15.9 mm",
+       "10.9 mm",
+       "-17 mm",
        "11 mm"
       ],
       [
        "flight_board",
-       "-2.4 mm",
-       "15.9 mm",
+       "9.9 mm",
+       "-17 mm",
        "11 mm"
       ]
      ],
@@ -807,31 +958,125 @@
       [
        "radio",
        "12.4 mm",
-       "-22.86 mm",
+       "-2.54 mm",
        "-8.5 mm"
       ],
       [
        "radio",
        "12.4 mm",
-       "-15.24 mm",
+       "-5.08 mm",
        "-8.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-9 mm",
+       "14 mm",
+       "280 mm"
+      ],
+      [
+       "7 mm",
+       "14 mm",
+       "280 mm"
+      ],
+      [
+       "15 mm",
+       "12.5 mm",
+       "290 mm"
+      ],
+      [
+       "15 mm",
+       "12.5 mm",
+       "322 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "red"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "solder"
+     ],
+     "from": [
+      [
+       "flight_board",
+       "8.9 mm",
+       "-17 mm",
+       "11 mm"
+      ]
+     ],
+     "to": [
+      [
+       "radio",
+       "-12.4 mm",
+       "-22.86 mm",
+       "-8.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-10 mm",
+       "14 mm",
+       "281 mm"
+      ],
+      [
+       "-15 mm",
+       "12.5 mm",
+       "290 mm"
+      ],
+      [
+       "-15 mm",
+       "12.5 mm",
+       "322 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "black"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "solder"
+     ],
+     "from": [
+      [
+       "flight_board",
+       "7.9 mm",
+       "-17 mm",
+       "11 mm"
+      ]
+     ],
+     "to": [
+      [
+       "radio",
+       "-12.4 mm",
+       "-10.16 mm",
+       "-8.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-10 mm",
+       "14 mm",
+       "281 mm"
+      ],
+      [
+       "-15 mm",
+       "12.5 mm",
+       "290 mm"
+      ],
+      [
+       "-15 mm",
+       "12.5 mm",
+       "322 mm"
       ]
      ]
     }
-   ]
-  },
-  {
-   "title": "Load the flight software",
-   "note": "Hold the flight controller's boot button while you plug in USB, and flash ArduCopter for NxtPX4v2, version 4.6 or later.\nFrame: CoaxCopter (FRAME_CLASS 9).\nOutputs 1 and 2 are Motor 5 and Motor 6. Outputs 5 and 6 are Motor 1 (upper servo) and Motor 2 (lower servo).\nSet MOT_PWM_TYPE to DShot300: this motor driver doesn't take plain PWM.\nSet the current sensor to its manual's scale, then MOT_BAT_CURR_MAX to 35 A, which is meant to stay under the fuse.\nSet AHRS_ORIENTATION so the horizon reads level with the plate upright.\nFlight mode: Stabilize for every test here, so the throttle sets the power directly.\nLow battery: Land at 10.8 V. Lost gamepad: Land (FS_THR_ENABLE 3).",
-   "show": [
-    "flight_board"
-   ]
-  },
-  {
-   "title": "Load the ESP32 sketch",
-   "note": "It reads the gamepad over Bluetooth and sends it on as CRSF. It still has to be written.\nPut the power on the R2 trigger, which springs back to zero. A stick springs back to its middle, which can be enough power to hover.\nGive one button Motor Emergency Stop (option 31) and another arm/disarm (option 153).\nCheck each one in QGroundControl. Then switch the gamepad off: the flight controller should report a lost link.",
-   "show": [
-    "radio"
    ]
   },
   {
@@ -868,7 +1113,7 @@
   },
   {
    "title": "Connect the motor and servos",
-   "note": "Join the motor's plugs inside the hub, through its openings. The motor's lower half goes to motor 1 and its upper half to motor 2.\nEach servo has three wires. Red and brown go to the regulator's output. The signal wire goes to the flight controller: upper servo to output 5, lower servo to output 6.\nLeave slack for the motor to tilt, and tie every wire well clear of the propellers.",
+   "note": "Join the motor's plugs inside the hub, through its openings. The motor's lower half goes to motor 1 and its upper half to motor 2.\nEach servo has three wires. Red and brown go to the regulator's output. The signal wire goes to the flight controller's PWM plug: upper servo to CH5, lower servo to CH6.\nLeave slack for the motor to tilt, and tie every wire well clear of the propellers.",
    "wires": [
     {
      "color": [
@@ -930,9 +1175,19 @@
        "216 mm"
       ],
       [
-       "-6 mm",
+       "-9 mm",
        "13 mm",
        "262 mm"
+      ],
+      [
+       "-15 mm",
+       "8.5 mm",
+       "278 mm"
+      ],
+      [
+       "-16.5 mm",
+       "7.5 mm",
+       "293 mm"
       ]
      ]
     },
@@ -996,9 +1251,19 @@
        "216 mm"
       ],
       [
-       "2 mm",
+       "6 mm",
        "13 mm",
        "262 mm"
+      ],
+      [
+       "15 mm",
+       "8.5 mm",
+       "278 mm"
+      ],
+      [
+       "16.5 mm",
+       "7.5 mm",
+       "293 mm"
       ]
      ]
     },
@@ -1125,9 +1390,9 @@
      "to": [
       [
        "flight_board",
-       "2 mm",
-       "-15.5 mm",
-       "11 mm"
+       "9.4 mm",
+       "-17 mm",
+       "6.5 mm"
       ]
      ],
      "via": [
@@ -1155,6 +1420,11 @@
        "-19.5 mm",
        "11 mm",
        "219 mm"
+      ],
+      [
+       "-12 mm",
+       "11 mm",
+       "264 mm"
       ]
      ]
     },
@@ -1178,9 +1448,9 @@
      "to": [
       [
        "flight_board",
-       "-2 mm",
-       "-15.5 mm",
-       "11 mm"
+       "8.5 mm",
+       "-17 mm",
+       "6.5 mm"
       ]
      ]
     }
@@ -1310,7 +1580,7 @@
   },
   {
    "title": "Check every direction",
-   "note": "Still no propellers. Put a tape flag on each shaft.\nSeen from above, output 1 should turn the motor's lower half counterclockwise, and output 2 the thin shaft clockwise. If one runs backward, swap any two of its three wires.\nTake the flags off. Arm it and hold it firmly, because the servos only follow the sticks until it's armed.\nLean the rocket by hand: the motor's lower end should swing away from the lean. If not, reverse that servo in the software.\nLimit both servos to 13° each way, just short of the printed stops.",
+   "note": "Still no propellers. Switched off, the servos follow the right stick, and the motor's lower end should swing the same way as the stick.\nA full stick tilts each servo as far as it ever will. Widen SERVO5 and SERVO6 MIN and MAX a little at a time until that's 13°, just short of the printed stops.\nHold Options for a second, and lean the rocket by hand: the lower end should now swing the other way. If both tests are wrong, reverse that servo. If only one is, the board's direction setting is wrong.\nPut a tape flag on each shaft. Seen from above, output 1 should turn the motor's lower half counterclockwise, and output 2 the thin shaft clockwise. If one runs backward, swap any two of its three plugs.\nIt switches itself off after about 10 seconds without power.",
    "show": [
     "motor",
     "fork",
@@ -1319,14 +1589,23 @@
   },
   {
    "title": "Try every way to stop it",
-   "note": "Still no propellers. Arm it, squeeze R2 a little, and try each of these:\nThe stop button should stop both shafts at once.\nLetting go of R2 should drop them to a slow idle, then stop them within about 15 seconds.\nSwitching the gamepad off should slow them, then stop them.\nIf one of these doesn't work, don't fit the propellers yet.",
+   "note": "Still no propellers. Arm it, squeeze R2, and try each of these:\nCross should stop both shafts at once. Circle should stop them in about 2 seconds.\nLetting go of R2 should drop them to a slow idle, then stop them after about 10 seconds.\nSwitching the gamepad off should slow them within a second, and stop them after about 6.\nIf one of these doesn't work, don't fit the propellers yet.",
    "show": [
     "motor"
    ]
   },
   {
+   "title": "Try the steady script by hand",
+   "note": "Still no propellers. This script feels a push and leans against it.\nUnplug the ESP32's link to the flight controller. Set STAGE to 2 in the sketch, upload it again, and put the link back.\nLeave the rocket switched off. Hold Triangle down and shove the whole rocket to one side, quickly, keeping it upright.\nThe motor's lower end should swing against the shove, then come back within a few seconds. Try all four sides.\nIf it swings with the shove, don't fly: the board's direction setting is wrong.\nThen set STAGE back to 1 and upload it once more, for the first run.",
+   "show": [
+    "motor",
+    "fork",
+    "block"
+   ]
+  },
+  {
    "title": "Fit the propellers",
-   "note": "Battery unplugged, fuse out. From now on, take the fuse out before any work on the rocket.\nFit them as the motor's leaflet shows, but with the lettering facing up, toward the motor. They push from below.\nThe one that pushes air down when it turns counterclockwise, seen from above, goes nearest the motor.\nTurn both by hand and check that they clear each other, the wires and the legs.",
+   "note": "Battery unplugged, fuse out. From now on, take the fuse out before any work on the rocket.\nFit them as in your photo, with the lettering facing up, toward the motor. They push from below.\nThe one that pushes air down when it turns counterclockwise, seen from above, goes nearest the motor.\nTurn both by hand and check that they clear each other, the wires and the legs.",
    "moves": [
     {
      "on": "hub",
@@ -1356,7 +1635,7 @@
   },
   {
    "title": "Glue the nose halves",
-   "note": "Sand the spigot lightly and try the tip on dry. It should go down until no gap shows.\nPut a thin ring of super glue near the top of the spigot, push the tip on straight, and hold it for a minute.",
+   "note": "Sand the spigot lightly and try the tip on dry. It should go down until no gap shows.\nPut a thin ring of super glue near the top of the spigot, push the tip on straight, and hold it for a minute.\nGlue the spare pair the same way.",
    "moves": [
     {
      "on": "nose",
@@ -1474,8 +1753,8 @@
    ]
   },
   {
-   "title": "First run: held down",
-   "note": "Stand it on the floor. Put the steel rod through the collar's holes and clamp both ends to something heavy.\nTie the cord's loose end to something overhead, so none of it can hang down to the propellers.\nPut the fuse in. Plug in the battery last, from the front, and step back at least 5 m. Everyone wears safety glasses.\nBring the power up slowly, for 30 seconds at most. Stop if it shakes or whines."
+   "title": "First run: feet tied down",
+   "note": "STAGE has to be 1 in the sketch for this.\nTie each foot to a heavy board or table with zip ties, so that it can't slide or lift. Nothing loose within 2 m: the lower propeller is {prop_lower.zmin as length} up.\nTie the cord's loose end up, so that none of it can hang down to the propellers.\nFuse in, battery last, from the front. Step back at least 5 m. Everyone wears safety glasses.\nBlue light means manual. As the sketch comes, a full squeeze of R2 is meant to push with about three quarters of the rocket's weight, too little to lift it.\nSqueeze slowly, for 10 to 20 seconds at a time. Press Cross if it shakes, whines or smells."
   },
   {
    "title": "Stop it and look it over",
@@ -1486,12 +1765,52 @@
    ]
   },
   {
-   "title": "Second: rock it on the rod",
-   "note": "Tie the ends of the steel rod down on two stands, high enough that the feet hang free. Use the upper holes.\nBefore you plug in, check that it hangs upright by itself. If it tips over, tape a coin to each foot.\nTie the cord up overhead. Then stand 5 m back with glasses on, and keep the power below half.\nLean it a little with the stick and let go. It should come back upright. If it swings more each time, press the stop button.\nUnplug it, put the rod through the other way and test again."
+   "title": "Tape on the foam boots and cap",
+   "note": "They're meant to soften a drop of a few feet, which would otherwise end on the motor's tip.\nStick a block flat under each foot with double-sided tape, the foot in its middle. Then wrap masking tape over the foot and right round the block. Tape doesn't stick well to this foam, so that loop is what holds it.\nThread the cord up through the cap, and push the cap down onto the nose tip. Run two strips of tape from the nose, over the cap beside the cord, and down to the nose again.\nSwap any that stay squashed.",
+   "moves": [
+    {
+     "add": "boots[0]",
+     "on": "feet[0]",
+     "from": "-z"
+    },
+    {
+     "add": "boots[1]",
+     "on": "feet[1]",
+     "from": "-z"
+    },
+    {
+     "add": "boots[2]",
+     "on": "feet[2]",
+     "from": "-z"
+    },
+    {
+     "add": "boots[3]",
+     "on": "feet[3]",
+     "from": "-z"
+    },
+    {
+     "add": "nose_cap",
+     "on": "nose_tip",
+     "from": "+z"
+    }
+   ]
   },
   {
-   "title": "Third: hang it from the cord",
-   "note": "Hang it from something overhead that holds 20 kg, feet about 200 mm off the ground.\nPut a short loop of bungee in the line. Without it, the jerk of a catch can crack the deck.\nStand 5 m back with glasses on. Lift off by less than 250 mm, hover and cut the power. The cord should catch it.\nFly without the cord only after many boring flights in a row. It weighs over 250 g, so check the drone rules before you fly outdoors."
+   "title": "Weigh the feet",
+   "note": "Do this with the foam on. Battery in, tube on, nothing plugged in.\nLay a thin board across a kitchen scale and zero it. Stand two neighboring feet on the board, and the other two on something just as high.\nWeigh all four sides like that. Each side and the one opposite should agree within 10 g. If not, tape a coin or two to the lighter feet.\nOut of balance, the rocket slides sideways on its own.",
+   "show": [
+    "feet",
+    "legs",
+    "boots"
+   ]
+  },
+  {
+   "title": "Get ready to fly on the cord",
+   "note": "Wait for calm air. Never fly in more than a light breeze, about 3 m/s (7 mph), when leaves just rustle. In 5 m/s it blew away in the simulator.\nUnplug the ESP32's link, set STAGE to 2 in the sketch, upload it again, and put the link back.\nUse a flat, hard, clean floor. Nothing loose within 2 m, nobody within 5 m, and glasses on.\nRun the cord straight up, with a short loop of bungee in it, to something that holds 20 kg at least 1.5 m above the nose. Leave about 60 mm of slack. It's meant to stop a fall onto its side."
+  },
+  {
+   "title": "Fly it by hand, on the cord",
+   "note": "Fuse in, battery last. Stand 5 m behind it, on the flight controller's side, so that its left is your left.\nPress Triangle, then hold Options for a second. The light turns orange. Nudge the left stick up: it should rise to about 0.5 m and hold its height.\nKeep it below 0.8 m. Any higher, the slack cord could reach the propellers.\nIt can't hold its place by itself. Push the right stick gently toward where it should go, in small pushes. If you have to keep pushing one way, it slowly takes that over.\nCircle lands it. Keep steering until the feet touch, then press Cross.\nIf it leans hard or gets away from you, press Cross at once. From this height the boots are meant to take the drop.\nTake the cord off only after many dull flights in a row. It weighs over 250 g, so check the drone rules before you fly outdoors."
   },
   {
    "title": "After every run",
@@ -1499,6 +1818,134 @@
    "show": [
     "battery",
     "fuse"
+   ]
+  },
+  {
+   "title": "After a crash",
+   "note": "Press Cross, and wait until both propellers have stopped. Unplug the battery first, take the body tube off and look at it. If it's dented, puffy or warm, put it outside on concrete and don't use it again.\nTurn both shafts by hand: they should run true and quiet. Look along every blade edge. Never fly or glue a cracked one.\nFlex each leg. Look for white lines or cracks in the hub around the legs, in the fork and in the deck. Wiggle the motor: nothing should rattle.\nSwap whatever is cracked.\nThen repeat \"Check every direction\" without propellers, before the next run.",
+   "show": [
+    "battery",
+    "motor",
+    "hub",
+    "legs"
+   ]
+  },
+  {
+   "title": "Swap what broke",
+   "note": "Battery unplugged, fuse out. Wear gloves: a broken carbon tube has sharp splinters.\nLeg: loosen the one screw at that corner, pull the leg out, and push in a spare until it stops. Turn it until its foot sits flat, then tighten. That screw also grips a body rod, so do one corner at a time.\nNose with its tip: two screws. Body tube: two screws. Boots and cap: peel off the tape.\nFor anything deeper inside, go through these steps backward.\nMake a new spare right away.",
+   "show": [
+    "legs",
+    "feet",
+    "hub_screws",
+    "nose",
+    "body_tube"
+   ]
+  },
+  {
+   "title": "Later: clip on the downward sensor",
+   "note": "This is an add-on. Flying by hand doesn't need it. Keep the propellers off for this step and the next.\nMeasure the sensor ({sensor.w as length} × {sensor.long as length} here, with its screws {sensor.hole_w as length} and {sensor.hole_long as length} apart). If yours is different, change its size in the model. Then print its clip.\nFix the sensor to its clip with two of its own corner screws, or with two zip ties round its ends, clear of the lenses.\nIt goes on the back left leg, as you stand behind the rocket. Wrap a layer of tape round the leg {(main.foot_r - main.sensor_r) / sin(main.lean) - 36.9 mm as length} above the foot, so that the clip can't creep, and tie it on with two zip ties.\nThe lenses look straight down, and the sensor's arrow points to the front.\nIts four wires run up the leg to the plug marked TEL1, beside the RC one: 5 V, ground, its TX to Rx and its RX to Tx. Tape them along the top of the leg, and down right beside the clip, so that it can't swing into the propellers if it comes loose. Snip the ties' ends.",
+   "moves": [
+    {
+     "add": "sensor_clip",
+     "on": "legs[0]",
+     "from": [
+      -0.4438,
+      -0.4438,
+      -0.7785
+     ]
+    },
+    {
+     "add": "sensor",
+     "on": "sensor_clip",
+     "from": "-z"
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "black",
+      "red",
+      "white",
+      "green"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      [
+       "sensor",
+       "-1.8 mm",
+       "15.6 mm",
+       "-1 mm"
+      ],
+      [
+       "sensor",
+       "1.8 mm",
+       "15.6 mm",
+       "-1 mm"
+      ]
+     ],
+     "to": [
+      [
+       "flight_board",
+       "-0.5 mm",
+       "-17 mm",
+       "11 mm"
+      ],
+      [
+       "flight_board",
+       "2.5 mm",
+       "-17 mm",
+       "11 mm"
+      ]
+     ],
+     "via": [
+      [
+       "116 mm",
+       "139 mm",
+       "131 mm"
+      ],
+      [
+       "104 mm",
+       "104 mm",
+       "168 mm"
+      ],
+      [
+       "72.6 mm",
+       "72.6 mm",
+       "197 mm"
+      ],
+      [
+       "52 mm",
+       "56 mm",
+       "233 mm"
+      ],
+      [
+       "26 mm",
+       "30 mm",
+       "270 mm"
+      ],
+      [
+       "15 mm",
+       "22 mm",
+       "284 mm"
+      ],
+      [
+       "6 mm",
+       "15 mm",
+       "280 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Later: check the sensor by hand",
+   "note": "Still no propellers. If the sensor's protocol can be set, choose Mav_APM.\nLoad the settings file 2-sensor, restart the board, load it again and restart. Set RNGFND1_GNDCLR to the height of its lenses above the floor in meters, boots included: about {(sensor.zmin - boots.zmin) / 1000 mm:2}.\nIn the sketch, set STAGE to 3 and upload it again.\nIn QGroundControl, open Analyze Tools, then MAVLink Inspector. The distance should grow as you lift the rocket. If it stays blank on USB, use the battery and don't arm it.\nCarry the rocket forward over a patterned floor: under OPTICAL_FLOW, flow_comp_m_y should go above 0. Carry it to its right: flow_comp_m_x should go below 0.\nIf both go the wrong way, set FLOW_ORIENT_YAW to 18000. If they've swapped places, try 9000, then -9000. A sensor that's turned wrong would drive the rocket away.\nWeigh the feet again, and start over on the cord. With a green light it's meant to hold its place by itself.",
+   "show": [
+    "sensor"
    ]
   }
  ],

@@ -1,0 +1,15 @@
+partdown 3
+part "Foam boot" {
+  material "Polyethylene foam" (density: 32 kg/m3)
+  color "#e9ebe6"
+  made by cut
+  param wide: length = 40 mm in 30..60 mm "Width"
+  param tall: length = 50 mm in 25..70 mm "Height"
+  param foot_in: length = 3 mm "Middle of the foot's sole, in from the leg's own line"
+
+  // why: this is what softens a drop. The foam is meant to be flat before the motor's tip can reach the floor.
+  // A plain block cut by hand. It sits in the middle of the foot's sole.
+  sketch block_plan on xy { block = rect(wide, wide) }
+  block = extrude(block_plan, tall, down: true)
+  frame top = place(origin: [foot_in, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -3,6 +3,7 @@ assembly "Electric hopper rocket" {
   param foot_r: length = 340 mm in 325..350 mm "Feet from the center"
   param hub_z: length = 218 mm in 212..235 mm "Hub above the ground"
   param tube_long: length = 126 mm in 60..170 mm "Body tube under the nose"
+  param sensor_r: length = 180 mm in 178..186 mm "Downward sensor from the center"
 
   // The legs' lean and length, and the body rods' length, follow from where the feet stand and what is stacked on the hub.
   let lean = atan2(foot_r - 36 mm, hub_z + 27 mm)
@@ -20,6 +21,18 @@ assembly "Electric hopper rocket" {
   joint leg_fix = fixed(hub.leg_seats, legs.foot, same_way: true)
   use feet = part("foot.part", lean: lean, copies: 4)
   joint foot_fix = fixed(legs.tip, feet.seat)
+  // why: in a drop of a few feet the legs alone bend so far that the motor's tip reaches the floor. The foam boots are meant to stop that.
+  // They only tape on, so that they can be swapped after a crash. The ground is at the feet's soles without them, and at the boots' with them.
+  use boots = part("boot.part", copies: 4)
+  joint boot_fix = fixed(feet.print_bed, boots.top)
+  // why: with nothing watching the floor, it would slide off sideways as soon as it hovers.
+  // The sensor hangs under a back leg with nothing in its view. Its clip ties on, so it can come last.
+  // why: this far out, the propellers stay as far from it as from the leg, even with the motor tilted fully that way.
+  use sensor_clip = part("sensor_clip.part", lean: lean)
+  frame sensor_place = place(origin: [sqrt(0.5) * sensor_r, sqrt(0.5) * sensor_r, (foot_r - sensor_r) / tan(lean) - sensor_clip.leg_up], z: [0, 0, 1], x: [1, 0, 0])
+  joint sensor_clip_fix = fixed(sensor_place, sensor_clip.seat, same_way: true)
+  use sensor = part("sensor.part")
+  joint sensor_fix = fixed(sensor_clip.seat, sensor.back, same_way: true)
   use rods = part("rod.part", long: rods_long, copies: 4)
   joint rod_fix = fixed(hub.rod_seats, rods.foot, same_way: true)
   // One screw at each corner grips a leg and a body rod together.
@@ -99,6 +112,8 @@ assembly "Electric hopper rocket" {
   joint nose_fix = fixed(body_tube.nose_seat, nose.seat, same_way: true)
   use nose_tip = part("nose_tip.part")
   joint nose_tip_fix = fixed(nose.seat, nose_tip.seat, same_way: true)
+  use nose_cap = part("nose_cap.part")
+  joint nose_cap_fix = fixed(nose_tip.seat, nose_cap.on_nose, same_way: true)
   use board_screws = part("screw.part", long: 16 mm, copies: 2)
   joint board_screw_fix = fixed(collar.screw_heads, board_screws.under_head, same_way: true)
   use board_nuts = part("plain_nut.part", copies: 2)
