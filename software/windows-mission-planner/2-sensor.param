@@ -1,0 +1,17 @@
+# STILT rocket: load this only once the downward sensor is wired (MicoAir MTF-01 or MTF-01P on the plug marked TEL1).
+# If the sensor lets you choose its protocol, set it to Mav_APM first.
+# Load this file, restart the board, load it again, restart.
+SERIAL1_PROTOCOL,1
+SERIAL1_BAUD,115
+MAV2_OPTIONS,2
+FLOW_TYPE,5
+RNGFND1_TYPE,10
+RNGFND1_ORIENT,25
+RNGFND1_MIN,0.05
+RNGFND1_MAX,3
+# Height of the sensor above the floor while the rocket stands on its foam boots, in meters. Measure yours.
+RNGFND1_GNDCLR,0.14
+EK3_SRC1_VELXY,5
+EK3_SRC1_POSZ,2
+EK3_RNG_USE_HGT,70
+SURFTRAK_MODE,0

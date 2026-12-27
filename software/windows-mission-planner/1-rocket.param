@@ -1,0 +1,129 @@
+# STILT rocket, ArduCopter 4.7.3 on the NxtPX4v2. Load this file, restart the board, load it again, restart.
+# Tested only in a simulator, with estimated weights. Lines starting with # are notes.
+
+# --- What it is: two propellers on one axis, tilted by two servos ---
+FRAME_CLASS,9
+FRAME_TYPE,0
+SERVO1_FUNCTION,37
+SERVO2_FUNCTION,38
+SERVO3_FUNCTION,0
+SERVO4_FUNCTION,0
+SERVO5_FUNCTION,33
+SERVO6_FUNCTION,34
+SERVO7_FUNCTION,35
+SERVO8_FUNCTION,36
+
+# --- The board stands on edge, its USB side facing the rocket's back ---
+# 18: seen from the back, the USB socket is at the top and the printed arrow points right.
+AHRS_ORIENTATION,18
+COMPASS_ENABLE,0
+GPS1_TYPE,0
+EK3_SRC1_POSXY,0
+EK3_SRC1_VELXY,0
+EK3_SRC1_VELZ,0
+EK3_SRC1_POSZ,1
+EK3_SRC1_YAW,0
+
+# --- Motor driver: DShot300, Bluejay ---
+MOT_PWM_TYPE,5
+SERVO_DSHOT_ESC,2
+MOT_SPIN_ARM,0.1
+MOT_SPIN_MIN,0.15
+MOT_SPOOL_TIME,1
+MOT_THST_EXPO,0.65
+MOT_THST_HOVER,0.6
+MOT_BAT_VOLT_MAX,12.6
+MOT_BAT_VOLT_MIN,9.9
+# Set to 35 only after the current reading has been checked.
+MOT_BAT_CURR_MAX,0
+
+# --- Servos. This is a small, careful range: widen it until each tilts 13 degrees each way ---
+SERVO_RATE,300
+SERVO5_MIN,1430
+SERVO5_TRIM,1500
+SERVO5_MAX,1570
+SERVO6_MIN,1430
+SERVO6_TRIM,1500
+SERVO6_MAX,1570
+
+# --- Balance tuning, worked out in the simulator for a 13 degree tilt ---
+INS_GYRO_FILTER,10
+ATC_ANG_RLL_P,3
+ATC_ANG_PIT_P,3
+ATC_RAT_RLL_P,0.5
+ATC_RAT_RLL_I,0.35
+ATC_RAT_RLL_D,0
+ATC_RAT_RLL_IMAX,0.25
+ATC_RAT_PIT_P,0.5
+ATC_RAT_PIT_I,0.35
+ATC_RAT_PIT_D,0
+ATC_RAT_PIT_IMAX,0.25
+ATC_ACC_R_MAX,250
+ATC_ACC_P_MAX,250
+ATC_ACC_Y_MAX,180
+ATC_RATE_R_MAX,90
+ATC_RATE_P_MAX,90
+ATC_RATE_Y_MAX,90
+
+# --- Gentle limits ---
+ATC_ANGLE_MAX,15
+PILOT_SPD_UP,0.5
+PILOT_SPD_DN,0.4
+PILOT_ACC_Z,1
+PILOT_TKO_ALT_M,0.3
+LAND_SPD_MS,0.4
+LOIT_SPEED_MS,1
+LOIT_ACC_MAX_M,1
+LOIT_BRK_ACC_M,0.5
+LOIT_BRK_DELAY,0.3
+# A ceiling of about 1 m (3 ft), however long you hold the stick up. The foam boots are meant for a drop from there.
+FENCE_ENABLE,1
+FENCE_TYPE,1
+FENCE_ALT_MAX,1.3
+FENCE_MARGIN,0.4
+FENCE_ACTION,2
+
+# --- Gamepad link: ESP32 on the RC plug (SERIAL6) ---
+SERIAL6_PROTOCOL,23
+RC_PROTOCOLS,512
+RC_OPTIONS,4096
+RSSI_TYPE,3
+FLTMODE_CH,5
+FLTMODE1,0
+FLTMODE2,0
+FLTMODE3,2
+FLTMODE4,5
+FLTMODE5,9
+FLTMODE6,9
+RC6_OPTION,153
+RC7_OPTION,31
+ARMING_RUDDER,0
+
+# --- The "steady" script on the memory card, for flying by hand without the downward sensor ---
+SCR_ENABLE,1
+RC_OVERRIDE_TIME,0.3
+RC1_DZ,0
+RC2_DZ,0
+# Trust the motion sensors longer when nothing else tells the board where it is.
+EK3_NOAID_M_NSE,50
+EK3_ABIAS_P_NSE,0.0001
+
+# --- What it does by itself: land if the gamepad drops out or the battery runs low ---
+FS_THR_ENABLE,3
+FS_THR_VALUE,975
+FS_GCS_ENABLE,0
+FS_EKF_ACTION,1
+# The check that lands it when the downward sensor quits stays off until the board has a map position.
+# Any place that is not 0,0 will do; it isn't used for anything else here.
+AHRS_OPTIONS,16
+AHRS_ORIGIN_LAT,40
+AHRS_ORIGIN_LON,-100
+AHRS_ORIGIN_ALT,30
+BATT_MONITOR,4
+BATT_CAPACITY,2200
+BATT_ARM_VOLT,11.8
+BATT_LOW_VOLT,10.8
+BATT_LOW_TIMER,5
+BATT_FS_LOW_ACT,1
+BATT_CRT_VOLT,10.4
+BATT_FS_CRT_ACT,1
