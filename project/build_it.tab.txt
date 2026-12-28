@@ -1150,7 +1150,7 @@
   },
   {
    "title": "Connect the motor and servos",
-   "note": "Join the motor's plugs behind the hub, on the outside. Seen from the back, the three cables from pads 4 are on the right. They take the wires from between the motor's red posts. The three from pads 3 are on the left, for the other three wires.\nOne zip tie round the hub's back ear, just above the plugs, holds all six cables. Then push the motor by hand as far as it goes each way. No wire may get tight, and none may come near the propellers.\nThe servos' plugs and the regulator's are all sockets. So cut them off, solder red and brown to the regulator's output, and put heat-shrink on each joint.\nThe signal wires go to a 5-pin lead in the PWM plug: upper servo to CH7, lower servo to CH8. Tape off its other three wires.",
+   "note": "Join the motor's plugs behind the hub, on the outside. Seen from the back, the three cables from pads 4 are on the right. They take the wires from between the motor's red posts. The three from pads 3 are on the left, for the other three wires.\nOne zip tie round the hub's back ear, just above the plugs, holds all six cables. It has to be about 15 cm (6 in) long, or two short ones joined. Then push the motor by hand as far as it goes each way. No wire may get tight, and none may come near the propellers.\nThe servos' plugs and the regulator's are all sockets. So cut them off, solder red and brown to the regulator's output, and put heat-shrink on each joint.\nThe signal wires go to a 5-pin lead in the PWM plug: upper servo to CH7, lower servo to CH8. Tape off its other three wires.",
    "wires": [
     {
      "color": "red",
