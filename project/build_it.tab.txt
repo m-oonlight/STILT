@@ -2,7 +2,7 @@
  "title": "Build it",
  "about": "What to buy, print, cut and assemble",
  "show": "build",
- "format": "4.159",
+ "format": "4.160",
  "migratedFrom": "qd64h2=1q4mjxj",
  "buy": [
   {
@@ -760,7 +760,7 @@
   },
   {
    "title": "Tie on the power parts",
-   "note": "First put the servo regulator's jumper on 7.4 V. Check it with the multimeter before a servo touches it.\nSolder one half of the XT60 to its leads. Use the half that fits your battery.\nThe regulator covers the four small screw heads. The fuse goes above it and the plug on top, with zip ties through the slots. Put a piece of double-sided foam tape under each: none of them is quite flat, and it keeps them from sliding under the ties. Leave the 40 A fuse out for now.",
+   "note": "First put the servo regulator's jumper on 7.4 V. Check it with the multimeter before a servo touches it.\nSolder one half of the XT60 to its leads. Use the half that fits your battery.\nThe fuse holder comes with its red wire in a loop. Cut that in the middle, so that each end has its own lead.\nThe regulator covers the four small screw heads. The fuse holder goes above it and the plug on top, with zip ties through the slots. Put a piece of double-sided foam tape under each: none of them is quite flat, and it keeps them from sliding under the ties.\nThe fuse holder's cap points forward. Its ties go over the round ends, not over the cap, so that you can open it and pull the fuse. The cap's strap is soft: the tie can sit beside its root or right on it. Leave the 40 A fuse out for now.",
    "moves": [
     {
      "on": "board",
@@ -785,14 +785,14 @@
   },
   {
    "title": "Wire the power and the link",
-   "note": "Red: plug to fuse, then fuse through the slot to the motor driver's +.\nBlack: plug through the slot to the motor driver's −.\nThe regulator's input joins those same two leads, after the fuse.\nFour thin wires link the ESP32 to the flight controller's RC plug: VIN to 5V, GND to G, TX2 to RCin and RX2 to Tx. The 7.4 V must never reach either board.\nTo change the ESP32's sketch later, unplug that link and cut its two zip ties first.\nTie every wire down.",
+   "note": "Red: the fuse holder's own two leads, cut to length. One goes to the plug, the other through the slot to the motor driver's +. They're stiff, so tie them down close to where they're soldered.\nBlack: plug through the slot to the motor driver's −.\nThe regulator's input joins those same two leads, after the fuse.\nFour thin wires link the ESP32 to the flight controller's RC plug: VIN to 5V, GND to G, TX2 to RCin and RX2 to Tx. The 7.4 V must never reach either board.\nTo change the ESP32's sketch later, unplug that link and cut its two zip ties first.\nTie every wire down.",
    "wires": [
     {
      "color": "red",
-     "d": "3 mm",
+     "d": "4 mm",
      "ends": [
       "solder",
-      "solder"
+      "attached"
      ],
      "from": [
       [
@@ -805,25 +805,25 @@
      "to": [
       [
        "fuse",
-       "4.4 mm",
-       "22 mm",
-       "5.5 mm"
+       "0 mm",
+       "{fuse.long / 2 + 4 mm}",
+       "4.8 mm"
       ]
      ]
     },
     {
      "color": "red",
-     "d": "3 mm",
+     "d": "4 mm",
      "ends": [
-      "solder",
+      "attached",
       "solder"
      ],
      "from": [
       [
        "fuse",
-       "-4.4 mm",
-       "22 mm",
-       "5.5 mm"
+       "0 mm",
+       "{-fuse.long / 2 - 4 mm}",
+       "4.8 mm"
       ]
      ],
      "to": [
@@ -837,7 +837,7 @@
      "via": [
       [
        "board",
-       "-3.2 mm",
+       "-4.2 mm",
        "38.4 mm",
        "1.5 mm"
       ],
@@ -875,7 +875,7 @@
      "via": [
       [
        "board",
-       "3.2 mm",
+       "0.6 mm",
        "38.4 mm",
        "1.5 mm"
       ],
@@ -928,7 +928,7 @@
      "via": [
       [
        "board",
-       "6.5 mm",
+       "5 mm",
        "38.4 mm",
        "1.5 mm"
       ]

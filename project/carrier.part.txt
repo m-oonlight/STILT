@@ -20,6 +20,7 @@ part "Electronics plate" {
   param radio_rise: length = 4.5 mm in 4..8 mm "ESP32 clear of the plate"
   param plug_y: length = 83.5 mm in 83..86 mm "Battery plug height"
   param fuse_y: length = 59.4 mm in 59..60 mm "Fuse height"
+  param fuse_x: length = 18.7 mm in 18.7..20 mm "Fuse ties from the middle"
   param bec_y: length = 23 mm in 22..24 mm "Servo regulator height"
 
   let r_end = radio_long / 2
@@ -29,12 +30,14 @@ part "Electronics plate" {
   sketch plate_plan on xy {
     plate = rect(w, h, center: [0, h / 2], corner: 2 mm)
     corners = repeat(circle(d: 3.3 mm), at: [[-corner_x, corner_y], [corner_x, corner_y], [-corner_x, h - corner_y], [corner_x, h - corner_y]])
-    // Slots for the zip ties: battery plug, fuse, servo regulator, and one tie over each end of the ESP32.
-    power_ties = repeat(rect(3.4 mm, 1.8 mm, corner: 0.6 mm), at: [[-9.3 mm, plug_y - 9.4 mm], [-9.3 mm, plug_y + 9.4 mm], [-5.5 mm, fuse_y - 10 mm], [5.5 mm, fuse_y - 10 mm], [-5.5 mm, fuse_y + 10 mm], [5.5 mm, fuse_y + 10 mm], [-19.5 mm, bec_y - 12.4 mm], [19.5 mm, bec_y - 12.4 mm], [-19.5 mm, bec_y + 12.4 mm], [19.5 mm, bec_y + 12.4 mm]])
+    // Slots for the zip ties: battery plug, servo regulator, the fuse holder's two collars, and one tie over each end of the ESP32.
+    power_ties = repeat(rect(3.4 mm, 1.8 mm, corner: 0.6 mm), at: [[-9.3 mm, plug_y - 9.4 mm], [-9.3 mm, plug_y + 9.4 mm], [-19.5 mm, bec_y - 12.4 mm], [19.5 mm, bec_y - 12.4 mm], [-19.5 mm, bec_y + 12.4 mm], [19.5 mm, bec_y + 12.4 mm]])
+    // why: these ties go over the holder's round ends and not over its cap, so that the cap opens and the fuse comes out without cutting them. The slots are wide, so that a tie can sit beside the root of the cap's strap, and holders from about 38 to 45 mm long fit.
+    fuse_ties = repeat(rect(5.2 mm, 1.8 mm, corner: 0.6 mm), at: [[-fuse_x, fuse_y - 7 mm], [fuse_x, fuse_y - 7 mm], [-fuse_x, fuse_y + 7 mm], [fuse_x, fuse_y + 7 mm]])
     radio_ties = repeat(rect(1.8 mm, 3.4 mm, corner: 0.6 mm), at: [[-tie_x, radio_y - r_end + 2 mm], [tie_x, radio_y - r_end + 2 mm], [-tie_x, radio_y + r_end - 2 mm], [tie_x, radio_y + r_end - 2 mm]])
     // Way for the thick battery wires to the motor driver on the back.
     wires = slot(from: [-5 mm, 38.4 mm], to: [5 mm, 38.4 mm], width: 5.2 mm)
-    outline = plate - corners - power_ties - radio_ties - wires
+    outline = plate - corners - power_ties - fuse_ties - radio_ties - wires
   }
   plate = extrude(plate_plan, t)
 

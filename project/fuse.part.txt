@@ -1,20 +1,28 @@
 partdown 3
 part "Fuse holder" {
   material "Nylon" (density: 0.0012 g/mm3)
-  color "#5a5f67"
+  color "#3c4046"
   bought
   mass 14 g
   designation "Inline ATC blade fuse holder, 12 AWG, with 40 A fuse"
-  // rough: width and depth are the listing's; the length without its wires is a guess. It is tied on, so its exact size doesn't matter.
-  sketch body_plan on xy { body = rect(16.5 mm, 34 mm, corner: 3 mm) }
-  body = extrude(body_plan, 11 mm)
-  sketch cap_plan on body.top { cap = rect(14 mm, 24 mm, corner: 2.5 mm) }
-  cap = extrude(cap_plan, 4.7 mm)
-  soft = fillet(edges(cap.end, cap.sides), 1.2 mm)
-  sketch neck_plan on xz(-17 mm) { necks = circle(d: 6 mm, center: [-4.4 mm, 5.5 mm]) + circle(d: 6 mm, center: [4.4 mm, 5.5 mm]) }
-  necks = extrude(neck_plan, 5 mm, down: true)
-  sketch number_plan on cap.top { number = text("40", height: 6 mm, font: bold, at: [0, -3 mm], align: center) }
-  number = cut(number_plan, depth: 0.4 mm)
-  color cap "#ff7a1a"
+  // rough: sized from a photo of the real one, with the 19 mm spacing of a laptop's keys as the ruler. Good to about 2 mm. The cap's little strap isn't drawn.
+  // Its ties go over the two round collars, so only its length matters to the plate. The cap's strap starts on one of them.
+  param long: length = 41 mm in 38..45 mm "Length, end to end of the black part"
+  param tall: length = 34 mm in 28..40 mm "Height with the cap closed"
+  param thick: length = 12 mm in 9..18 mm "Thickness"
+  let shoulder = 14.4 mm
+  let wire_z = 4.8 mm
+  // x is the thickness, y runs along the wire, and z goes up to the cap.
+  sketch body_plan on xy { body = rect(thick, long - 12.4 mm, corner: 1.6 mm) }
+  body = extrude(body_plan, shoulder)
+  soft = fillet(edges(body.end, body.sides), 1 mm)
+  // why: the holder comes with one red wire that leaves both ends and joins them in a loop. Cut in the middle, it gives the two leads.
+  sketch collar_plan on xz(long / 2) { collars = circle(d: 9.6 mm, center: [0, wire_z]) }
+  collars = extrude(collar_plan, long, down: true)
+  sketch wire_plan on xz(long / 2 + 4 mm) { wire = circle(d: 4 mm, center: [0, wire_z]) }
+  wire = extrude(wire_plan, long + 8 mm, down: true)
+  sketch cap_side on yz(0.4 mm - thick / 2) { cap = polygon([[-11.5 mm, shoulder], [11.5 mm, shoulder], [10.2 mm, tall], [-10.2 mm, tall]], corner: [0, 0, 1.4 mm, 1.4 mm]) }
+  cap = extrude(cap_side, thick - 0.8 mm)
+  color wire "#d8362a"
   frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

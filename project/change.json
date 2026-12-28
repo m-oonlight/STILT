@@ -1,4 +1,4 @@
 {
- "title": "Fit the 30-pin ESP32 board",
- "reason": "The real board is shorter than the one drawn, with 15 pins a side."
+ "title": "Fit the real fuse holder",
+ "reason": "The real one is taller, has a wire at each end, and its cap must open."
 }
