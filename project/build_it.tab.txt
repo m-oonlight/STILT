@@ -1677,7 +1677,7 @@
   },
   {
    "title": "Get ready to fly on the string",
-   "note": "Wait for calm air. Never fly in more than a light breeze, about 3 m/s (7 mph), when leaves just rustle. At 5 m/s (11 mph), the simulator blew it away in three runs out of five.\nUse a flat, hard, clean floor. Nothing loose within 2 m, nobody within 5 m, and glasses on.\nTie the long cord to the loop on the nose. Run it straight up, with a short loop of bungee in it, to something that holds 20 kg at least 1.5 m above the nose. Leave about 60 mm of slack. It's meant to stop a fall onto its side."
+   "note": "Wait for calm air. Never fly in more than a light breeze, about 3 m/s (7 mph), when leaves just rustle. At 5 m/s (11 mph), it ended up 2 to 9 m away in the simulator.\nUse a flat, hard, clean floor. Nothing loose within 2 m, nobody within 5 m, and glasses on.\nTie the long cord to the loop on the nose. Run it straight up, with a short loop of bungee in it, to something that holds 20 kg at least 1.5 m above the nose. Leave about 60 mm of slack. It's meant to stop a fall onto its side."
   },
   {
    "title": "Fly it by hand, on the string",

@@ -1,4 +1,4 @@
 {
- "title": "Landing step corrected",
- "reason": "The flying step now gives the touchdown speed and switch-off time from the latest simulation."
+ "title": "Wind advice corrected",
+ "reason": "The step before flying now gives the latest simulated drift in strong wind."
 }
