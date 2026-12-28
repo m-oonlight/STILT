@@ -132,7 +132,11 @@
    "note": "For the servos and the two boards on the desk."
   },
   {
-   "name": "Super glue, heat-shrink tube, small zip ties, masking tape and double-sided tape"
+   "name": "Super glue, heat-shrink tube, small zip ties and masking tape"
+  },
+  {
+   "name": "Soft foam tape, about 2 mm thick, and double-sided foam mounting tape",
+   "note": "For the battery, the power parts and the boots. Weatherstrip and mounting tape from a hardware store are fine."
   },
   {
    "name": "Blue threadlocker",
@@ -756,7 +760,7 @@
   },
   {
    "title": "Tie on the power parts",
-   "note": "First put the servo regulator's jumper on 7.4 V. Check it with the multimeter before a servo touches it.\nSolder one half of the XT60 to its leads. Use the half that fits your battery.\nThe regulator covers the four small screw heads. The fuse goes above it and the plug on top, with zip ties through the slots. Leave the 40 A fuse out for now.",
+   "note": "First put the servo regulator's jumper on 7.4 V. Check it with the multimeter before a servo touches it.\nSolder one half of the XT60 to its leads. Use the half that fits your battery.\nThe regulator covers the four small screw heads. The fuse goes above it and the plug on top, with zip ties through the slots. Put a piece of double-sided foam tape under each: none of them is quite flat, and it keeps them from sliding under the ties. Leave the 40 A fuse out for now.",
    "moves": [
     {
      "on": "board",
@@ -1703,7 +1707,7 @@
   },
   {
    "title": "Strap in the battery",
-   "note": "Stand it on the deck between the two sides of the cord, leads down through the front of the opening.\nOne 230 mm strap would barely close, so join two: feed one's tail through the other's buckle, and press at least 5 cm of it back onto itself.\nThe strap goes over the battery's top and under the deck, through the two slots. Keep the joint and the buckle away from the slots.\nPull it tight, press at least 5 cm of the end onto itself, and trim the rest. Tug on the battery: it shouldn't lift or slide.\nDon't plug it in yet.",
+   "note": "First stick one turn of soft foam tape, about 2 mm thick, around the battery, 5.5 cm up from the end with the wires. It fills the gap to four small pads inside the body tube, and is meant to keep them from denting the battery.\nStand the battery on the deck between the two sides of the cord, leads down through the front of the opening. It rests on three sloped edges, so its uneven end hangs free.\nOne 230 mm strap would barely close, so join two: feed one's tail through the other's buckle, and press at least 5 cm of it back onto itself.\nThe strap goes over the battery's top and under the deck, through the two slots. Keep the joint and the buckle away from the slots.\nPull it tight, press at least 5 cm of the end onto itself, and trim the rest. Tug on the battery: it shouldn't lift or slide.\nDon't plug it in yet.",
    "moves": [
     {
      "add": "battery",
