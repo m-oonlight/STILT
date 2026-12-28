@@ -3,11 +3,12 @@ part "Leg rod" {
   material "Carbon fiber rod" (density: 0.00155 g/mm3)
   color "#565b62"
   bought
-  designation "Solid carbon fiber rod, {d:mm} x {long:mm} mm"
+  designation "Solid carbon fiber rod, {d:mm} x {sold:mm} mm"
   // why: solid, not a tube. In a 1 m drop a woven tube of this size bends so far that the motor's tip hits the floor.
   // rough: a round rod with its fibers along it, as sold for model planes.
   param d: length = 6 mm in 5..8 mm "Diameter"
   param long: length = 400 mm in 200..500 mm "Length"
+  let sold = round(long / 1 mm) * 1 mm
   sketch section on xy { rod = circle(d: d) }
   rod = extrude(section, long)
   frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

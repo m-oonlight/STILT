@@ -1,18 +1,20 @@
 {
- "title": "Motor in a crash",
+ "title": "Motor in a 1 m drop",
  "format": "5.160",
  "target": 1.3,
  "body": "fork",
  "inputs": [
-  "motor.mass + fork.mass + prop_upper.mass + prop_lower.mass + spinner.mass + prop_cup.mass"
+  "motor.mass + fork.mass + prop_upper.mass + prop_lower.mass + spinner.mass + prop_cup.mass",
+  "legs.d^4",
+  "main.ankle"
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d1tvgmyb2166136261@3;axis=z;parts=067zc,3,2 155qd,4,0 1y3aj,2,2 2exv5,1,1 4h9r5,2,2 54xfu,30,8 593qj,1,0 5hqcp,1,0 6bgmv,1,0 991gl,1,0 c3dxe,1,0 cie9w,4,0 czyni,35,14 fqe4j,1,0 gr9li,1,0 i0q8d,1,0 j9qso,1,1 mmu5r,1,0 npji3,1,0 ow00m,4,4 p1bpw,1,0 q0i5c,1,0 sng46,1,0 stak5,1,0 tp2r7,1,0 v3fcz,2,0 x7wfd,1,0 xkx4e,1,0 yn7b3,1,1 yud2a,1,0 zicc8,4,0;067zc:contact=-29.5,29.5,-27,-5.8,-23,5.8 -20.5,20.5,-5.8,-5.8,5.8,5.8 -21.5,18.1,-21.5,-5.8,-18.5,5.8;1y3aj:contact=-29.5,29.5,-10,20.2,10,24 -20.5,20.5,-20.5,-10,-20.2,10 -21.5,18.1,-10,5.5,10,18.1;2exv5:contact=-29.5,29.5,-22,22 -20.5,20.5,-20.5,20.5 -21.5,18.1,-21.5,-21.5;4h9r5:contact=-29.5,29.5,-21.7,-5,10.5,22.5 -20.5,20.5,-20.5,-10.5,5,20.5 -21.5,18.1,-6,9.5,6,18.1;54xfu:contact=-29.5,29.5,-17.3,-17.3,-8.9,-3.2,-3.2,-3.2,8.9,8.9,-8.9,-8.9,-6.5,3.2,3.2,3.2,17.3,17.3 -20.5,20.5,-17.3,-17.3,-3.2,-2.8,-2.8,6.5,8.9,8.9,-8.9,-8.9,2.8,2.8,3.2,8.9,17.3,17.3 -21.5,18.1,-21.5,-18.5,-18.1,-18.1,-18.1,-18.1,-2.8,12.8,-21.5,-16.1,-15.7,-15.7,-15.7,-15.7,2.8,18.1;czyni:contact=-29.5,29.5,-29.5,2.1,9.8,29.5 -20.5,20.5,-20.5,-5.9,-0.9,20.5 -21.5,18.1,-21.5,-5.1,0.1,18.1;j9qso:contact=-29.5,29.5,-29.5,29.5 -20.5,20.5,-19.5,20.5 -21.5,18.1,-9.1,18.1;ow00m:contact=-29.5,29.5,-29.5,-29.5,20.4,20.5,-20.5,-20.4,29.5,29.5 -20.5,20.5,-20.5,-20.5,20.4,20.5,-20.5,-20.4,20.5,20.5 -21.5,18.1,-21.5,-21.5,-21.5,-21.5,18.1,18.1,18.1,18.1;yn7b3:contact=-29.5,29.5,-29.5,29.5 -20.5,20.5,-20.5,20.5 -21.5,18.1,5,18.1;yn7b3:material=PETG;czyni:material=304 stainless;j9qso:material=PETG;1y3aj:material=Aluminum 6061;motor.mass + fork.mass + prop_upper.mass + prop_lower.mass + spinner.mass + prop_cup.mass @ motor.mass:g1:170 fork.mass:g1:17.82418 prop_upper.mass:g1:11 prop_lower.mass:g1:11 spinner.mass:g1:14 prop_cup.mass:g1:6 @ motor.mass+fork.mass+prop_upper.mass+prop_lower.mass+spinner.mass+prop_cup.mass=229.8242;czyni:layout=2820,93.7,2.5,-1.2,95.7,59,40.9,39.6;54xfu:layout=982,93.1,-0.3,3.1,123.6,59,40.9,39.6;j9qso:layout=2660,0,0,1.6,7.7,59,40.9,39.6;067zc:layout=397,22.1,-8.3,8.3,-1.7,59,40.9,39.6;2exv5:layout=3690,0,0,0,-63.5,59,40.9,39.6;v3fcz:layout=9950,8.9,0,0,-92.8,59,40.9,39.6;xkx4e:layout=729,0,0,0,-85.6,59,40.9,39.6;i0q8d:layout=762,0,0,0,-104.6,59,40.9,39.6;making=zdo47h;weighed=1rfa1c,1pwshzv muy8vg,qhhciq 1xalr0h,3xya6z y59o4f,qhhciq r79qls,qhhciq;#=n3ajdj",
-  "touches": "0=1;0:yn7b3=0.34;0:czyni=0.3;0:j9qso=1;0:1y3aj=1;1=0.68;1:czyni=0.54;1:54xfu=0.68;2=1;2:j9qso=1;2:067zc=1",
+  "loads": "source=dgpns5h2166136261@3;axis=z;parts=067zc,3,2 155qd,4,0 1y3aj,2,2 2exv5,1,1 4h9r5,2,2 54xfu,30,8 593qj,1,0 5hqcp,1,0 6bgmv,1,0 991gl,1,0 c3dxe,1,0 cie9w,4,0 czyni,35,14 fqe4j,1,0 gr9li,1,0 i0q8d,1,0 j9qso,1,1 mmu5r,1,0 npji3,1,0 ow00m,4,4 p1bpw,1,0 sng46,1,0 stak5,1,0 tp2r7,1,0 v3fcz,2,0 x7wfd,1,0 xkx4e,1,0 yn7b3,1,1 yud2a,1,0;067zc:contact=-29.5,29.5,-27,-5.8,-23,5.8 -20.5,20.5,-5.8,-5.8,5.8,5.8 -21.5,18.1,-21.5,-5.8,-18.5,5.8;1y3aj:contact=-29.5,29.5,-10,20.2,10,24 -20.5,20.5,-20.5,-10,-20.2,10 -21.5,18.1,-10,5.5,10,18.1;2exv5:contact=-29.5,29.5,-22,22 -20.5,20.5,-20.5,20.5 -21.5,18.1,-21.5,-21.5;4h9r5:contact=-29.5,29.5,-21.7,-5,10.5,22.5 -20.5,20.5,-20.5,-10.5,5,20.5 -21.5,18.1,-6,9.5,6,18.1;54xfu:contact=-29.5,29.5,-17.3,-17.3,-8.9,-3.2,-3.2,-3.2,8.9,8.9,-8.9,-8.9,-6.5,3.2,3.2,3.2,17.3,17.3 -20.5,20.5,-17.3,-17.3,-3.2,-2.8,-2.8,6.5,8.9,8.9,-8.9,-8.9,2.8,2.8,3.2,8.9,17.3,17.3 -21.5,18.1,-21.5,-18.5,-18.1,-18.1,-18.1,-18.1,-2.8,12.8,-21.5,-16.1,-15.7,-15.7,-15.7,-15.7,2.8,18.1;czyni:contact=-29.5,29.5,-29.5,2.1,9.8,29.5 -20.5,20.5,-20.5,-5.9,-0.9,20.5 -21.5,18.1,-21.5,-5.1,0.1,18.1;j9qso:contact=-29.5,29.5,-29.5,29.5 -20.5,20.5,-19.5,20.5 -21.5,18.1,-9.1,18.1;ow00m:contact=-29.5,29.5,-29.5,-29.5,20.4,20.5,-20.5,-20.4,29.5,29.5 -20.5,20.5,-20.5,-20.5,20.4,20.5,-20.5,-20.4,20.5,20.5 -21.5,18.1,-21.5,-21.5,-21.5,-21.5,18.1,18.1,18.1,18.1;yn7b3:contact=-29.5,29.5,-29.5,29.5 -20.5,20.5,-20.5,20.5 -21.5,18.1,3.3,18.1;yn7b3:material=PETG;czyni:material=304 stainless;j9qso:material=PETG;1y3aj:material=Aluminum 6061;motor.mass + fork.mass + prop_upper.mass + prop_lower.mass + spinner.mass + prop_cup.mass @ motor.mass:g1:170 fork.mass:g1:22.5779 prop_upper.mass:g1:11 prop_lower.mass:g1:11 spinner.mass:g1:14 prop_cup.mass:g1:6 @ motor.mass+fork.mass+prop_upper.mass+prop_lower.mass+spinner.mass+prop_cup.mass=234.5779;legs.d^4 @ legs.d:mm1:6 @ legs.d^4=1296;main.ankle @ main.ankle:mm1:40 @ main.ankle=40;yn7b3:layout=10900,0,0,0,43.4,59,40.9,39.6;ow00m:layout=9500,189.2,0,0,-56.4,59,40.9,39.6;czyni:layout=2820,93.7,2.5,-1.2,95.7,59,40.9,39.6;54xfu:layout=982,93.1,-0.3,3.1,123.6,59,40.9,39.6;j9qso:layout=2660,0,0,1.6,7.7,59,40.9,39.6;067zc:layout=397,22.1,-8.3,8.3,-1.7,59,40.9,39.6;2exv5:layout=3690,0,0,0,-63.5,59,40.9,39.6;v3fcz:layout=9950,8.9,0,0,-92.8,59,40.9,39.6;xkx4e:layout=729,0,0,0,-85.6,59,40.9,39.6;i0q8d:layout=762,0,0,0,-104.6,59,40.9,39.6;making=d8zxu1;weighed=1b6o3ot,1pwshzv muy8vg,qhhciq 1xalr0h,3xya6z y59o4f,qhhciq r79qls,qhhciq;#=1b068k",
+  "touches": "0=1;0:yn7b3=0.43;0:czyni=0.3;0:j9qso=1;0:1y3aj=1;1=0.68;1:czyni=0.54;1:54xfu=0.68;2=1;2:yn7b3=0.35;2:j9qso=1;2:067zc=1",
   "strength": "formed=",
-  "answer": "source=d1tvgmyb2166136261@3;axis=z;solid=877270627;strength=2663624494;up=[0,0,1];asked=960928513;seconds=10",
-  "edges": "a5krd7=y -10~10 -12.15~12.15 middle min0:-3.7 max0:3.7,z -10~10 -21.5~18.1 middle min0:-3.7 max0:3.7|horn_slots hole [-1,0,0] from [24,-3.7,-3.7] to [29.5,3.7,3.7] 0t7z-lpm3-233-@zy4u;tx229q=x 0~0 -18.84~18.84 middle min0:-3.7 max0:3.7,y 0~0 -18.84~18.84 middle min0:-3.7 max0:3.7,z -53.6~-53.6 -18.1~-18.1 near min:-18.1 min:-18.1|rest_hole hole [0,0,-1] from [-3.7,-3.7,-18.4] to [3.7,3.7,-15.5] 0t7z-lpm3-123-@wr3i"
+  "answer": "source=dgpns5h2166136261@3;axis=z;solid=877270627;strength=3117350193;up=[0,0,1];asked=1952930151;seconds=6",
+  "edges": "a5krd7=y -10~10 -12.15~12.15 middle min0:-3.7 max0:3.7,z -10~10 -21.5~18.1 middle min0:-3.7 max0:3.7|horn_slots hole [-1,0,0] from [24,-3.7,-3.7] to [29.5,3.7,3.7] 0t7z-lpm3-233-k@3-@zy4u;tx229q=x 0~0 -18.84~18.84 middle min0:-3.7 max0:3.7,y 0~0 -18.84~18.84 middle min0:-3.7 max0:3.7,z -53.6~-53.6 -18.1~-18.1 near min:-18.1 min:-18.1|rest_hole hole [0,0,-1] from [-3.7,-3.7,-18.4] to [3.7,3.7,-15.5] 0t7z-lpm3-123-k@3-@wr3i"
  },
  "partBox": [
   [-29.5,-20.5,-21.5],
@@ -49,7 +51,7 @@
     "nut_lanes flat [0,0,1] from [-18.84,-18.84,-18.1] to [-7.32,-7.32,-18.1] 0t7z-lbb2-28-0mks-9m86-@zab4"
    ],
    "through": [0,0,"-53.6 mm"],
-   "force": ["39 N",0,"-110 N"],
+   "force": ["-31 N",0,"-134 N"],
    "supports": false
   },
   {
@@ -57,7 +59,7 @@
    "faces": [
     "bearing_seat hole [-1,0,0] from [-27.1,-5.05,-5.05] to [-24,5.05,5.05] 0t7z-lpm3-96-@djvp"
    ],
-   "force": ["-19.3073065 N",0,"95.4672048 N"],
+   "force": ["13.1987015 N",0,"31.370333 N"],
    "supports": true
   }
  ]

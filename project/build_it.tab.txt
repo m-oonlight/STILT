@@ -6,38 +6,9 @@
  "migratedFrom": "qd64h2=1q4mjxj",
  "buy": [
   {
-   "name": "Carbon fiber tubes, {legs.d as length} outside, {legs.bore as length} inside, 400 mm long",
-   "note": "Four legs and two spares. They come in packs of 4, so get two.",
-   "size": [
-    "400 mm",
-    "{legs.d}",
-    "{legs.d}"
-   ],
-   "color": "#565b62",
-   "kerf": "1 mm",
-   "pieces": [
-    {
-     "part": "legs",
-     "size": [
-      "{legs.long}",
-      "{legs.d}"
-     ],
-     "count": 6
-    }
-   ],
-   "step": {
-    "mark": {
-     "title": "Mark the carbon tubes",
-     "note": "Wrap masking tape around the tube at each cut and mark the length on the tape.\nThe tape also stops the fibers from splitting."
-    },
-    "title": "Cut the carbon tubes",
-    "note": "Wear a dust mask and safety glasses.\nUse a fine hacksaw blade, and roll the tube a little with each stroke.\nSand the ends square. Wipe up the dust with a damp cloth: it conducts, so keep it away from the electronics.",
-    "with": "hand"
-   },
-   "holdable": [
-    "15 mm",
-    "0 mm"
-   ]
+   "name": "Two more solid carbon rods, 6 × 400 mm, for spare legs",
+   "note": "Solid, not hollow. They break first in a bad crash.\nHollow 6 × 4 mm tubes fit too, but they bend further. Ones with straight lines along them would barely get through a 1 m drop, and ones with a woven pattern wouldn't.",
+   "count": 2
   },
   {
    "name": "Carbon fiber tubes, {rods.d as length} outside, {rods.bore as length} inside, 200 mm long",
@@ -65,50 +36,6 @@
     "15 mm",
     "0 mm"
    ]
-  },
-  {
-   "name": "Firm white polyethylene packing foam, {boots.tall as length} thick, at least 200 × 200 mm",
-   "note": "For the boots and the nose cap, with a spare set. About 32 kg/m³ (2 lb/ft³). Soft upholstery foam and hard floor mats don't suit.",
-   "size": [
-    "200 mm",
-    "200 mm",
-    "{boots.tall}"
-   ],
-   "color": "#e9ebe6",
-   "kerf": "0 mm",
-   "holdable": [
-    0,
-    0
-   ],
-   "pieces": [
-    {
-     "part": "boots",
-     "size": [
-      "{boots.wide}",
-      "{boots.wide}"
-     ],
-     "count": 8
-    },
-    {
-     "part": "nose_cap",
-     "size": [
-      "{nose_cap.wide}",
-      "{nose_cap.wide}"
-     ],
-     "count": 2
-    }
-   ],
-   "step": {
-    "mark": {
-     "title": "Mark the foam blocks",
-     "note": "Use a marker and a square."
-    },
-    "title": "Cut the foam blocks",
-    "note": "Use a long, sharp bread knife, with light strokes and the blade upright.\nWear a glove on the hand that holds the foam.",
-    "do": {
-     "tool": "bread_knife"
-    }
-   }
   },
   {
    "name": "PETG or PETG+ filament, 1 kg spool",
@@ -141,7 +68,7 @@
   },
   {
    "name": "Soft foam tape, about 2 mm thick, and double-sided foam mounting tape",
-   "note": "For the battery, the power parts and the boots. Weatherstrip and mounting tape from a hardware store are fine."
+   "note": "For the battery and the power parts. Weatherstrip and mounting tape from a hardware store are fine."
   },
   {
    "name": "Blue threadlocker",
@@ -149,7 +76,7 @@
   },
   {
    "name": "Nylon paracord, 4 mm (5/32 inch), 5 m, and 0.5 m of 6 mm (1/4 inch) bungee cord",
-   "note": "For the safety cord. The bungee softens the catch."
+   "note": "For the safety string: a short piece that stays tied inside the rocket, and a long one that hooks onto it. The bungee softens the catch."
   },
   {
    "name": "Smoke stopper with XT60 connectors",
@@ -168,7 +95,6 @@
   "3D printer that can print PETG, such as the A1 mini",
   "Fine hacksaw",
   "Loose 6 mm drill bit",
-  "Bread knife and a thin craft knife",
   "Dust mask and safety glasses",
   "Calipers",
   "1.5, 2 and 2.5 mm hex keys, 5.5 mm wrench",
@@ -189,7 +115,7 @@
   },
   {
    "title": "Print one foot as a test",
-   "note": "A carbon tube should slide in by hand without wobbling.\nIf it's tight, raise \"Extra room for the tubes\" on the leg hub before you print the rest."
+   "note": "A carbon rod should slide in by hand without wobbling.\nIf it's tight, raise \"Extra room for the tubes\" on the leg hub before you print the rest."
   }
  ],
  "making": [
@@ -217,44 +143,12 @@
     },
     {
      "title": "Print the spares",
-     "note": "Two more feet, and one more nose, nose tip, body tube, battery deck and motor fork.\nThey're the prints that a crash is most likely to break.",
+     "note": "Two more feet, one more nose, and one more body tube, battery deck and motor fork. They're the prints that a crash is most likely to break.\nAlso print one smooth nose tip: set the size \"Hole in the nose for the string\" to 0, print the tip, then set it back to {nose_tip.cord_d as length}. With the second nose, that makes the smooth head for later.",
      "by": "print"
     },
     {
      "title": "Clean out the holes",
-     "note": "Turn the 6 mm bit by hand in every tube hole until a tube slides in.\nTry a nut in every pocket."
-    }
-   ]
-  },
-  {
-   "parts": [
-    "nose_cap.part"
-   ],
-   "inputs": [
-    "method = Cut"
-   ],
-   "steps": [
-    {
-     "title": "Trim the cap's corners",
-     "note": "Cut the four corners off a {nose_cap.wide as length} block, so that it has eight equal sides.",
-     "do": {
-      "tool": "bread_knife",
-      "on": "block.sides"
-     }
-    },
-    {
-     "title": "Hollow out the cap",
-     "note": "Push a long screwdriver straight through the middle, for the cord.\nThen cut a cone-shaped hollow into one end, {nose_cap.mouth as length} wide at the mouth and {nose_cap.deep as length} deep, with a thin knife. Go a little at a time, until the nose tip sits snugly in it.",
-     "do": [
-      {
-       "tool": "awl",
-       "on": "cord_hole"
-      },
-      {
-       "tool": "knife",
-       "on": "socket"
-      }
-     ]
+     "note": "Turn the 6 mm bit by hand in every rod and tube hole until they slide in.\nTry a nut in every pocket."
     }
    ]
   },
@@ -375,7 +269,7 @@
   },
   {
    "title": "Fit the legs and body rods",
-   "note": "The four long tubes are the legs. The four short ones stand upright.\nPush each in until it stops.\nOne M{hub_screws.d / 1 mm} × {hub_screws.long / 1 mm} screw at each corner grips a leg and a rod together. Tighten until neither turns, and no further.",
+   "note": "The four solid 400 mm rods are the legs. Leave them at full length. The four short tubes stand upright.\nPush each in until it stops.\nOne M{hub_screws.d / 1 mm} × {hub_screws.long / 1 mm} screw at each corner grips a leg and a tube together. Tighten until neither turns, and no further.",
    "moves": [
     {
      "on": "hub",
@@ -385,36 +279,36 @@
      "add": "legs[0]",
      "on": "hub",
      "from": [
-      0.5506,
-      0.5506,
-      -0.6275
+      0.5499,
+      0.5499,
+      -0.6288
      ]
     },
     {
      "add": "legs[1]",
      "on": "hub",
      "from": [
-      -0.5506,
-      0.5506,
-      -0.6275
+      -0.5499,
+      0.5499,
+      -0.6288
      ]
     },
     {
      "add": "legs[2]",
      "on": "hub",
      "from": [
-      -0.5506,
-      -0.5506,
-      -0.6275
+      -0.5499,
+      -0.5499,
+      -0.6288
      ]
     },
     {
      "add": "legs[3]",
      "on": "hub",
      "from": [
-      0.5506,
-      -0.5506,
-      -0.6275
+      0.5499,
+      -0.5499,
+      -0.6288
      ]
     },
     {
@@ -474,15 +368,15 @@
   },
   {
    "title": "Glue on the feet",
-   "note": "Stand it on a flat table. Put a drop of super glue in each foot and push it on.\nTurn the foot until its whole sole touches the table.\nGlue the two spare feet onto the two spare legs as well, so that they're ready after a crash.",
+   "note": "Stand it on a flat table. Put a drop of super glue in each foot and push it on, toe outward.\nTurn the foot until its whole sole touches the table.\nOnce the glue has set, stick a strip of smooth packing tape under each sole. A foot that slides softens the first knock of a landing.\nGlue the two spare feet onto the two spare rods as well, so that they're ready after a crash.",
    "moves": [
     {
      "add": "feet[0]",
      "on": "legs[0]",
      "from": [
-      0.5506,
-      0.5506,
-      -0.6275
+      0.5499,
+      0.5499,
+      -0.6288
      ],
      "glue": true
     },
@@ -490,9 +384,9 @@
      "add": "feet[1]",
      "on": "legs[1]",
      "from": [
-      -0.5506,
-      0.5506,
-      -0.6275
+      -0.5499,
+      0.5499,
+      -0.6288
      ],
      "glue": true
     },
@@ -500,9 +394,9 @@
      "add": "feet[2]",
      "on": "legs[2]",
      "from": [
-      -0.5506,
-      -0.5506,
-      -0.6275
+      -0.5499,
+      -0.5499,
+      -0.6288
      ],
      "glue": true
     },
@@ -510,9 +404,9 @@
      "add": "feet[3]",
      "on": "legs[3]",
      "from": [
-      0.5506,
-      -0.5506,
-      -0.6275
+      0.5499,
+      -0.5499,
+      -0.6288
      ],
      "glue": true
     }
@@ -981,22 +875,22 @@
       [
        "-9 mm",
        "14 mm",
-       "280 mm"
+       "330.5 mm"
       ],
       [
        "7 mm",
        "14 mm",
-       "280 mm"
+       "330.5 mm"
       ],
       [
        "15 mm",
        "12.5 mm",
-       "290 mm"
+       "340.5 mm"
       ],
       [
        "15 mm",
        "12.5 mm",
-       "322 mm"
+       "372.5 mm"
       ]
      ]
     },
@@ -1029,17 +923,17 @@
       [
        "-10 mm",
        "14 mm",
-       "281 mm"
+       "331.5 mm"
       ],
       [
        "-15 mm",
        "12.5 mm",
-       "290 mm"
+       "340.5 mm"
       ],
       [
        "-15 mm",
        "12.5 mm",
-       "322 mm"
+       "372.5 mm"
       ]
      ]
     },
@@ -1072,17 +966,17 @@
       [
        "-10 mm",
        "14 mm",
-       "281 mm"
+       "331.5 mm"
       ],
       [
        "-15 mm",
        "12.5 mm",
-       "290 mm"
+       "340.5 mm"
       ],
       [
        "-15 mm",
        "12.5 mm",
-       "322 mm"
+       "372.5 mm"
       ]
      ]
     }
@@ -1161,42 +1055,42 @@
       [
        "-9 mm",
        "24 mm",
-       "158 mm"
+       "208.5 mm"
       ],
       [
        "-17 mm",
        "22 mm",
-       "174 mm"
+       "224.5 mm"
       ],
       [
        "-16.9 mm",
        "21.4 mm",
-       "187 mm"
+       "237.5 mm"
       ],
       [
        "-16.6 mm",
        "21.2 mm",
-       "202 mm"
+       "252.5 mm"
       ],
       [
        "-9 mm",
        "19.5 mm",
-       "216 mm"
+       "266.5 mm"
       ],
       [
        "-9 mm",
        "13 mm",
-       "262 mm"
+       "312.5 mm"
       ],
       [
        "-15 mm",
        "8.5 mm",
-       "278 mm"
+       "328.5 mm"
       ],
       [
        "-16.5 mm",
        "7.5 mm",
-       "293 mm"
+       "343.5 mm"
       ]
      ]
     },
@@ -1237,42 +1131,42 @@
       [
        "-2 mm",
        "25 mm",
-       "158 mm"
+       "208.5 mm"
       ],
       [
        "-14.6 mm",
        "20.6 mm",
-       "176 mm"
+       "226.5 mm"
       ],
       [
        "-14.4 mm",
        "18.2 mm",
-       "187 mm"
+       "237.5 mm"
       ],
       [
        "-14.5 mm",
        "18 mm",
-       "201 mm"
+       "251.5 mm"
       ],
       [
        "-2 mm",
        "21 mm",
-       "216 mm"
+       "266.5 mm"
       ],
       [
        "6 mm",
        "13 mm",
-       "262 mm"
+       "312.5 mm"
       ],
       [
        "15 mm",
        "8.5 mm",
-       "278 mm"
+       "328.5 mm"
       ],
       [
        "16.5 mm",
        "7.5 mm",
-       "293 mm"
+       "343.5 mm"
       ]
      ]
     },
@@ -1312,37 +1206,37 @@
       [
        "-21.8 mm",
        "5 mm",
-       "190 mm"
+       "240.5 mm"
       ],
       [
        "-21.8 mm",
        "13 mm",
-       "187.8 mm"
+       "238.3 mm"
       ],
       [
        "-21.6 mm",
        "21.8 mm",
-       "187.8 mm"
+       "238.3 mm"
       ],
       [
        "-20.4 mm",
        "22.2 mm",
-       "203 mm"
+       "253.5 mm"
       ],
       [
        "-19.5 mm",
        "11 mm",
-       "219 mm"
+       "269.5 mm"
       ],
       [
        "-13 mm",
        "-3 mm",
-       "262 mm"
+       "312.5 mm"
       ],
       [
        "-14 mm",
        "-6 mm",
-       "283 mm"
+       "333.5 mm"
       ]
      ]
     },
@@ -1408,32 +1302,32 @@
       [
        "-21.8 mm",
        "5 mm",
-       "190 mm"
+       "240.5 mm"
       ],
       [
        "-21.8 mm",
        "13 mm",
-       "187.8 mm"
+       "238.3 mm"
       ],
       [
        "-21.6 mm",
        "21.8 mm",
-       "187.8 mm"
+       "238.3 mm"
       ],
       [
        "-20.4 mm",
        "22.2 mm",
-       "203 mm"
+       "253.5 mm"
       ],
       [
        "-19.5 mm",
        "11 mm",
-       "219 mm"
+       "269.5 mm"
       ],
       [
        "-12 mm",
        "11 mm",
-       "264 mm"
+       "314.5 mm"
       ]
      ]
     },
@@ -1644,7 +1538,7 @@
   },
   {
    "title": "Glue the nose halves",
-   "note": "Sand the spigot lightly and try the tip on dry. It should go down until no gap shows.\nPut a thin ring of super glue near the top of the spigot, push the tip on straight, and hold it for a minute.\nGlue the spare pair the same way.",
+   "note": "Sand the spigot lightly and try the tip on dry. It should go down until no gap shows.\nPut a thin ring of super glue near the top of the spigot, push the tip on straight, and hold it for a minute.\nGlue the second nose the same way, with the smooth tip. That's the one for later, when the rocket no longer hangs from a string.",
    "moves": [
     {
      "on": "nose",
@@ -1660,7 +1554,7 @@
   },
   {
    "title": "Screw the nose to the body tube",
-   "note": "Drop two nuts into the slots at the top of the tube, and slide the nose on.\nThe M{nose_screws.d / 1 mm} × {nose_screws.long / 1 mm} screws go in from the sides. These stay in: the nose and tube come off together.",
+   "note": "Use the nose with the hole for now.\nDrop two nuts into the slots at the top of the tube, and slide the nose on.\nThe M{nose_screws.d / 1 mm} × {nose_screws.long / 1 mm} screws go in from the sides. To swap noses later, undo just these two. For the battery, leave them in: the nose and tube come off together.",
    "moves": [
     {
      "on": "body_tube",
@@ -1693,8 +1587,8 @@
    ]
   },
   {
-   "title": "Tie the safety cord",
-   "note": "Pass it down one of the two round holes in the deck, under the deck, and up the other.\nTie the two sides together about 290 mm above the deck. A lower knot would press the cord into the battery's edges.\nLeave the long end free. Use the cord for every test until you trust the rocket.",
+   "title": "Tie the string inside",
+   "note": "Cut about 1.2 m of the paracord. Pass it down one of the two round holes in the deck, under the deck, and up the other.\nTie the two sides together about 290 mm above the deck. A lower knot would press the cord into the battery's edges.\nLeave the long end free. It comes out through the hole in the nose, so the strong deck carries the rocket's weight and not the thin nose.",
    "moves": [
     {
      "on": "hub",
@@ -1703,7 +1597,7 @@
    ]
   },
   {
-   "title": "Pull-test the cord",
+   "title": "Pull-test the string",
    "note": "Do this before the battery goes in.\nHold the leg hub down, and pull the cord up to 10 kg with a luggage scale.\nThe deck shouldn't crack or shift. If it does, print it again before you go on.",
    "show": [
     "deck",
@@ -1728,7 +1622,7 @@
   },
   {
    "title": "Slide on the body tube",
-   "note": "Thread the cord up through the hole in the nose tip. Pull it through, and lower the tube over the battery.\nRun a nut up to the head of each M{tube_screws.d / 1 mm} × {tube_screws.long / 1 mm} screw. Push the screws in through the round holes in the tube's sides, and tighten them.\nThey press on the deck, not on the tube, so a little play in the tube is normal.\nIf the rocket falls over, their heads are meant to dig into the tube before the deck breaks.",
+   "note": "Thread the cord up through the hole in the nose tip. Pull it through, and lower the tube over the battery.\nTie a small loop in it right above the nose, and trim the rest. Your long string hooks onto that loop, so you never have to open the rocket to hang it.\nRun a nut up to the head of each M{tube_screws.d / 1 mm} × {tube_screws.long / 1 mm} screw. Push the screws in through the round holes in the tube's sides, and tighten them.\nThey press on the deck, not on the tube, so a little play in the tube is normal.\nIf the rocket falls over, their heads are meant to dig into the tube before the deck breaks.",
    "moves": [
     {
      "add": "body_tube",
@@ -1763,7 +1657,7 @@
   },
   {
    "title": "First run: feet tied down",
-   "note": "This is stage 1, where it always starts. A full squeeze of R2 is meant to push with about 70% of the rocket's weight, too little to lift it.\nTie each foot to a heavy board or table with zip ties, so that it can't slide or lift. Nothing loose within 2 m: the lower propeller is {prop_lower.zmin as length} up.\nTie the cord's loose end up, so that none of it can hang down to the propellers.\nFuse in, battery last, from the front. Step back at least 5 m. Everyone wears safety glasses.\nHold Options for a second. The light turns blue, for manual.\nSqueeze R2 slowly, for 10 to 20 seconds at a time. Press Cross if it shakes, whines or smells."
+   "note": "This is stage 1, where it always starts. A full squeeze of R2 is meant to push with about 70% of the rocket's weight, too little to lift it.\nTie each foot to a heavy board or table with zip ties, so that it can't slide or lift. Nothing loose within 2 m: the lower propeller is {prop_lower.zmin as length} up.\nTape the cord's loop to the nose, so that nothing can hang down to the propellers.\nFuse in, battery last, from the front. Step back at least 5 m. Everyone wears safety glasses.\nHold Options for a second. The light turns blue, for manual.\nSqueeze R2 slowly, for 10 to 20 seconds at a time. Press Cross if it shakes, whines or smells."
   },
   {
    "title": "Stop it and look it over",
@@ -1774,52 +1668,20 @@
    ]
   },
   {
-   "title": "Tape on the foam boots and cap",
-   "note": "They're meant to soften a drop of a few feet, which would otherwise end on the motor's tip.\nStick a block flat under each foot with double-sided tape, the foot in its middle. Then wrap masking tape over the foot and right round the block. Tape doesn't stick well to this foam, so that loop is what holds it.\nThread the cord up through the cap, and push the cap down onto the nose tip. Run two strips of tape from the nose, over the cap beside the cord, and down to the nose again.\nSwap any that stay squashed.",
-   "moves": [
-    {
-     "add": "boots[0]",
-     "on": "feet[0]",
-     "from": "-z"
-    },
-    {
-     "add": "boots[1]",
-     "on": "feet[1]",
-     "from": "-z"
-    },
-    {
-     "add": "boots[2]",
-     "on": "feet[2]",
-     "from": "-z"
-    },
-    {
-     "add": "boots[3]",
-     "on": "feet[3]",
-     "from": "-z"
-    },
-    {
-     "add": "nose_cap",
-     "on": "nose_tip",
-     "from": "+z"
-    }
-   ]
-  },
-  {
    "title": "Weigh the feet",
-   "note": "Do this with the foam on. Battery in, tube on, nothing plugged in.\nLay a thin board across a kitchen scale and zero it. Stand two neighboring feet on the board, and the other two on something just as high.\nWeigh all four sides like that. Each side and the one opposite should agree within 10 g. If not, tape a coin or two to the lighter feet.\nOut of balance, the rocket slides sideways on its own.",
+   "note": "Battery in, tube on, nothing plugged in.\nLay a thin board across a kitchen scale and zero it. Stand two neighboring feet on the board, and the other two on something just as high.\nWeigh all four sides like that. Each side and the one opposite should agree within 10 g. If not, tape a coin or two to the lighter feet.\nOut of balance, the rocket slides sideways on its own.",
    "show": [
     "feet",
-    "legs",
-    "boots"
+    "legs"
    ]
   },
   {
-   "title": "Get ready to fly on the cord",
-   "note": "Wait for calm air. Never fly in more than a light breeze, about 3 m/s (7 mph), when leaves just rustle. At 5 m/s (11 mph), the simulator blew it away in three runs out of five.\nUse a flat, hard, clean floor. Nothing loose within 2 m, nobody within 5 m, and glasses on.\nRun the cord straight up, with a short loop of bungee in it, to something that holds 20 kg at least 1.5 m above the nose. Leave about 60 mm of slack. It's meant to stop a fall onto its side."
+   "title": "Get ready to fly on the string",
+   "note": "Wait for calm air. Never fly in more than a light breeze, about 3 m/s (7 mph), when leaves just rustle. At 5 m/s (11 mph), the simulator blew it away in three runs out of five.\nUse a flat, hard, clean floor. Nothing loose within 2 m, nobody within 5 m, and glasses on.\nTie the long cord to the loop on the nose. Run it straight up, with a short loop of bungee in it, to something that holds 20 kg at least 1.5 m above the nose. Leave about 60 mm of slack. It's meant to stop a fall onto its side."
   },
   {
-   "title": "Fly it by hand, on the cord",
-   "note": "Fuse in, battery last. Stand 5 m behind it, on the flight controller's side, so that its left is your left.\nHold Create and Triangle for 2 seconds, until the light flashes orange: stage 2. It goes back to stage 1 each time you unplug it.\nThen hold Options for a second. The light stays orange. Nudge the left stick up: it should rise to about 0.5 m and hold its height.\nKeep it below 0.8 m. Any higher, the slack cord could reach the propellers.\nIt can't hold its place by itself. Push the right stick gently toward where it should go, in small pushes. If you have to keep pushing one way, it slowly takes that over.\nCircle lands it. Keep steering until the feet touch, then press Cross.\nIf it leans hard or gets away from you, press Cross at once. From this height the boots are meant to take the drop.\nTake the cord off only after many dull flights in a row. It weighs over 250 g, so check the drone rules before you fly outdoors."
+   "title": "Fly it by hand, on the string",
+   "note": "Fuse in, battery last. Stand 5 m behind it, on the flight controller's side, so that its left is your left.\nHold Create and Triangle for 2 seconds, until the light flashes orange: stage 2. It goes back to stage 1 each time you unplug it.\nThen hold Options for a second. The light stays orange. Nudge the left stick up: it should rise to about 0.5 m and hold its height.\nKeep it below 0.8 m. Any higher, the slack string could reach the propellers.\nIt can't hold its place by itself. Push the right stick gently toward where it should go, in small pushes. If you have to keep pushing one way, it slowly takes that over.\nCircle lands it. It can't sense the floor, so it sinks slowly all the way, at about 0.4 m/s. That's meant to land no harder than a drop from 1 cm. A second or two after the feet touch, it should switch itself off. Keep steering until then, and press Cross if it doesn't.\nIf it leans hard or gets away from you, press Cross at once. The legs are meant to take the drop from this height.\nOnly after many dull flights in a row, take out the string and screw on the smooth nose. The rocket weighs over 250 g, so check the drone rules before you fly outdoors."
   },
   {
    "title": "After every run",
@@ -1831,7 +1693,7 @@
   },
   {
    "title": "After a crash",
-   "note": "Press Cross, and wait until both propellers have stopped. Unplug the battery first, take the body tube off and look at it. If it's dented, puffy or warm, put it outside on concrete and don't use it again.\nTurn both shafts by hand: they should run true and quiet. Look along every blade edge. Never fly or glue a cracked one.\nFlex each leg. Look for white lines or cracks in the hub around the legs, in the fork and in the deck. Wiggle the motor: nothing should rattle.\nSwap whatever is cracked.\nThen repeat \"Check every direction\" without propellers, before the next run.",
+   "note": "Press Cross, and wait until both propellers have stopped. Unplug the battery first, take the body tube off and look at it. If it's dented, puffy or warm, put it outside on concrete and don't use it again.\nTurn both shafts by hand: they should run true and quiet. Look along every blade edge. Never fly or glue a cracked one.\nFlex each leg. Look for white lines or cracks in the feet, in the hub around the legs, where the motor's mount hangs from it, in the fork and in the deck. Wiggle the motor: nothing should rattle.\nSwap whatever is cracked.\nThen repeat \"Check every direction\" without propellers, before the next run.",
    "show": [
     "battery",
     "motor",
@@ -1841,7 +1703,7 @@
   },
   {
    "title": "Swap what broke",
-   "note": "Battery unplugged, fuse out. Wear gloves: a broken carbon tube has sharp splinters.\nLeg: loosen the one screw at that corner, pull the leg out, and push in a spare until it stops. Turn it until its foot sits flat, then tighten. That screw also grips a body rod, so do one corner at a time.\nNose with its tip: two screws. Body tube: two screws. Boots and cap: peel off the tape.\nFor anything deeper inside, go through these steps backward.\nMake a new spare right away.",
+   "note": "Battery unplugged, fuse out. Wear gloves: a broken carbon rod has sharp splinters.\nLeg: loosen the one screw at that corner, pull the leg out, and push in a spare until it stops. Turn it until its foot sits flat, then tighten. That screw also grips a body rod, so do one corner at a time.\nNose with its tip: two screws. Body tube: two screws.\nFor anything deeper inside, go through these steps backward.\nMake a new spare right away.",
    "show": [
     "legs",
     "feet",
@@ -1852,15 +1714,15 @@
   },
   {
    "title": "Later: clip on the downward sensor",
-   "note": "This is an add-on. Flying by hand doesn't need it. Keep the propellers off for this step and the next.\nMeasure the sensor ({sensor.w as length} × {sensor.long as length} here, with its screws {sensor.hole_w as length} and {sensor.hole_long as length} apart). If yours is different, change its size in the model. Then print its clip.\nFix the sensor to its clip with two of its own corner screws, or with two zip ties round its ends, clear of the lenses.\nIt goes on the back left leg, as you stand behind the rocket. Wrap a layer of tape round the leg {(main.foot_r - main.sensor_r) / sin(main.lean) - 36.9 mm as length} above the foot, so that the clip can't creep, and tie it on with two zip ties.\nThe lenses look straight down, and the sensor's arrow points to the front.\nIts four wires run up the leg to the plug marked TEL1, beside the RC one: 5 V, ground, its TX to Rx and its RX to Tx. Tape them along the top of the leg, and down right beside the clip, so that it can't swing into the propellers if it comes loose. Snip the ties' ends.",
+   "note": "This is an add-on. Flying by hand doesn't need it. Keep the propellers off for this step and the next.\nMeasure the sensor ({sensor.w as length} × {sensor.long as length} here, with its screws {sensor.hole_w as length} and {sensor.hole_long as length} apart). If yours is different, change its size in the model. Then print its clip.\nFix the sensor to its clip with two of its own corner screws, or with two zip ties round its ends, clear of the lenses.\nIt goes on the back left leg, as you stand behind the rocket. Wrap a layer of tape round the leg {(main.foot_r - main.sensor_r) / sin(main.lean) - 34.5 mm as length} above the foot, so that the clip can't creep, and tie it on with two zip ties.\nThe lenses look straight down, and the sensor's arrow points to the front.\nIts four wires run up the leg to the plug marked TEL1, beside the RC one: 5 V, ground, its TX to Rx and its RX to Tx. Tape them along the top of the leg, and down right beside the clip, so that it can't swing into the propellers if it comes loose. Snip the ties' ends.",
    "moves": [
     {
      "add": "sensor_clip",
      "on": "legs[0]",
      "from": [
-      -0.4438,
-      -0.4438,
-      -0.7785
+      -0.4446,
+      -0.4446,
+      -0.7776
      ]
     },
     {
@@ -1914,37 +1776,37 @@
       [
        "116 mm",
        "139 mm",
-       "131 mm"
+       "181.5 mm"
       ],
       [
        "104 mm",
        "104 mm",
-       "168 mm"
+       "218.5 mm"
       ],
       [
        "72.6 mm",
        "72.6 mm",
-       "197 mm"
+       "247.5 mm"
       ],
       [
        "52 mm",
        "56 mm",
-       "233 mm"
+       "283.5 mm"
       ],
       [
        "26 mm",
        "30 mm",
-       "270 mm"
+       "320.5 mm"
       ],
       [
        "15 mm",
        "22 mm",
-       "284 mm"
+       "334.5 mm"
       ],
       [
        "6 mm",
        "15 mm",
-       "280 mm"
+       "330.5 mm"
       ]
      ]
     }
@@ -1952,7 +1814,7 @@
   },
   {
    "title": "Later: check the sensor by hand",
-   "note": "Still no propellers. If the sensor's protocol can be set, choose Mav_APM.\nLoad the settings file 2-sensor, restart the board, load it again and restart. Set RNGFND1_GNDCLR to the height of its lenses above the floor in meters, boots included: about {(sensor.zmin - boots.zmin) / 1000 mm:2}.\nIn QGroundControl, open Analyze Tools, then MAVLink Inspector. The distance should grow as you lift the rocket. If it stays blank on USB, use the battery and don't arm it.\nCarry the rocket forward over a patterned floor: under OPTICAL_FLOW, flow_comp_m_y should go above 0. Carry it to its right: flow_comp_m_x should go below 0.\nIf both go the wrong way, set FLOW_ORIENT_YAW to 18000. If they've swapped places, try 9000, then -9000. A sensor that's turned wrong would drive the rocket away.\nWeigh the feet again, and start over on the cord. This is stage 3: hold Create and Circle for 2 seconds, until the light flashes green. A few seconds after you switch it on, the light turns green, and it's meant to hold its place by itself.",
+   "note": "Still no propellers. If the sensor's protocol can be set, choose Mav_APM.\nLoad the settings file 2-sensor, restart the board, load it again and restart. Set RNGFND1_GNDCLR to the height of its lenses above the floor in meters, about {sensor.zmin / 1000 mm:2}.\nIn QGroundControl, open Analyze Tools, then MAVLink Inspector. The distance should grow as you lift the rocket. If it stays blank on USB, use the battery and don't arm it.\nCarry the rocket forward over a patterned floor: under OPTICAL_FLOW, flow_comp_m_y should go above 0. Carry it to its right: flow_comp_m_x should go below 0.\nIf both go the wrong way, set FLOW_ORIENT_YAW to 18000. If they've swapped places, try 9000, then -9000. A sensor that's turned wrong would drive the rocket away.\nWeigh the feet again, and start over on the string. This is stage 3: hold Create and Circle for 2 seconds, until the light flashes green. A few seconds after you switch it on, the light turns green, and it's meant to hold its place by itself.",
    "show": [
     "sensor"
    ]
