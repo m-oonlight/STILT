@@ -3,7 +3,7 @@ part "Battery strap" {
   material "Nylon webbing" (density: 0.0007 g/mm3)
   color "#ff7a1a"
   bought
-  designation "Hook-and-loop battery strap, 20 x 250 mm"
+  designation "Hook-and-loop battery straps, 20 x 230 mm: two, joined end to end"
   param inner_w: length = 40.4 mm "Around the frame, width"
   param inner_d: length = 29.2 mm "Around the frame, depth"
   param wide: length = 20 mm in 15..25 mm "Strap width"

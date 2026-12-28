@@ -1703,7 +1703,7 @@
   },
   {
    "title": "Strap in the battery",
-   "note": "Stand it on the deck between the two sides of the cord, leads down through the front of the opening.\nThe strap goes over its top and under the deck, through the two slots. Pull it tight.\nDon't plug it in yet.",
+   "note": "Stand it on the deck between the two sides of the cord, leads down through the front of the opening.\nOne 230 mm strap would barely close, so join two: feed one's tail through the other's buckle, and press at least 5 cm of it back onto itself.\nThe strap goes over the battery's top and under the deck, through the two slots. Keep the joint and the buckle away from the slots.\nPull it tight, press at least 5 cm of the end onto itself, and trim the rest. Tug on the battery: it shouldn't lift or slide.\nDon't plug it in yet.",
    "moves": [
     {
      "add": "battery",

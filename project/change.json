@@ -1,4 +1,4 @@
 {
- "title": "Choose the stage on the gamepad",
- "reason": "The ESP32's USB socket can't be reached once it's in the rocket."
+ "title": "Join two battery straps",
+ "reason": "One strap is too short to go round the battery lengthwise."
 }
