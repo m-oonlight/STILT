@@ -1,4 +1,4 @@
 {
- "title": "Steps and tests updated",
- "reason": "The build steps and strength tests now match the design without foam."
+ "title": "Landing step corrected",
+ "reason": "The flying step now gives the touchdown speed and switch-off time from the latest simulation."
 }
