@@ -766,7 +766,7 @@
     "at": [
      0,
      0,
-     "0 mm - boots.zmin"
+     "0 mm - feet.zmin"
     ]
    },
    "electronics": {
@@ -1075,7 +1075,7 @@
     "at": [
      0,
      0,
-     "0 mm - boots.zmin"
+     "0 mm - feet.zmin"
     ]
    },
    "props": {

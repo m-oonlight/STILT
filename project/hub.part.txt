@@ -2,11 +2,11 @@ partdown 3
 part "Leg hub" {
   material "PETG"
   color "#5d6269"
-  made by print(walls: 5, infill: 65)
+  made by print(walls: 5, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
-  param foot_r: length = 340 mm in 325..350 mm "Feet from the center"
-  param base_z: length = 218 mm in 212..235 mm "Hub above the ground"
+  param foot_r: length = 352 mm in 325..365 mm "Lower ends of the legs from the center"
+  param base_z: length = 228.5 mm in 210..250 mm "Hub above the legs' lower ends"
   param top_d: length = 76 mm in 75..84 mm "Hub diameter"
   param tall: length = 43 mm in 42..48 mm "Hub height"
   param tube_d: length = 6 mm in 5..6.4 mm "Carbon tube diameter"
@@ -15,8 +15,9 @@ part "Leg hub" {
   param ear_gap: length = 48 mm in 47..52 mm "Gap between the ears"
   param ear_t: length = 5 mm in 4.5..7 mm "Ear thickness"
   param slip: length = 0.2 mm in 0..0.5 mm "Extra room for the tubes"
-  param web_t: length = 3.4 mm in 2.8..7 mm "Cross web thickness"
-  param socket_w: length = 16 mm in 14..20 mm "Leg socket width at the mouth"
+  param web_t: length = 5 mm in 2.8..7 mm "Cross web thickness"
+  param tie_w: length = 8 mm in 6..10 mm "Strip under the webs, width"
+  param socket_w: length = 17 mm in 14..20 mm "Leg socket width at the mouth"
   param socket_long: length = 35 mm in 30..44 mm "Leg socket length"
 
   // The leg's lean from upright comes from where the foot stands.
@@ -40,6 +41,9 @@ part "Leg hub" {
     half = path([24.5 mm, 0], line([R - 4.6 mm, 0]), arc([R, 30 mm], radius: 100 mm, way: ccw), line([R, tall]), line([R - 2 mm, tall]), line([R - 2 mm, 30 mm]), arc([R - 5.4 mm, 8.6 mm], radius: 70 mm, way: cw), line([24.5 mm, 0.6 mm]))
   }
   bowl = revolve(bowl_half, axis: y)
+  // why: a wider rim at the bottom, so that the ears' ends and the fins stand on it. A drop would start a tear where they met a thin edge.
+  sketch rim_half on xz { half = polygon([[28 mm, 0], [36.8 mm, 0], [36.8 mm, 1.5 mm], [35.6 mm, 9.5 mm], [33.4 mm, 9.5 mm]]) }
+  rim = revolve(rim_half, axis: y)
 
   // One leg socket that thins toward its mouth. Then the other three, blended into the bowl.
   frame root = place(origin: leg(-8 mm, 0), z: along, x: side)
@@ -49,16 +53,16 @@ part "Leg hub" {
   sketch s0 on root { outline = rect(17 mm, 19 mm, corner: 6 mm) }
   sketch s1 on waist { outline = rect(max(17.6 mm, socket_w), 19.6 mm, corner: 6.5 mm) }
   sketch s2 on neck { outline = rect(max(16.2 mm, socket_w), 17.6 mm, center: [0, -0.2 mm], corner: 6.8 mm) }
-  sketch s3 on mouth { outline = rect(socket_w, 14.4 mm, corner: 6.8 mm) }
+  sketch s3 on mouth { outline = rect(socket_w, 15.4 mm, center: [0, 0.4 mm], corner: 7 mm) }
   arm = loft([s0, s1, s2, s3])
   arms = spin(arm, count: 4, about: z)
   flow = fillet(edges(arm.sides, bowl.sides, near: [31.6 mm, 20.1 mm, 19.3 mm]) + edges(arms.sides, bowl.sides, near: [-20.1 mm, 31.6 mm, 19.3 mm]) + edges(arms.sides, bowl.sides, near: [-31.6 mm, -20.1 mm, 19.3 mm]) + edges(arms.sides, bowl.sides, near: [20.1 mm, -31.6 mm, 19.3 mm]), 3 mm)
 
   // why: the pillars are this wide because a fall on its side pulls hardest on the clamp screws' holes.
   // Pillars that hold the body rods, right beside the leg sockets.
-  sketch block_plan on xy(tall) { block = slot(from: [c45 * rr, c45 * rr], to: [c45 * (rr + 6 mm), c45 * (rr + 6 mm)], width: 15 mm) & circle(d: top_d) }
+  sketch block_plan on xy(tall) { block = slot(from: [c45 * rr, c45 * rr], to: [c45 * (rr + 6 mm), c45 * (rr + 6 mm)], width: 16 mm) & circle(d: top_d) }
   block = extrude(block_plan, 25 mm, down: true)
-  sketch block_foot on xy(tall - 25 mm) { foot = slot(from: [c45 * rr, c45 * rr], to: [c45 * (rr + 6 mm), c45 * (rr + 6 mm)], width: 15 mm) & circle(d: top_d) }
+  sketch block_foot on xy(tall - 25 mm) { foot = slot(from: [c45 * rr, c45 * rr], to: [c45 * (rr + 6 mm), c45 * (rr + 6 mm)], width: 16 mm) & circle(d: top_d) }
   sketch block_tip on xy(4 mm) { tip = slot(from: [c45 * (rr - 2 mm), c45 * (rr - 2 mm)], to: [c45 * (rr + 3 mm), c45 * (rr + 3 mm)], width: 5 mm) }
   pillar = loft([block_foot, block_tip])
   blocks = spin(block + pillar, count: 4, about: z)
@@ -68,9 +72,17 @@ part "Leg hub" {
   web_a = extrude(web_plan_a, web_t, both: true)
   sketch web_plan_b on diag_b { web = polygon([[1 mm - R, tall], [1 mm - R, 20 mm], [5.6 mm - R, 0], [R - 5.6 mm, 0], [R - 1 mm, 20 mm], [R - 1 mm, tall]]) }
   web_b = extrude(web_plan_b, web_t, both: true)
+  // why: a drop pulls hardest along the bottom, from each leg to the opposite one. This strip takes that pull straight through, where a sharp corner beside the thin web would tear first. Its top slopes, so it prints without supports.
+  let tie_side = formula(w, is: polygon([[-w / 2, 0], [w / 2, 0], [w / 2, 3 mm], [web_t / 2, 3 mm + (w - web_t) / 2], [-web_t / 2, 3 mm + (w - web_t) / 2], [-w / 2, 3 mm]]))
+  frame along_a = place(origin: [0, 0, 0], z: [c45, c45, 0], x: [-c45, c45, 0])
+  frame along_b = place(origin: [0, 0, 0], z: [-c45, c45, 0], x: [-c45, -c45, 0])
+  sketch tie_plan_a on along_a { tie = tie_side(tie_w) }
+  tie_a = extrude(tie_plan_a, 2 * R - 12 mm, both: true)
+  sketch tie_plan_b on along_b { tie = tie_side(tie_w) }
+  tie_b = extrude(tie_plan_b, 2 * R - 12 mm, both: true)
   // Outside the bowl the web goes on as a thicker fin under each leg socket.
   sketch fin_plan on diag_a { fin = polygon([[29 mm, 0], [33.2 mm, 0], [sx(socket_long - 1.2 mm, -6.7 mm), sz(socket_long - 1.2 mm, -6.7 mm)], [sx(socket_long - 0.6 mm, -4 mm), sz(socket_long - 0.6 mm, -4 mm)], [46 mm, 14 mm], [32 mm, 24 mm], [29 mm, 24 mm]]) }
-  fin = extrude(fin_plan, 6.5 mm, both: true)
+  fin = extrude(fin_plan, tie_w, both: true)
   fins = spin(fin, count: 4, about: z)
   // A shoulder over each leg socket, where a fall on its side bends the leg hardest.
   sketch shoulder_plan on diag_a { shoulder = polygon([[33 mm, tall], [39 mm, tall], [51 mm, 28.5 mm], [46 mm, 28.5 mm], [36 mm, 36 mm]]) }
@@ -79,17 +91,29 @@ part "Leg hub" {
   // A flat strip along the top of the webs keeps them from buckling sideways.
   sketch strip_plan on xy(tall) {
     arm = turn(rect(rod_circle, 7 mm), 45 deg)
-    pad = slot(from: [c45 * rr, c45 * rr], to: [c45 * (rr + 6 mm), c45 * (rr + 6 mm)], width: 15 mm)
+    pad = slot(from: [c45 * rr, c45 * rr], to: [c45 * (rr + 6 mm), c45 * (rr + 6 mm)], width: 16 mm)
     strip = round(arm + turn(arm, 90 deg) + spin(pad, count: 4), 4 mm) & circle(d: top_d)
   }
   strips = extrude(strip_plan, 5.4 mm, down: true)
 
   // Ears that carry the upper tilt axis, front and back.
-  sketch ear_plan on xz { ear = round(slot(from: [0, 0], to: [0, -pivot_drop], width: 29 mm, end_width: 21 mm) + rect(60 mm, 20 mm, center: [0, 10 mm]), 7 mm) & rect(38 mm, 60 mm, center: [0, -29 mm]) }
+  sketch ear_plan on xz { ear = round(slot(from: [0, 0], to: [0, -pivot_drop], width: 29 mm, end_width: 24.5 mm) + rect(60 mm, 20 mm, center: [0, 10 mm]), 1.5 mm) & rect(30 mm, 60 mm, center: [0, -29 mm]) }
   front_ear = extrude(ear_plan, ear_t, from: ear_gap / 2)
   back_ear = extrude(ear_plan, ear_t, from: -ear_gap / 2 - ear_t)
+  // why: a drop bends the ears hardest where they leave the bowl, so they're thicker there, over their whole width.
+  let heel = formula(w, a, b, is: rect(w, ear_t + a + b, center: [0, (a - b - ear_t - ear_gap) / 2]))
+  sketch heel_top on xy(1 mm) { heel = heel(30 mm, 3.8 mm, 4 mm) }
+  sketch heel_mid on xy(-4 mm) { heel = heel(28.2 mm, 1.7 mm, 2.9 mm) }
+  sketch heel_low on xy(-9 mm) { heel = heel(27.2 mm, 0 mm, 1.5 mm) }
+  sketch heel_end on xy(-15 mm) { heel = heel(26 mm, 0 mm, 0.1 mm) }
+  ear_heel = loft([heel_top, heel_mid, heel_low, heel_end])
+  back_ear_heel = mirror(ear_heel, across: xz)
+  sketch hem_top on xy(0.5 mm) { hem = rect(33.4 mm, ear_t + 7.8 mm, center: [0, -ear_gap / 2 - ear_t / 2 - 0.1 mm], corner: 2 mm) }
+  sketch hem_low on xy(-1.8 mm) { hem = rect(28.8 mm, ear_t + 5 mm, center: [0, -ear_gap / 2 - ear_t / 2 - 0.2 mm], corner: 1 mm) }
+  ear_hem = loft([hem_top, hem_low])
+  back_ear_hem = mirror(ear_hem, across: xz)
   // Their roots reach up into the bowl, sloped so that they print without supports.
-  sketch root_side on yz { back = polygon([[24 mm, 6 mm], [24 mm, -0.5 mm], [29 mm, -0.5 mm], [30 mm, 12 mm]]) + polygon([[-24 mm, 6 mm], [-24 mm, -0.5 mm], [-29 mm, -0.5 mm], [-30 mm, 12 mm]]) }
+  sketch root_side on yz { back = polygon([[20 mm, 3.4 mm], [20 mm, 0], [30 mm, 0], [30 mm, 12 mm], [28.6 mm, 12 mm]]) + polygon([[-20 mm, 3.4 mm], [-20 mm, 0], [-30 mm, 0], [-30 mm, 12 mm], [-28.6 mm, 12 mm]]) }
   ear_roots = extrude(root_side, 32 mm, both: true)
   // Two stubs that the gimbal block's wing meets flat at the end of its travel.
   use gimbal = part("gimbal_block.part")
@@ -128,6 +152,14 @@ part "Leg hub" {
   sketch slit_plan on diag_a { slit = polygon([[rr, tall + 1 mm], [rr, tall - 16 mm], [sx(-3 mm, 0), sz(-3 mm, 0)], [sx(4 mm, 0), sz(4 mm, 0)], [sx(4 mm, 18 mm), sz(4 mm, 18 mm)], [sx(4 mm, 18 mm), tall + 1 mm]]) }
   slit = cut(slit_plan, depth: 1.6 mm, both: true)
   slits = spin(slit, count: 4, about: z)
+  // why: a drop starts a tear at a slit's square end, so it ends in a round hole.
+  sketch relief_plan on along_a { relief = circle(d: 3.4 mm, center: [0, tall - 15.4 mm]) }
+  relief = cut(relief_plan, from: 26 mm, depth: 8 mm)
+  reliefs = spin(relief, count: 4, about: z)
+  frame slit_end = place(origin: leg(4 mm, 22 mm), z: [c45 * cos(lean), c45 * cos(lean), sin(lean)], x: side)
+  sketch slit_end_plan on slit_end { round_end = circle(d: 2.8 mm) }
+  slit_end_hole = cut(slit_end_plan, depth: 22 mm)
+  slit_end_holes = spin(slit_end_hole, count: 4, about: z)
   sketch screw_plan on diag_a { screw = circle(d: 3.3 mm, center: [pr, pz]) }
   screw_hole = cut(screw_plan, depth: 40 mm, both: true)
   screw_holes = spin(screw_hole, count: 4, about: z)

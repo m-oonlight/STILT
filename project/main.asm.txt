@@ -1,35 +1,34 @@
 partdown 3
 assembly "Electric hopper rocket" {
-  param foot_r: length = 340 mm in 325..350 mm "Feet from the center"
-  param hub_z: length = 218 mm in 212..235 mm "Hub above the ground"
+  param foot_r: length = 352 mm in 325..365 mm "Lower ends of the legs from the center"
+  param hub_z: length = 268.5 mm in 250..285 mm "Hub above the ground"
+  param ankle: length = 40 mm in 30..50 mm "Height of the feet"
   param tube_long: length = 126 mm in 60..170 mm "Body tube under the nose"
   param sensor_r: length = 180 mm in 178..186 mm "Downward sensor from the center"
+  param string_hole: length = 5.5 mm in 0..6 mm "Hole in the nose for the string (0 for the smooth nose)"
 
   // The legs' lean and length, and the body rods' length, follow from where the feet stand and what is stacked on the hub.
-  let lean = atan2(foot_r - 36 mm, hub_z + 27 mm)
-  let leg_long = (hub_z + 27 mm) / cos(lean) + 3 mm - 9.4 mm
+  // why: these sizes give legs of 400 mm, as they're sold, so nobody has to cut them. A steeper lean would bring the legs too close to the tilted propellers.
+  let lean = atan2(foot_r - 36 mm, hub_z + 27 mm - ankle)
+  let leg_long = (hub_z + 27 mm - ankle) / cos(lean) + 3 mm - 9.4 mm
   let board_foot = 24.4 mm
   let board_h = 100 mm
   let deck_top = board_foot + board_h + 0.2 mm + 11 mm
   let rods_long = 22 mm + deck_top - 0.5 mm
 
-  use hub = part("hub.part", foot_r: foot_r, base_z: hub_z)
+  use hub = part("hub.part", foot_r: foot_r, base_z: hub_z - ankle)
   frame hub_place = place(origin: [0, 0, hub_z], z: [0, 0, 1], x: [1, 0, 0])
   joint hub_fix = fixed(hub_place, hub.base, same_way: true)
 
   use legs = part("leg.part", long: leg_long, copies: 4)
   joint leg_fix = fixed(hub.leg_seats, legs.foot, same_way: true)
-  use feet = part("foot.part", lean: lean, copies: 4)
+  use feet = part("foot.part", lean: lean, tall: ankle, copies: 4)
   joint foot_fix = fixed(legs.tip, feet.seat)
-  // why: in a drop of a few feet the legs alone bend so far that the motor's tip reaches the floor. The foam boots are meant to stop that.
-  // They only tape on, so that they can be swapped after a crash. The ground is at the feet's soles without them, and at the boots' with them.
-  use boots = part("boot.part", copies: 4)
-  joint boot_fix = fixed(feet.print_bed, boots.top)
   // why: with nothing watching the floor, it would slide off sideways as soon as it hovers.
   // The sensor hangs under a back leg with nothing in its view. Its clip ties on, so it can come last.
   // why: this far out, the propellers stay as far from it as from the leg, even with the motor tilted fully that way.
   use sensor_clip = part("sensor_clip.part", lean: lean)
-  frame sensor_place = place(origin: [sqrt(0.5) * sensor_r, sqrt(0.5) * sensor_r, (foot_r - sensor_r) / tan(lean) - sensor_clip.leg_up], z: [0, 0, 1], x: [1, 0, 0])
+  frame sensor_place = place(origin: [sqrt(0.5) * sensor_r, sqrt(0.5) * sensor_r, (foot_r - sensor_r) / tan(lean) + ankle - sensor_clip.leg_up], z: [0, 0, 1], x: [1, 0, 0])
   joint sensor_clip_fix = fixed(sensor_place, sensor_clip.seat, same_way: true)
   use sensor = part("sensor.part")
   joint sensor_fix = fixed(sensor_clip.seat, sensor.back, same_way: true)
@@ -111,10 +110,9 @@ assembly "Electric hopper rocket" {
   joint tube_fix = fixed(deck.nose_seat, body_tube.seat, same_way: true)
   use nose = part("nose.part")
   joint nose_fix = fixed(body_tube.nose_seat, nose.seat, same_way: true)
-  use nose_tip = part("nose_tip.part")
+  // why: two whole noses swap over with the two nose screws: one with a hole for the string, and a smooth one for later. This size switches between them.
+  use nose_tip = part("nose_tip.part", cord_d: string_hole)
   joint nose_tip_fix = fixed(nose.seat, nose_tip.seat, same_way: true)
-  use nose_cap = part("nose_cap.part")
-  joint nose_cap_fix = fixed(nose_tip.seat, nose_cap.on_nose, same_way: true)
   use board_screws = part("screw.part", long: 16 mm, copies: 2)
   joint board_screw_fix = fixed(collar.screw_heads, board_screws.under_head, same_way: true)
   use board_nuts = part("plain_nut.part", copies: 2)

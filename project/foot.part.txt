@@ -2,24 +2,38 @@ partdown 3
 part "Foot" {
   material "PETG"
   color "#5d6269"
-  made by print(walls: 4, infill: 50)
+  made by print(walls: 4, infill: 100)
   or made by print, material "TPU"
-  param lean: angle = 48.5 deg in 40..56 deg "Leg angle from upright"
-  param tube_d: length = 6 mm in 5..8 mm "Leg tube diameter"
-  param pad_d: length = 24 mm in 18..34 mm "Pad diameter"
+  param lean: angle = 51 deg in 40..56 deg "Leg angle from upright"
+  param tube_d: length = 6 mm in 5..8 mm "Leg rod diameter"
+  param tall: length = 40 mm in 30..50 mm "Leg's end above the floor"
+  param out: length = 12 mm in 6..18 mm "Middle of the sole, out from the leg's end"
+  param sole: length = 20 mm in 16..30 mm "Sole length"
+  param ankle_w: length = 10.2 mm in 9..16 mm "Ankle width"
+  param thick: length = 9.8 mm in 9.4..14 mm "Thickness"
 
-  // The leg's axis meets the ground at the origin and rises toward -X.
+  // why: it stands the rocket this much higher, so that in a hard drop the legs have room to bend before the motor's tip reaches the floor. It takes the place of foam blocks.
+  // why: a foot that hits the floor and slides gets pushed up and inward. The ankle leans that way, so the push runs along it instead of folding it. It's light, because a heavy foot makes the first knock harder for the motor's mount.
+  // The leg's axis ends above the origin, at the height `tall`, and rises toward -X.
+  let u = [-sin(lean), cos(lean)]
+  let n = [cos(lean), sin(lean)]
   let up = [-sin(lean), 0, cos(lean)]
-  let on_leg = formula(s, is: [-s * sin(lean), 0, s * cos(lean)])
-  sketch pad_plan on xy { pad = circle(d: pad_d, center: [-3 mm, 0]) }
-  pad = extrude(pad_plan, 3 mm)
-  sketch ankle on xy(2 mm) { outline = circle(d: pad_d - 5 mm, center: [-4 mm, 0]) }
-  frame collar = place(origin: on_leg(26 mm), z: up, x: [0, 1, 0])
-  sketch cuff on collar { outline = circle(d: tube_d + 5 mm) }
-  boot = loft([ankle, cuff])
-  sole_edge = chamfer(edges(pad.bottom, pad.sides), 0.8 mm)
-  frame seat = place(origin: on_leg(9.4 mm), z: up, x: [0, 1, 0])
-  frame print_bed = place(pad.bottom, at: [0, 0])
+  let on_leg = formula(s, h, is: [s * u[0] + h * n[0], tall + s * u[1] + h * n[1]])
+  let half = tube_d / 2 + 2.2 mm
+  // A place on the ankle: z up from the floor, w out from its middle line, which runs from the sole to the leg's end.
+  let ankle = formula(z, w, is: [out - (out + 1 mm) * z / (tall + 2 mm) + w, z])
+  let w = ankle_w / 2 * 1.05
+  sketch side on xz(-thick / 2) {
+    outline = path([out - sole / 2 + 1.5 mm, 0], line([out + sole / 2 - 1.5 mm, 0]), arc([out + sole / 2 - 0.6 mm, 2.8 mm], radius: 1.7 mm, way: ccw), spline([ankle(11 mm, w), ankle(tall * 0.6, w), on_leg(7 mm, half)], smooth: end), line(on_leg(22.6 mm, half)), arc(on_leg(23.6 mm, half - 1 mm), radius: 1 mm, way: ccw), line(on_leg(23.6 mm, 1 mm - half)), arc(on_leg(22.6 mm, -half), radius: 1 mm, way: ccw), line(on_leg(12 mm, -half)), spline([ankle(tall * 0.62, -w), ankle(11 mm, -w), [out - sole / 2 + 0.6 mm, 2.8 mm]], smooth: start), arc([out - sole / 2 + 1.5 mm, 0], radius: 1.7 mm, way: ccw))
+  }
+  blade = extrude(side, thick)
+  soft_edges = chamfer(edges(blade.start) + edges(blade.end), 0.8 mm)
+
+  frame collar = place(origin: [on_leg(23.6 mm, 0)[0], 0, on_leg(23.6 mm, 0)[1]], z: up, x: [0, 1, 0])
   sketch bore_plan on collar { bore = circle(d: tube_d + 0.2 mm) }
-  bore = cut(bore_plan, depth: 17 mm)
+  bore = cut(bore_plan, depth: 14.6 mm)
+  frame seat = place(origin: [on_leg(9.4 mm, 0)[0], 0, on_leg(9.4 mm, 0)[1]], z: up, x: [0, 1, 0])
+  frame on_floor = place(origin: [out, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // why: it prints lying on its side, so that its layers run along it and a hard landing can't pull them apart.
+  frame print_bed = place(blade.start, at: [0, 0])
 }

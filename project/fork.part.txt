@@ -2,7 +2,7 @@ partdown 3
 part "Motor fork" {
   material "PETG"
   color "#5d6269"
-  made by print(walls: 4, infill: 40)
+  made by print(walls: 4, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
   param span: length = 48 mm in 47..54 mm "Gap between the arms"

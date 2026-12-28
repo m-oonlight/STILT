@@ -6,9 +6,10 @@ part "Nose, tip" {
   or made by print(process: "SLS"), material "PA12"
   use lower = part("nose.part")
   param tip_r: length = 6 mm in 5.5..10 mm "Radius where the round tip starts"
-  param cord_d: length = 5.5 mm in 4..6 mm "Hole for the safety cord"
+  param cord_d: length = 5.5 mm in 0..6 mm "Hole for the string (0 for a smooth tip)"
 
-  // The same arc as the lower half, closed by a round tip with a hole for the safety cord. It slides over the lower half's spigot and is glued there.
+  // The same arc as the lower half, closed by a round tip with a hole for the string. It slides over the lower half's spigot and is glued there.
+  // why: at 0 the hole closes. That makes the smooth tip, for when the rocket no longer hangs from a string.
   let base_r = lower.d / 2
   let big = (base_r * base_r + lower.long * lower.long) / (2 * base_r)
   let axis_x = base_r - big

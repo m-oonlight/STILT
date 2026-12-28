@@ -2,7 +2,7 @@ partdown 3
 part "Gimbal block" {
   material "PETG"
   color "#727882"
-  made by print(walls: 4, infill: 60)
+  made by print(walls: 4, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
   param servo_l: length = 23.4 mm in 22..26 mm "Servo pocket length"

@@ -1,14 +1,15 @@
 partdown 3
-part "Leg tube" {
-  material "Carbon fiber tube" (density: 0.00155 g/mm3)
+part "Leg rod" {
+  material "Carbon fiber rod" (density: 0.00155 g/mm3)
   color "#565b62"
-  made by saw
-  designation "Carbon fiber tube 6 x 4 mm, cut to {long:mm} mm"
-  param d: length = 6 mm in 5..8 mm "Outside diameter"
-  param bore: length = 4 mm in 3..7 mm "Inside diameter"
-  param long: length = 352.5 mm in 200..500 mm "Length"
-  sketch section on xy { ring = circle(d: d) - circle(d: bore) }
-  tube = extrude(section, long)
+  bought
+  designation "Solid carbon fiber rod, {d:mm} x {long:mm} mm"
+  // why: solid, not a tube. In a 1 m drop a woven tube of this size bends so far that the motor's tip hits the floor.
+  // rough: a round rod with its fibers along it, as sold for model planes.
+  param d: length = 6 mm in 5..8 mm "Diameter"
+  param long: length = 400 mm in 200..500 mm "Length"
+  sketch section on xy { rod = circle(d: d) }
+  rod = extrude(section, long)
   frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame tip = place(origin: [0, 0, long], z: [0, 0, 1], x: [1, 0, 0])
 }
