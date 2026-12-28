@@ -3,7 +3,7 @@ part "Battery" {
   material "Lithium polymer pack" (density: 0.00205 g/mm3)
   color "#3d6fb0"
   bought
-  mass 137 g
+  mass 139 g
   designation "3S 2200 mAh 50C LiPo with XT60, 75 x 34 x 26.5 mm"
   param w: length = 34 mm in 28..36 mm "Width"
   param t: length = 26.5 mm in 18..30 mm "Thickness"
