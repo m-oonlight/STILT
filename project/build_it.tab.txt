@@ -760,7 +760,7 @@
   },
   {
    "title": "Tie on the power parts",
-   "note": "First put the servo regulator's jumper on 7.4 V. Check it with the multimeter before a servo touches it.\nSolder one half of the XT60 to its leads. Use the half that fits your battery.\nThe fuse holder comes with its red wire in a loop. Cut that in the middle, so that each end has its own lead.\nThe regulator covers the four small screw heads. The fuse holder goes above it and the plug on top, with zip ties through the slots. Put a piece of double-sided foam tape under each: none of them is quite flat, and it keeps them from sliding under the ties.\nThe fuse holder's cap points forward. Its ties go over the round ends, not over the cap, so that you can open it and pull the fuse. The cap's strap is soft: the tie can sit beside its root or right on it. Leave the 40 A fuse out for now.",
+   "note": "First put the servo regulator's jumper on 7.4 V. Check it with the multimeter before a servo touches it.\nSolder one half of the XT60 to its leads. Use the half that fits your battery.\nThe fuse holder comes with its red wire in a loop. Cut that in the middle, so that each end has its own lead.\nThe regulator covers the four small screw heads. The fuse holder goes above it and the plug on top, with zip ties through the slots. Put a piece of double-sided foam tape under each: none of them is quite flat, and it keeps them from sliding under the ties.\nThe fuse holder's cap points forward. Its ties go over the round ends, not over the cap, so that you can open it and pull the fuse. The cap's strap is soft: the tie can sit beside its root or right on it. Leave the fuse out for now.",
    "moves": [
     {
      "on": "board",
@@ -1576,7 +1576,7 @@
   },
   {
    "title": "Power up without propellers",
-   "note": "Check with the multimeter that + and − aren't joined. Then put the fuse in.\nUnplug both servos, and connect the battery through the smoke stopper. If it trips or anything gets hot, unplug and find the short.\nMeasure 7.4 V at the regulator's output and 5 V between the ESP32's VIN and GND. Unplug the battery, and connect the servos again.",
+   "note": "Check with the multimeter that + and − aren't joined. Then put in the fuse marked 40: go by the number, which is on the purple one in this set. Put the smaller ones away. One of them could blow in the air, and the motor would stop.\nUnplug both servos, and connect the battery through the smoke stopper. If it trips or anything gets hot, unplug and find the short.\nMeasure 7.4 V at the regulator's output and 5 V between the ESP32's VIN and GND. Unplug the battery, and connect the servos again.",
    "show": [
     "battery_plug",
     "fuse"

@@ -5,11 +5,11 @@ part "Fuse holder" {
   bought
   mass 14 g
   designation "Inline ATC blade fuse holder, 12 AWG, with 40 A fuse"
-  // rough: sized from a photo of the real one, with the 19 mm spacing of a laptop's keys as the ruler. Good to about 2 mm. The cap's little strap isn't drawn.
+  // rough: its length, height and thickness were checked on the real one. The rest is sized from a photo, good to about 2 mm. The cap's little strap isn't drawn.
   // Its ties go over the two round collars, so only its length matters to the plate. The cap's strap starts on one of them.
   param long: length = 41 mm in 38..45 mm "Length, end to end of the black part"
   param tall: length = 34 mm in 28..40 mm "Height with the cap closed"
-  param thick: length = 12 mm in 9..18 mm "Thickness"
+  param thick: length = 10 mm in 8..18 mm "Thickness"
   let shoulder = 14.4 mm
   let wire_z = 4.8 mm
   // x is the thickness, y runs along the wire, and z goes up to the cap.
