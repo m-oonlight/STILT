@@ -6,8 +6,8 @@
  "migratedFrom": "qd64h2=1q4mjxj",
  "buy": [
   {
-   "name": "Two more solid carbon rods, 6 × 400 mm, for spare legs",
-   "note": "Solid, not hollow. They break first in a bad crash.\nHollow 6 × 4 mm tubes fit too, but they bend further. Ones with straight lines along them would barely get through a 1 m drop, and ones with a woven pattern wouldn't.",
+   "name": "Spare leg tube, carbon fiber, 6 mm outside, 4 mm inside, 400 mm long",
+   "note": "Not needed to start, but the legs break first in a bad crash.\nTake ones with the fibers running straight along the tube, like yours. Woven ones bend about twice as far.\nSolid 6 mm rods fit as well, and are meant to take a higher drop.",
    "count": 2
   },
   {
@@ -47,24 +47,26 @@
    "note": "Not solid-core wire: it cracks when it shakes."
   },
   {
-   "name": "3.5 mm gold bullet connectors, 6 pairs",
-   "note": "The motor's wires already end in the plugs, so you use only the sockets."
+   "name": "Motor cable, 16 AWG, 30 cm, with a 3.5 mm bullet plug on one end and a socket on the other",
+   "note": "The sockets fit the motor's own plugs. You cut off the other ends and solder those to the motor driver.",
+   "count": 6
   },
   {
-   "name": "M3 countersunk screw for the motor's red ring",
-   "note": "One of the four was missing. Take another one out to match its length, then put it back.",
+   "name": "5-pin plug with wires, JST SH, 1.0 mm between the pins",
+   "note": "For the servos' signals. The flight controller's box has leads with 4, 6 and 8 pins, but none with 5.",
    "count": 1
   },
   {
-   "name": "Lever connectors for two wires, pack",
-   "note": "For the desk tests, so that nothing needs solder yet."
+   "name": "Arms or discs for the servos: 5 mm shaft, 25 teeth",
+   "note": "Only if none came in the servos' bag. Look before you print the leg hub and the motor fork: the holes in those two are made for a disc 20 mm across, with four M2 holes on a {horn_a.screws as length} circle."
   },
   {
    "name": "Male-to-male jumper wires, pack",
-   "note": "For the servos and the two boards on the desk."
+   "note": "For the servo test on the desk. The plugs on the servos and on their regulator are all sockets."
   },
   {
-   "name": "Super glue, heat-shrink tube, small zip ties and masking tape"
+   "name": "Rosin-core solder, heat-shrink tube, electrical tape, masking tape, small zip ties, super glue gel and sandpaper of about 150 grit",
+   "note": "Super glue holds PETG if both sides are sanded and wiped clean first."
   },
   {
    "name": "Soft foam tape, about 2 mm thick, and double-sided foam mounting tape",
@@ -72,11 +74,12 @@
   },
   {
    "name": "Blue threadlocker",
-   "count": 1
+   "count": 1,
+   "note": "Loctite 242 or 243, for example. Not the red kind. It's only for metal on metal, so keep it off the plastic."
   },
   {
-   "name": "Nylon paracord, 4 mm (5/32 inch), 5 m, and 0.5 m of 6 mm (1/4 inch) bungee cord",
-   "note": "For the safety string: a short piece that stays tied inside the rocket, and a long one that hooks onto it. The bungee softens the catch."
+   "name": "Paracord, 3 to 4 mm (1/8 or 5/32 inch), 5 m, and a short bungee cord, about 6 mm (1/4 inch)",
+   "note": "For the safety string: a short piece that stays tied inside the rocket, and a long one that hooks onto it. The bungee softens the catch.\nNot jute or another natural rope: it's too weak once it's knotted, and loose fibers can wind into the motor."
   },
   {
    "name": "Smoke stopper with XT60 connectors",
@@ -89,6 +92,10 @@
   },
   {
    "name": "PS5 gamepad (DualSense)"
+  },
+  {
+   "name": "microSD card reader, and USB cables that carry data: USB-C and micro-USB",
+   "note": "The card itself, 4 GB, comes in the flight controller's box."
   }
  ],
  "tools": [
@@ -96,13 +103,13 @@
   "Fine hacksaw",
   "Loose 6 mm drill bit",
   "Dust mask and safety glasses",
-  "Calipers",
+  "Ruler, or better, calipers",
   "1.5, 2 and 2.5 mm hex keys, 5.5 mm wrench",
   "Small Phillips screwdriver",
   "Soldering iron, 60 W or more",
   "Wire strippers and side cutters",
   "Multimeter",
-  "Luggage scale that reads 10 kg",
+  "Luggage scale that reads 10 kg, or five full 2-liter bottles",
   "Kitchen scale",
   "Phone with a level app",
   "Balance charger for 3S LiPo",
@@ -111,11 +118,15 @@
  "before": [
   {
    "title": "Measure the parts you bought",
-   "note": "Do this before you print.\nMeasure the servo case, its ears (up to 33 mm across fits), the servo disc's screw circle ({horn_a.screws as length} here) and the screw circle in the motor's red ring ({fork.ring_from as length} to {fork.ring_to as length} fits).\nThen measure the battery ({battery.w as length} × {battery.t as length} × {battery.long as length} here), the ESP32 ({board.radio_w as length} × {board.radio_long as length}) and the flight controller's screw holes ({board.fc_holes as length} apart).\nIf one is different, change that size in the model first."
+   "note": "Do this before you print. A ruler will do. For small holes, take a photo from straight above with the ruler beside the part, and read it off there.\nMeasure the servo case, its ears (up to 33 mm across fits), the servo disc's screw circle ({horn_a.screws as length} here) and the screw circle in the motor's red ring ({fork.ring_from as length} to {fork.ring_to as length} fits).\nThen measure the battery ({battery.w as length} × {battery.t as length} × {battery.long as length} here), the ESP32 ({board.radio_w as length} × {board.radio_long as length}) and the flight controller's screw holes ({board.fc_holes as length} apart).\nIf one is different, change that size in the model first.\nThen print the servo block first and try a servo in it, before the leg hub and the motor fork."
+  },
+  {
+   "title": "Test the leg tubes",
+   "note": "Look closely at one. The lines in it should run straight along the tube, not in a weave.\nLay it across two supports 360 mm apart, and hang a full 2-liter bottle from the middle. It should sag about 3 mm. If it sags 5 mm or more, don't use these tubes as legs. Try all four."
   },
   {
    "title": "Print one foot as a test",
-   "note": "A carbon rod should slide in by hand without wobbling.\nIf it's tight, raise \"Extra room for the tubes\" on the leg hub before you print the rest."
+   "note": "A leg tube should slide in by hand without wobbling.\nIf it's tight, raise \"Extra room for the tubes\" on the leg hub before you print the rest."
   }
  ],
  "making": [
@@ -178,7 +189,7 @@
   },
   {
    "title": "Set up the flight controller by USB",
-   "note": "Unplug the lead between the stack's two boards, and put the lower one away. Connect no battery.\nCopy the APM folder from the software files onto the memory card, and put the card in.\nHold the boot button while you plug in USB. Flash arducopter_with_bl.hex (ArduCopter 4.7.3 for NxtPX4v2) with STM32CubeProgrammer.\nIn QGroundControl, load the settings file 1-rocket, restart the board, load it again and restart.\nCalibrate the accelerometers with the board on edge. The side with the USB socket is the rocket's back. Seen from there, level is with the socket at the top and the printed arrow pointing right. Skip the radio calibration.\nAfter the last restart, QGroundControl should show \"steady: ready\".",
+   "note": "Unplug the lead between the stack's two boards, and put the lower one away. Connect no battery.\nThe 4 GB memory card in the stack's box goes into a card reader first. Copy the APM folder from the software files onto it, and put it in the flight controller.\nHold the boot button while you plug in USB. Flash arducopter_with_bl.hex (ArduCopter 4.7.3 for NxtPX4v2) with STM32CubeProgrammer.\nIn QGroundControl, load the settings file 1-rocket, restart the board, load it again and restart.\nCalibrate the accelerometers with the board on edge. The side with the USB socket is the rocket's back. Seen from there, level is with the socket at the top and the printed arrow pointing right. Skip the radio calibration.\nAfter the last restart, QGroundControl should show \"steady: ready\".",
    "show": [
     "flight_board"
    ]
@@ -192,7 +203,7 @@
   },
   {
    "title": "Join the two boards",
-   "note": "Three thin wires, no solder. They go to the 4-pin plug marked RC, on the same side as the USB socket.\nGND goes to G, TX2 to RCin, and RX2 to Tx. Go by the names printed on both boards, not the wire colors.\nTape over the plug's 5 V wire: for now each board runs from its own USB cable.\nThe gamepad's light should change from dim purple to dim white.\nSwitch the gamepad off. QGroundControl should report a lost radio.",
+   "note": "Do this with nothing plugged in. Take one of the 4-pin leads from the stack's box, cut off one of its plugs and strip the four wires.\nIts other plug goes into the one marked RC, on the same side as the USB socket.\nSolder three of the wires to the ESP32's pins: G to GND, RCin to TX2 and Tx to RX2. Go by the names printed on both boards, not by the wire colors. Put heat-shrink on each joint.\nTape over the end of the fourth wire, 5V: for now each board runs from its own USB cable.\nPlug in both USB cables. The gamepad's light should change from dim purple to dim white.\nSwitch the gamepad off. QGroundControl should report a lost radio.",
    "show": [
     "flight_board",
     "radio"
@@ -200,7 +211,7 @@
   },
   {
    "title": "Run both servos on the desk",
-   "note": "Set the servo regulator's jumper to 7.4 V. Join it to a battery lead with lever connectors, red to red.\nPlug the battery in through the smoke stopper, and measure 7.2 to 7.6 V at the regulator's output. Unplug it.\nConnect one servo at a time with jumper wires: red and brown to the regulator, and the signal wire to CH5 (upper) or CH6 (lower). Those are on the 5-pin plug marked PWM, on the flight controller's other side. Join the regulator's − to GND on that plug.\nThe 7.4 V must never touch either board, and don't use the plug there that's marked 12V.\nBattery in: the servo should center, then follow the right stick by a few degrees. The upper one follows left and right, the lower one forward and back.\nLet go of the stick, unplug the battery, and don't turn the shaft after that.",
+   "note": "Set the servo regulator's jumper to 7.4 V. Solder its two input wires to the half of the XT60 that fits your battery, red to +, with heat-shrink on both.\nPlug the battery in through the smoke stopper, and measure 7.2 to 7.6 V at the regulator's output. Unplug it.\nThe signals come from the 5-pin plug marked PWM, on the flight controller's other side. The numbers printed there don't match the program: the upper servo's signal is at the pin marked CH7, and the lower one's at CH8. In the settings they're SERVO5 and SERVO6.\nCut a jumper wire in half. Solder one half to the 5-pin plug's wire for CH7 and the other to the one for CH8. Now both end in pins that fit the servos' plugs.\nTwo more jumper wires bring red and brown from the regulator's output to the servo. Solder the 5-pin plug's GND wire onto the brown one.\nConnect one servo at a time.\nThe 7.4 V must never touch either board, and don't use the plug there that's marked 12V.\nBattery in: the servo should center, then follow the right stick by a few degrees. The upper one follows left and right, the lower one forward and back. If it stays limp, it's on the wrong pin.\nLet go of the stick, unplug the battery, and don't turn the shaft after that.",
    "show": [
     "servo_a",
     "servo_b",
@@ -209,14 +220,14 @@
   },
   {
    "title": "Solder leads to the motor driver",
-   "note": "The stack's lower board has only bare pads, so the motor can't be tested without this. Don't use clips: they slip. Practice on scrap wire first.\nThick red and black go on the battery pads, with the capacitor that came with it. Its striped side goes to −.\nSix thinner leads go on the pads for motors 1 and 2, with 3.5 mm bullet sockets on their ends. The motor's own wires already have the plugs, so leave those as they are.\nMark which three leads are motor 1 and which are motor 2.\nCheck with the multimeter that + and − aren't joined, and that no motor pad is joined to +, to − or to the pad beside it.\nThen cover every joint with heat-shrink.",
+   "note": "The stack's lower board has only bare pads, so the motor can't be tested without this. Don't use clips: they slip. Practice on scrap wire first.\nTurn the board so that its 8-pin plug is on the right. The battery pads are then on the left, + above −, and motor pads 3 and 4 are at the bottom. Go by the marks printed on it.\nSolder 15 cm of the thick red and black wire to the battery pads, leading off to the left, and their other ends to the XT60, beside the regulator's wires, red to +. The capacitor from the box goes on the same two pads, with its striped side on −.\nCut the six motor cables 15 cm (6 in) from the tip of the socket. Solder three to pads 4 and three to pads 3, leading down, and mark which are which. Keep these joints flat: the flight controller's plugs sit right above them.\nPads 1 and 2 stay empty, because the lead between the two boards crosses the numbers over.\nCheck with the multimeter that + and − aren't joined, and that no motor pad is joined to +, to − or to the pad beside it.\nThen cover the joints with electrical tape.",
    "show": [
     "flight_board"
    ]
   },
   {
    "title": "Spin the motor without propellers",
-   "note": "Tape the motor's red ring down to something heavy, with both shafts clear. Wear safety glasses. Keep hair and sleeves away.\nJoin the two boards with the lead from the box. Its wires must run in the same order on both: a wrong order can put battery voltage on the processor.\nPlug in the motor. The three wires that come out between the red posts, on the side of the red ring, go to motor 1. The other three go to motor 2.\nStand the flight controller on edge with its USB socket at the top, or it won't switch on.\nBattery in through the smoke stopper. If it trips right away or anything gets hot, unplug it and find the short.\nWait half a minute, then hold Options for a second: both shafts should turn slowly. Squeeze R2 a little, for 10 seconds at most. A hard squeeze can trip the smoke stopper too.\nPress Cross: they should stop at once. Then unplug the battery.",
+   "note": "Tape the motor's red ring down to something heavy, with both shafts clear. Wear safety glasses. Keep hair and sleeves away.\nJoin the two boards with the 8-pin lead from the box. It's only 3 cm long, so hold them as in the rocket, one above the other with both plugs on the same side. Its wires must run in the same order on both: a wrong order can put battery voltage on the processor. So check with the multimeter first. The motor driver's − should beep with G on the RC plug, and its + shouldn't beep with any pin there.\nPush the motor's plugs into the cables' sockets. The three wires that come out between the red posts, on the side of the red ring, go to the cables from pads 4. The other three go to those from pads 3.\nStand the flight controller on edge with its USB socket at the top, or it won't switch on.\nBattery in through the smoke stopper. If it trips right away or anything gets hot, unplug it and find the short.\nWait half a minute, then hold Options for a second: both shafts should turn slowly. Squeeze R2 a little, for 10 seconds at most. A hard squeeze can trip the smoke stopper too.\nPress Cross: they should stop at once. Then unplug the battery.",
    "show": [
     "motor"
    ]
@@ -269,7 +280,7 @@
   },
   {
    "title": "Fit the legs and body rods",
-   "note": "The four solid 400 mm rods are the legs. Leave them at full length. The four short tubes stand upright.\nPush each in until it stops.\nOne M{hub_screws.d / 1 mm} × {hub_screws.long / 1 mm} screw at each corner grips a leg and a tube together. Tighten until neither turns, and no further.",
+   "note": "The four long tubes are the legs. Leave them at full length. The four short ones stand upright.\nPush each in until it stops.\nOne M{hub_screws.d / 1 mm} × {hub_screws.long / 1 mm} screw at each corner grips a leg and a short tube together. They're hollow, so tighten only until neither turns. More can crush them.",
    "moves": [
     {
      "on": "hub",
@@ -368,7 +379,7 @@
   },
   {
    "title": "Glue on the feet",
-   "note": "Stand it on a flat table. Put a drop of super glue in each foot and push it on, toe outward.\nTurn the foot until its whole sole touches the table.\nOnce the glue has set, stick a strip of smooth packing tape under each sole. A foot that slides softens the first knock of a landing.\nGlue the two spare feet onto the two spare rods as well, so that they're ready after a crash.",
+   "note": "Sand the end of each leg and the inside of each foot a little, and wipe them clean.\nStand it on a flat table. Put a drop of super glue in each foot and push it on, toe outward.\nTurn the foot until its whole sole touches the table.\nOnce the glue has set, stick a strip of smooth packing tape under each sole. A foot that slides softens the first knock of a landing.\nIf you have spare leg tubes, glue the spare feet onto them as well, so that they're ready after a crash.",
    "moves": [
     {
      "add": "feet[0]",
@@ -575,7 +586,7 @@
   },
   {
    "title": "Bolt on the motor",
-   "note": "Four small countersunk screws hold the motor's red ring to its posts. All four have to be in and tight: once the ring is bolted on, you can't reach them.\nDrop four nuts into the lanes on top of the fork's plate.\nHold the motor's red ring against the plate, shafts pointing away from the hub.\nPut a small drop of blue threadlocker on each M{motor_screws.d / 1 mm} × {motor_screws.long / 1 mm} screw, and keep it off the plastic.\nRun them up through the ring. Slide each nut along its lane until its screw catches.\nThese four screws are all that hold the motor. Blue threadlocker still lets them undo.",
+   "note": "Four small countersunk screws hold the motor's red ring to its posts. All four have to be in and tight: once the ring is bolted on, you can't reach them.\nDrop four nuts into the lanes on top of the fork's plate.\nHold the motor's red ring against the plate, shafts pointing away from the hub and its wires toward the back.\nPut a small drop of blue threadlocker on each M{motor_screws.d / 1 mm} × {motor_screws.long / 1 mm} screw, and keep it off the plastic.\nRun them up through the ring. Slide each nut along its lane until its screw catches.\nThese four screws are all that hold the motor. Blue threadlocker still lets them undo.",
    "moves": [
     {
      "add": [
@@ -619,7 +630,7 @@
   },
   {
    "title": "Bolt on the flight controller",
-   "note": "It goes on the back of the plate, motor driver against the plate and battery pads at the top. Turn the flight controller so that its USB socket is at the top and its arrow points right: a rod would block the cable on either side.\nFour M{flight_screws.d / 1 mm} × {flight_screws.long / 1 mm} screws come through from the front, one soft ring under each corner of the motor driver.\nPut the memory card in first. Keep the stack's own rings between its two boards, and put an M{flight_screws.d / 1 mm} nut on each end.\nJust snug: the rings should still give a little. They keep the shaking away from the sensors.",
+   "note": "It goes on the back of the plate, motor driver against the plate. Seen from the back, both 8-pin plugs are on the right, the battery pads on the left, and the motor cables lead down. The USB socket is at the top and the printed arrow points right: a rod would block the cable on either side.\nFour M{flight_screws.d / 1 mm} × {flight_screws.long / 1 mm} screws come through from the front, one soft ring under each corner of the motor driver.\nPut the memory card in first, and join the two 8-pin plugs with the short lead. Keep the stack's own rings between its two boards, and put an M{flight_screws.d / 1 mm} nut on each end.\nJust snug: the rings should still give a little. They keep the shaking away from the sensors.",
    "moves": [
     {
      "on": "board",
@@ -644,6 +655,61 @@
      "on": "flight_board",
      "from": "+y"
     }
+   ],
+   "wires": [
+    {
+     "color": [
+      "gray",
+      "gray",
+      "gray",
+      "gray",
+      "gray",
+      "gray",
+      "red",
+      "black"
+     ],
+     "d": "0.8 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      [
+       "flight_board",
+       "15.4 mm",
+       "-3.9 mm",
+       "3 mm"
+      ],
+      [
+       "flight_board",
+       "15.4 mm",
+       "3.1 mm",
+       "3 mm"
+      ]
+     ],
+     "to": [
+      [
+       "flight_board",
+       "13.9 mm",
+       "-5.2 mm",
+       "11.1 mm"
+      ],
+      [
+       "flight_board",
+       "13.9 mm",
+       "1.8 mm",
+       "11.1 mm"
+      ]
+     ],
+     "via": [
+      [
+       "flight_board",
+       "20 mm",
+       "-0.6 mm",
+       "6.6 mm"
+      ]
+     ]
+    }
    ]
   },
   {
@@ -659,7 +725,7 @@
   },
   {
    "title": "Tie on the power parts",
-   "note": "First put the servo regulator's jumper on 7.4 V. Check it with the multimeter before a servo touches it.\nSolder one half of the XT60 to its leads. Use the half that fits your battery.\nThe fuse holder comes with its red wire in a loop. Cut that in the middle, so that each end has its own lead.\nThe regulator covers the four small screw heads. The fuse holder goes above it and the plug on top, with zip ties through the slots. Put a piece of double-sided foam tape under each: none of them is quite flat, and it keeps them from sliding under the ties.\nThe fuse holder's cap points forward. Its ties go over the round ends, not over the cap, so that you can open it and pull the fuse. The cap's strap is soft: the tie can sit beside its root or right on it. Leave the fuse out for now.",
+   "note": "First put the servo regulator's jumper on 7.4 V. Check it with the multimeter before a servo touches it.\nTake the wires off the XT60 again. It's the plug at the top here.\nThe fuse holder comes with its red wire in a loop. Cut that in the middle, so that each end has its own lead.\nThe regulator covers the four small screw heads. The fuse holder goes above it and the plug on top, with zip ties through the slots. Put a piece of double-sided foam tape under each: none of them is quite flat, and it keeps them from sliding under the ties.\nThe fuse holder's cap points forward. Its ties go over the round ends, not over the cap, so that you can open it and pull the fuse. The cap's strap is soft: the tie can sit beside its root or right on it. Leave the fuse out for now.",
    "moves": [
     {
      "on": "board",
@@ -684,7 +750,7 @@
   },
   {
    "title": "Wire the power and the link",
-   "note": "Red: the fuse holder's own two leads, cut to length. One goes to the plug, the other through the slot to the motor driver's +. They're stiff, so tie them down close to where they're soldered.\nBlack: plug through the slot to the motor driver's −.\nThe regulator's input joins those same two leads, after the fuse.\nFour thin wires link the ESP32 to the flight controller's RC plug: VIN to 5V, GND to G, TX2 to RCin and RX2 to Tx. The 7.4 V must never reach either board.\nTo change the ESP32's sketch later, unplug that link and cut its two zip ties first.\nTie every wire down.",
+   "note": "Seen from the back, the motor driver's red and black leads go round its left side and through the slot to the front. Cut them to length there. The capacitor lies flat beside the driver.\nRed: from the plug to one end of the fuse holder, and from its other end to the driver's red lead. The holder's own leads are stiff, so tie them down close to where they're soldered.\nBlack: the driver's lead goes straight up to the plug.\nThe servo regulator's input joins in after the fuse: its red to the red joint, its black to the black lead. Put heat-shrink on every joint.\nPlug the ESP32's lead into the RC plug, and now solder its fourth wire too: 5V to VIN. The 7.4 V must never reach either board.\nTo change the ESP32's sketch later, unplug that lead and cut the ESP32's two zip ties first.\nTie every wire down.",
    "wires": [
     {
      "color": "red",
@@ -727,24 +793,52 @@
      ],
      "to": [
       [
+       "14 mm",
+       "-5 mm",
+       "382 mm"
+      ]
+     ]
+    },
+    {
+     "color": "red",
+     "d": "3 mm",
+     "ends": [
+      "solder",
+      "attached"
+     ],
+     "from": [
+      [
+       "14 mm",
+       "-5 mm",
+       "382 mm"
+      ]
+     ],
+     "to": [
+      [
        "flight_board",
-       "3.6 mm",
-       "15.5 mm",
-       "1.4 mm"
+       "-16 mm",
+       "2.6 mm",
+       "2.6 mm"
       ]
      ],
      "via": [
       [
        "board",
-       "-4.2 mm",
+       "4.2 mm",
        "38.4 mm",
        "1.5 mm"
       ],
       [
        "flight_board",
-       "3.6 mm",
-       "19 mm",
-       "2 mm"
+       "-13 mm",
+       "18.3 mm",
+       "2.6 mm"
+      ],
+      [
+       "flight_board",
+       "-19.4 mm",
+       "12 mm",
+       "2.8 mm"
       ]
      ]
     },
@@ -753,7 +847,7 @@
      "d": "3 mm",
      "ends": [
       "solder",
-      "solder"
+      "attached"
      ],
      "from": [
       [
@@ -766,30 +860,46 @@
      "to": [
       [
        "flight_board",
-       "-3.6 mm",
-       "15.5 mm",
-       "1.4 mm"
+       "-16 mm",
+       "-3.7 mm",
+       "2.6 mm"
       ]
      ],
      "via": [
       [
+       "-3.5 mm",
+       "-4 mm",
+       "379.5 mm"
+      ],
+      [
        "board",
-       "0.6 mm",
+       "-0.6 mm",
        "38.4 mm",
        "1.5 mm"
       ],
       [
        "flight_board",
-       "-3.6 mm",
-       "19 mm",
-       "2 mm"
+       "-15 mm",
+       "21.8 mm",
+       "2.6 mm"
+      ],
+      [
+       "flight_board",
+       "-24 mm",
+       "12 mm",
+       "2.8 mm"
+      ],
+      [
+       "flight_board",
+       "-23 mm",
+       "0 mm",
+       "2.6 mm"
       ]
      ]
     },
     {
      "color": [
-      "red",
-      "black"
+      "red"
      ],
      "d": "1.6 mm",
      "ends": [
@@ -802,7 +912,26 @@
        "24 mm",
        "2 mm",
        "3.5 mm"
-      ],
+      ]
+     ],
+     "to": [
+      [
+       "14 mm",
+       "-5 mm",
+       "382 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "black"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
       [
        "servo_bec",
        "24 mm",
@@ -812,24 +941,9 @@
      ],
      "to": [
       [
-       "flight_board",
-       "-1.6 mm",
-       "15.3 mm",
-       "1.7 mm"
-      ],
-      [
-       "flight_board",
-       "1.6 mm",
-       "15.3 mm",
-       "1.7 mm"
-      ]
-     ],
-     "via": [
-      [
-       "board",
-       "5 mm",
-       "38.4 mm",
-       "1.5 mm"
+       "-3.5 mm",
+       "-4 mm",
+       "379.5 mm"
       ]
      ]
     },
@@ -841,19 +955,19 @@
      "d": "1 mm",
      "ends": [
       "plug",
-      "solder"
+      "attached"
      ],
      "from": [
       [
        "flight_board",
-       "10.9 mm",
-       "-17 mm",
+       "10.85 mm",
+       "-20 mm",
        "11 mm"
       ],
       [
        "flight_board",
-       "9.9 mm",
-       "-17 mm",
+       "9.85 mm",
+       "-20 mm",
        "11 mm"
       ]
      ],
@@ -873,13 +987,13 @@
      ],
      "via": [
       [
-       "-9 mm",
-       "14 mm",
+       "-9.5 mm",
+       "15 mm",
        "330.5 mm"
       ],
       [
        "7 mm",
-       "14 mm",
+       "15 mm",
        "330.5 mm"
       ],
       [
@@ -906,8 +1020,8 @@
      "from": [
       [
        "flight_board",
-       "8.9 mm",
-       "-17 mm",
+       "8.85 mm",
+       "-20 mm",
        "11 mm"
       ]
      ],
@@ -921,18 +1035,28 @@
      ],
      "via": [
       [
-       "-10 mm",
-       "14 mm",
-       "331.5 mm"
+       "-9.8 mm",
+       "15.4 mm",
+       "330.8 mm"
       ],
       [
-       "-15 mm",
-       "12.5 mm",
-       "340.5 mm"
+       "-14.5 mm",
+       "15.8 mm",
+       "333.5 mm"
       ],
       [
-       "-15 mm",
-       "12.5 mm",
+       "-14.4 mm",
+       "16.4 mm",
+       "340 mm"
+      ],
+      [
+       "-12.4 mm",
+       "19.4 mm",
+       "347 mm"
+      ],
+      [
+       "-12.4 mm",
+       "19.4 mm",
        "372.5 mm"
       ]
      ]
@@ -944,13 +1068,13 @@
      "d": "1 mm",
      "ends": [
       "plug",
-      "solder"
+      "attached"
      ],
      "from": [
       [
        "flight_board",
-       "7.9 mm",
-       "-17 mm",
+       "7.85 mm",
+       "-20 mm",
        "11 mm"
       ]
      ],
@@ -964,18 +1088,28 @@
      ],
      "via": [
       [
-       "-10 mm",
-       "14 mm",
-       "331.5 mm"
+       "-8.8 mm",
+       "15.4 mm",
+       "330 mm"
       ],
       [
-       "-15 mm",
-       "12.5 mm",
-       "340.5 mm"
+       "-14.6 mm",
+       "14.8 mm",
+       "332 mm"
       ],
       [
-       "-15 mm",
-       "12.5 mm",
+       "-14.6 mm",
+       "14.9 mm",
+       "340 mm"
+      ],
+      [
+       "-11.2 mm",
+       "19.4 mm",
+       "347 mm"
+      ],
+      [
+       "-11.2 mm",
+       "19.4 mm",
        "372.5 mm"
       ]
      ]
@@ -984,7 +1118,7 @@
   },
   {
    "title": "Stand the plate on the hub",
-   "note": "Slide the collar down the rods onto the hub.\nDrop the plate into its two slots, plug side to the front.\nTwo M{board_screws.d / 1 mm} × {board_screws.long / 1 mm} screws go in from the front, with nuts behind.",
+   "note": "Slide the collar down the rods onto the hub.\nLead the six motor cables down through the collar and out through the opening in the back of the hub. Then drop the plate into its two slots, plug side to the front.\nTwo M{board_screws.d / 1 mm} × {board_screws.long / 1 mm} screws go in from the front, with nuts behind.",
    "moves": [
     {
      "on": "hub",
@@ -1016,15 +1150,11 @@
   },
   {
    "title": "Connect the motor and servos",
-   "note": "Join the motor's plugs inside the hub, through its openings. The three wires from between the red posts belong to the motor's upper half and go to motor 1. The other three go to motor 2.\nEach servo has three wires. Red and brown go to the regulator's output. The signal wire goes to the flight controller's PWM plug: upper servo to CH5, lower servo to CH6.\nLeave slack for the motor to tilt, and tie every wire well clear of the propellers.",
+   "note": "Join the motor's plugs behind the hub, on the outside. Seen from the back, the three cables from pads 4 are on the right. They take the wires from between the motor's red posts. The three from pads 3 are on the left, for the other three wires.\nOne zip tie round the hub's back ear, just above the plugs, holds all six cables. Then push the motor by hand as far as it goes each way. No wire may get tight, and none may come near the propellers.\nThe servos' plugs and the regulator's are all sockets. So cut them off, solder red and brown to the regulator's output, and put heat-shrink on each joint.\nThe signal wires go to a 5-pin lead in the PWM plug: upper servo to CH7, lower servo to CH8. Tape off its other three wires.",
    "wires": [
     {
-     "color": [
-      "red",
-      "blue",
-      "black"
-     ],
-     "d": "1.8 mm",
+     "color": "red",
+     "d": "1.5 mm",
      "ends": [
       "attached",
       "plug"
@@ -1032,75 +1162,90 @@
      "from": [
       [
        "motor",
-       "-9 mm",
-       "15 mm",
-       "-33 mm"
+       "-10.6 mm",
+       "16.6 mm",
+       "-33.5 mm"
       ]
      ],
      "to": [
       [
-       "flight_board",
-       "13 mm",
-       "6 mm",
-       "2 mm"
-      ],
-      [
-       "flight_board",
-       "13 mm",
-       "1.2 mm",
-       "2 mm"
+       "-17.5 mm",
+       "41.5 mm",
+       "245 mm"
       ]
      ],
      "via": [
       [
-       "-9 mm",
-       "24 mm",
-       "208.5 mm"
+       "-11.66 mm",
+       "25.5 mm",
+       "207 mm"
       ],
       [
-       "-17 mm",
-       "22 mm",
-       "224.5 mm"
-      ],
-      [
-       "-16.9 mm",
-       "21.4 mm",
-       "237.5 mm"
-      ],
-      [
-       "-16.6 mm",
-       "21.2 mm",
-       "252.5 mm"
-      ],
-      [
-       "-9 mm",
-       "19.5 mm",
-       "266.5 mm"
-      ],
-      [
-       "-9 mm",
-       "13 mm",
-       "312.5 mm"
-      ],
-      [
-       "-15 mm",
-       "8.5 mm",
-       "328.5 mm"
-      ],
-      [
-       "-16.5 mm",
-       "7.5 mm",
-       "343.5 mm"
+       "-14.05 mm",
+       "35 mm",
+       "222 mm"
       ]
      ]
     },
     {
-     "color": [
-      "red",
-      "blue",
-      "black"
+     "color": "red",
+     "d": "3 mm",
+     "ends": [
+      "plug",
+      "attached"
      ],
-     "d": "1.8 mm",
+     "from": [
+      [
+       "-17.5 mm",
+       "41.5 mm",
+       "245 mm"
+      ]
+     ],
+     "to": [
+      [
+       "flight_board",
+       "8.3 mm",
+       "-13.9 mm",
+       "3.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-16.625 mm",
+       "43 mm",
+       "285 mm"
+      ],
+      [
+       "-13.125 mm",
+       "40 mm",
+       "300.5 mm"
+      ],
+      [
+       "-8.36 mm",
+       "30 mm",
+       "302.5 mm"
+      ],
+      [
+       "-7.6 mm",
+       "20 mm",
+       "303 mm"
+      ],
+      [
+       "-7.6 mm",
+       "13 mm",
+       "314 mm"
+      ],
+      [
+       "flight_board",
+       "8.3 mm",
+       "-19 mm",
+       "3.1 mm"
+      ]
+     ]
+    },
+    {
+     "color": "blue",
+     "d": "1.5 mm",
      "ends": [
       "attached",
       "plug"
@@ -1108,65 +1253,448 @@
      "from": [
       [
        "motor",
-       "5 mm",
-       "16 mm",
-       "-33 mm"
+       "-9 mm",
+       "16.6 mm",
+       "-33.5 mm"
+      ]
+     ],
+     "to": [
+      [
+       "-11 mm",
+       "41.5 mm",
+       "245 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-9.9 mm",
+       "25.5 mm",
+       "207 mm"
+      ],
+      [
+       "-10 mm",
+       "35 mm",
+       "222 mm"
+      ]
+     ]
+    },
+    {
+     "color": "blue",
+     "d": "3 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      [
+       "-11 mm",
+       "41.5 mm",
+       "245 mm"
       ]
      ],
      "to": [
       [
        "flight_board",
-       "-13 mm",
-       "6 mm",
-       "2 mm"
-      ],
-      [
-       "flight_board",
-       "-13 mm",
-       "1.2 mm",
-       "2 mm"
+       "4.9 mm",
+       "-13.9 mm",
+       "3.5 mm"
       ]
      ],
      "via": [
       [
-       "-2 mm",
-       "25 mm",
-       "208.5 mm"
+       "-10.45 mm",
+       "43 mm",
+       "285 mm"
       ],
       [
-       "-14.6 mm",
-       "20.6 mm",
-       "226.5 mm"
+       "-8.25 mm",
+       "40 mm",
+       "300.5 mm"
       ],
       [
-       "-14.4 mm",
-       "18.2 mm",
-       "237.5 mm"
+       "-4.95 mm",
+       "30 mm",
+       "302.5 mm"
       ],
       [
-       "-14.5 mm",
-       "18 mm",
-       "251.5 mm"
+       "-4.5 mm",
+       "20 mm",
+       "303 mm"
       ],
       [
-       "-2 mm",
-       "21 mm",
-       "266.5 mm"
-      ],
-      [
-       "6 mm",
+       "-4.5 mm",
        "13 mm",
-       "312.5 mm"
+       "314 mm"
       ],
       [
-       "15 mm",
+       "flight_board",
+       "4.9 mm",
+       "-19 mm",
+       "3.1 mm"
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.5 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      [
+       "motor",
+       "-7.4 mm",
+       "16.6 mm",
+       "-33.5 mm"
+      ]
+     ],
+     "to": [
+      [
+       "-4.5 mm",
+       "41.5 mm",
+       "245 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-8.14 mm",
+       "25.5 mm",
+       "207 mm"
+      ],
+      [
+       "-5.95 mm",
+       "35 mm",
+       "222 mm"
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": "3 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      [
+       "-4.5 mm",
+       "41.5 mm",
+       "245 mm"
+      ]
+     ],
+     "to": [
+      [
+       "flight_board",
+       "1.5 mm",
+       "-13.9 mm",
+       "3.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-4.275 mm",
+       "43 mm",
+       "285 mm"
+      ],
+      [
+       "-3.375 mm",
+       "40 mm",
+       "300.5 mm"
+      ],
+      [
+       "-1.65 mm",
+       "30 mm",
+       "302.5 mm"
+      ],
+      [
+       "-1.5 mm",
+       "20 mm",
+       "303 mm"
+      ],
+      [
+       "-1.5 mm",
+       "13 mm",
+       "314 mm"
+      ],
+      [
+       "flight_board",
+       "1.5 mm",
+       "-19 mm",
+       "3.1 mm"
+      ]
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.5 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      [
+       "motor",
+       "4.4 mm",
+       "16.6 mm",
+       "-33.5 mm"
+      ]
+     ],
+     "to": [
+      [
+       "4.5 mm",
+       "41.5 mm",
+       "245 mm"
+      ]
+     ],
+     "via": [
+      [
+       "4.84 mm",
+       "25.5 mm",
+       "207 mm"
+      ],
+      [
+       "4.45 mm",
+       "35 mm",
+       "222 mm"
+      ]
+     ]
+    },
+    {
+     "color": "red",
+     "d": "3 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      [
+       "4.5 mm",
+       "41.5 mm",
+       "245 mm"
+      ]
+     ],
+     "to": [
+      [
+       "flight_board",
+       "-1.9 mm",
+       "-13.9 mm",
+       "3.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "4.275 mm",
+       "43 mm",
+       "285 mm"
+      ],
+      [
+       "3.375 mm",
+       "40 mm",
+       "300.5 mm"
+      ],
+      [
+       "1.65 mm",
+       "30 mm",
+       "302.5 mm"
+      ],
+      [
+       "1.5 mm",
+       "20 mm",
+       "303 mm"
+      ],
+      [
+       "1.5 mm",
+       "13 mm",
+       "314 mm"
+      ],
+      [
+       "flight_board",
+       "-1.9 mm",
+       "-19 mm",
+       "3.1 mm"
+      ]
+     ]
+    },
+    {
+     "color": "blue",
+     "d": "1.5 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      [
+       "motor",
+       "6 mm",
+       "16.6 mm",
+       "-33.5 mm"
+      ]
+     ],
+     "to": [
+      [
+       "11 mm",
+       "41.5 mm",
+       "245 mm"
+      ]
+     ],
+     "via": [
+      [
+       "6.6 mm",
+       "25.5 mm",
+       "207 mm"
+      ],
+      [
        "8.5 mm",
-       "328.5 mm"
+       "35 mm",
+       "222 mm"
+      ]
+     ]
+    },
+    {
+     "color": "blue",
+     "d": "3 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      [
+       "11 mm",
+       "41.5 mm",
+       "245 mm"
+      ]
+     ],
+     "to": [
+      [
+       "flight_board",
+       "-5.3 mm",
+       "-13.9 mm",
+       "3.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "10.45 mm",
+       "43 mm",
+       "285 mm"
       ],
       [
-       "16.5 mm",
-       "7.5 mm",
-       "343.5 mm"
+       "8.25 mm",
+       "40 mm",
+       "300.5 mm"
+      ],
+      [
+       "4.95 mm",
+       "30 mm",
+       "302.5 mm"
+      ],
+      [
+       "4.5 mm",
+       "20 mm",
+       "303 mm"
+      ],
+      [
+       "4.5 mm",
+       "13 mm",
+       "314 mm"
+      ],
+      [
+       "flight_board",
+       "-5.3 mm",
+       "-19 mm",
+       "3.1 mm"
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.5 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      [
+       "motor",
+       "7.6 mm",
+       "16.6 mm",
+       "-33.5 mm"
+      ]
+     ],
+     "to": [
+      [
+       "17.5 mm",
+       "41.5 mm",
+       "245 mm"
+      ]
+     ],
+     "via": [
+      [
+       "8.36 mm",
+       "25.5 mm",
+       "207 mm"
+      ],
+      [
+       "12.55 mm",
+       "35 mm",
+       "222 mm"
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": "3 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      [
+       "17.5 mm",
+       "41.5 mm",
+       "245 mm"
+      ]
+     ],
+     "to": [
+      [
+       "flight_board",
+       "-8.7 mm",
+       "-13.9 mm",
+       "3.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "16.625 mm",
+       "43 mm",
+       "285 mm"
+      ],
+      [
+       "13.125 mm",
+       "40 mm",
+       "300.5 mm"
+      ],
+      [
+       "8.36 mm",
+       "30 mm",
+       "302.5 mm"
+      ],
+      [
+       "7.6 mm",
+       "20 mm",
+       "303 mm"
+      ],
+      [
+       "7.6 mm",
+       "13 mm",
+       "314 mm"
+      ],
+      [
+       "flight_board",
+       "-8.7 mm",
+       "-19 mm",
+       "3.1 mm"
       ]
      ]
     },
@@ -1293,8 +1821,8 @@
      "to": [
       [
        "flight_board",
-       "9.4 mm",
-       "-17 mm",
+       "8.15 mm",
+       "-20.5 mm",
        "6.5 mm"
       ]
      ],
@@ -1325,9 +1853,9 @@
        "269.5 mm"
       ],
       [
-       "-12 mm",
-       "11 mm",
-       "314.5 mm"
+       "-11.5 mm",
+       "11.5 mm",
+       "313 mm"
       ]
      ]
     },
@@ -1351,8 +1879,8 @@
      "to": [
       [
        "flight_board",
-       "8.5 mm",
-       "-17 mm",
+       "7.15 mm",
+       "-20.5 mm",
        "6.5 mm"
       ]
      ]
@@ -1475,7 +2003,7 @@
   },
   {
    "title": "Power up without propellers",
-   "note": "Check with the multimeter that + and − aren't joined. Then put in the fuse marked 40: go by the number, which is on the purple one in this set. Put the smaller ones away. One of them could blow in the air, and the motor would stop.\nUnplug both servos, and connect the battery through the smoke stopper. If it trips or anything gets hot, unplug and find the short.\nMeasure 7.4 V at the regulator's output and 5 V between the ESP32's VIN and GND. Unplug the battery, and connect the servos again.",
+   "note": "Check with the multimeter that + and − aren't joined. Then put in the fuse marked 40: go by the number, which is on the purple one in this set. Put the smaller ones away. One of them could blow in the air, and the motor would stop.\nConnect the battery through the smoke stopper. If it trips or anything gets hot, unplug and find the short.\nMeasure 7.4 V at the regulator's output and 5 V between the ESP32's VIN and GND. Then unplug the battery.",
    "show": [
     "battery_plug",
     "fuse"
@@ -1483,7 +2011,7 @@
   },
   {
    "title": "Check every direction",
-   "note": "Still no propellers. Switched off, the servos follow the right stick, and the motor's lower end should swing the same way as the stick.\nA full stick tilts each servo as far as it ever will. Widen SERVO5 and SERVO6 MIN and MAX a little at a time until that's 13°, just short of the printed stops.\nHold Options for a second, and lean the rocket by hand: the lower end should now swing the other way. If both tests are wrong, reverse that servo. If only one is, the board's direction setting is wrong.\nPut a tape flag on the thin shaft and one on the motor's lower half. Test one set of plugs at a time, with the other three pulled out and kept apart. Unplug the battery each time before you touch them.\nSeen from above, motor 1 should turn the thin shaft counterclockwise, and motor 2 the lower half clockwise. If the wrong one turns, swap the two sets. If one runs backward, swap any two of its three plugs.\nDon't skip this. With the two sets swapped, it fell over right after takeoff in the simulator.\nIt switches itself off after about 10 seconds without power.",
+   "note": "Still no propellers. Switched off, the servos follow the right stick, and the motor's lower end should swing the same way as the stick.\nA full stick tilts each servo as far as it ever will. Widen SERVO5 and SERVO6 MIN and MAX a little at a time until that's 13°, just short of the printed stops.\nHold Options for a second, and lean the rocket by hand: the lower end should now swing the other way. If both tests are wrong, reverse that servo. If only one is, the board's direction setting is wrong.\nPut a tape flag on the thin shaft and one on the motor's lower half. Test one set of plugs at a time, with the other three pulled out and kept apart. Unplug the battery each time before you touch them.\nSeen from above, the cables from pads 4 should turn the thin shaft counterclockwise, and those from pads 3 the lower half clockwise. If the wrong one turns, swap the two sets. If one runs backward, swap any two of its three plugs.\nDon't skip this. With the two sets swapped, it fell over right after takeoff in the simulator.\nOnce everything turns the right way, wrap tape round each pair of plugs, so that none can work loose.\nIt switches itself off after about 10 seconds without power.",
    "show": [
     "motor",
     "fork",
@@ -1538,7 +2066,7 @@
   },
   {
    "title": "Glue the nose halves",
-   "note": "Sand the spigot lightly and try the tip on dry. It should go down until no gap shows.\nPut a thin ring of super glue near the top of the spigot, push the tip on straight, and hold it for a minute.\nGlue the second nose the same way, with the smooth tip. That's the one for later, when the rocket no longer hangs from a string.",
+   "note": "Sand both sides of the joint lightly, wipe them clean and try the tip on dry. It should go down until no gap shows.\nPut a thin ring of super glue near the top of the spigot, push the tip on straight, and hold it for a minute.\nGlue the second nose the same way, with the smooth tip. That's the one for later, when the rocket no longer hangs from a string.",
    "moves": [
     {
      "on": "nose",
@@ -1598,7 +2126,7 @@
   },
   {
    "title": "Pull-test the string",
-   "note": "Do this before the battery goes in.\nHold the leg hub down, and pull the cord up to 10 kg with a luggage scale.\nThe deck shouldn't crack or shift. If it does, print it again before you go on.",
+   "note": "Do this before the battery goes in.\nHold the leg hub down, and pull the cord up to 10 kg with a luggage scale, or hang a bag with five full 2-liter bottles from it.\nThe deck shouldn't crack or shift. If it does, print it again before you go on.",
    "show": [
     "deck",
     "hub"
@@ -1681,7 +2209,7 @@
   },
   {
    "title": "Fly it by hand, on the string",
-   "note": "Fuse in, battery last. Stand 5 m behind it, on the flight controller's side, so that its left is your left.\nHold Create and Triangle for 2 seconds, until the light flashes orange: stage 2. It goes back to stage 1 each time you unplug it.\nThen hold Options for a second. The light stays orange. Nudge the left stick up: it should rise to about 0.5 m and hold its height.\nKeep it below 0.8 m. Any higher, the slack string could reach the propellers.\nIt can't hold its place by itself. Push the right stick gently toward where it should go, in small pushes. If you have to keep pushing one way, it slowly takes that over.\nCircle lands it. It can't see the floor, so it sinks slowly all the way down. In the simulator it touched at about 0.5 m/s, like a drop from 1 to 2 cm. Keep steering until the feet touch, then press Cross. If you don't, it should notice that it has stopped sinking, and switch itself off 3 to 4 seconds later. If it shakes while it stands there, press Cross at once.\nIf it leans hard or gets away from you, press Cross at once. The legs are meant to take the drop from this height.\nOnly after many dull flights in a row, take out the string and screw on the smooth nose. The rocket weighs over 250 g, so check the drone rules before you fly outdoors."
+   "note": "Fuse in, battery last. Stand 5 m behind it, on the flight controller's side, so that its left is your left.\nHold Create and Triangle for 2 seconds, until the light flashes orange: stage 2. It goes back to stage 1 each time you unplug it.\nThen hold Options for a second. The light stays orange. Nudge the left stick up: it should rise to about 0.4 m and hold its height.\nKeep the feet below half a meter (20 in). The legs are hollow, and a drop from higher could break them. The settings stop it from climbing at about 0.6 m.\nIt can't hold its place by itself. Push the right stick gently toward where it should go, in small pushes. If you have to keep pushing one way, it slowly takes that over.\nCircle lands it. It can't see the floor, so it sinks slowly all the way down. In the simulator it touched at about 0.5 m/s, like a drop from 1 to 2 cm. Keep steering until the feet touch, then press Cross. If you don't, it should notice that it has stopped sinking, and switch itself off 3 to 4 seconds later. If it shakes while it stands there, press Cross at once.\nIf it leans hard or gets away from you, press Cross at once. The legs are meant to take the drop from this height.\nOnly after many dull flights in a row, take out the string and screw on the smooth nose. The rocket weighs over 250 g, so check the drone rules before you fly outdoors."
   },
   {
    "title": "After every run",
@@ -1703,7 +2231,7 @@
   },
   {
    "title": "Swap what broke",
-   "note": "Battery unplugged, fuse out. Wear gloves: a broken carbon rod has sharp splinters.\nLeg: loosen the one screw at that corner, pull the leg out, and push in a spare until it stops. Turn it until its foot sits flat, then tighten. That screw also grips a body rod, so do one corner at a time.\nNose with its tip: two screws. Body tube: two screws.\nFor anything deeper inside, go through these steps backward.\nMake a new spare right away.",
+   "note": "Battery unplugged, fuse out. Wear gloves: broken carbon has sharp splinters.\nLeg: loosen the one screw at that corner, pull the leg out, and push in a spare until it stops. Turn it until its foot sits flat, then tighten. That screw also grips a body rod, so do one corner at a time.\nNose with its tip: two screws. Body tube: two screws.\nFor anything deeper inside, go through these steps backward.\nMake a new spare right away.",
    "show": [
     "legs",
     "feet",
@@ -1761,14 +2289,14 @@
      "to": [
       [
        "flight_board",
-       "-0.5 mm",
-       "-17 mm",
+       "-0.65 mm",
+       "-20 mm",
        "11 mm"
       ],
       [
        "flight_board",
-       "2.5 mm",
-       "-17 mm",
+       "2.35 mm",
+       "-20 mm",
        "11 mm"
       ]
      ],
@@ -1799,13 +2327,18 @@
        "320.5 mm"
       ],
       [
-       "15 mm",
-       "22 mm",
-       "334.5 mm"
+       "15.6 mm",
+       "23.5 mm",
+       "333.4 mm"
       ],
       [
-       "6 mm",
-       "15 mm",
+       "13.2 mm",
+       "19 mm",
+       "333 mm"
+      ],
+      [
+       "5 mm",
+       "15.6 mm",
        "330.5 mm"
       ]
      ]

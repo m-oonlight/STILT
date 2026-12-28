@@ -9,15 +9,16 @@
   "main.hub_z",
   "main.ankle",
   "legs.d^4",
-  "legs.long"
+  "legs.long",
+  "legs.bore^4"
  ],
- "partMaterial": "Carbon fiber rod",
+ "partMaterial": "Carbon fiber tube",
  "madeFor": {
-  "loads": "source=dgpns5h2166136261@3;axis=z;parts=067zc,3,0 155qd,4,1 1y3aj,2,0 2exv5,1,0 4h9r5,2,0 54xfu,30,0 593qj,1,0 5hqcp,1,1 6bgmv,1,0 991gl,1,0 c3dxe,1,0 cie9w,4,1 czyni,35,1 dybfw,1,0 fqe4j,1,0 gr9li,1,0 i0q8d,1,0 j9qso,1,0 mmu5r,1,0 npji3,1,0 ow00m,3,0 p1bpw,1,0 sng46,1,0 stak5,1,0 tp2r7,1,0 v3fcz,2,0 x7wfd,1,0 xkx4e,1,0 yn7b3,1,1 yud2a,1,1;155qd:contact=-2.9,3,-2.9,3 -3,3,-3,3 0,400,0,2.1;5hqcp:contact=-2.9,3,-2.9,3 -3,3,-3,3 0,400,171.6,215.4;cie9w:contact=-2.9,3,-2.9,3 -3,3,-3,3 0,400,381.3,400;czyni:contact=-2.9,3,-2.9,3 -3,3,2.6,3 0,400,0,0;yn7b3:contact=-2.9,3,-2.9,3 -3,3,-3,3 0,400,0,72.7;yud2a:contact=-2.9,3,-2.9,3 -3,3,-3,-3 0,400,185.6,225.9;yn7b3:material=PETG;battery.mass + motor.mass + hub.mass + block.mass + fork.mass + deck.mass + body_tube.mass + nose.mass + nose_tip.mass + board.mass + servo_bec.mass + flight_board.mass + legs.mass + feet.mass @ battery.mass:g1:137 motor.mass:g1:170 hub.mass:g1:156.4659 block.mass:g1:34.14659 fork.mass:g1:22.5779 deck.mass:g1:29.68329 body_tube.mass:g1:49.47539 nose.mass:g1:33.7905 nose_tip.mass:g1:18.387 board.mass:g1:22.3192 servo_bec.mass:g1:14 flight_board.mass:g1:17 legs.mass:g1:70.11502 feet.mass:g1:33.21434 @ battery.mass+motor.mass+hub.mass+block.mass+fork.mass+deck.mass+body_tube.mass+nose.mass+nose_tip.mass+board.mass+servo_bec.mass+flight_board.mass+legs.mass+feet.mass=808.1751;main.foot_r @ main.foot_r:mm1:352 @ main.foot_r=352;main.hub_z @ main.hub_z:mm1:268.5 @ main.hub_z=268.5;main.ankle @ main.ankle:mm1:40 @ main.ankle=40;legs.d^4 @ legs.d:mm1:6 @ legs.d^4=1296;legs.long @ legs.long:mm1:399.9696 @ legs.long=399.9696;yn7b3:layout=10900,0,0,-41.4,-9.8,5.9,5.9,400;ow00m:layout=0,31.1,0,-28.2,-34.9,5.9,5.9,400;cie9w:layout=10100,352.3,0,-229.7,142.4,5.9,5.9,400;j9qso:layout=2660,0,1.2,-68.4,13.5,5.9,5.9,400;dybfw:layout=2420,0,0,-76.4,18.5,5.9,5.9,400;2exv5:layout=3690,0,0,-124.5,57.4,5.9,5.9,400;gr9li:layout=5800,0,2.1,49,-80.2,5.9,5.9,400;tp2r7:layout=4780,0,0,87.3,-113.9,5.9,5.9,400;6bgmv:layout=10400,0,0,135.5,-152.9,5.9,5.9,400;x7wfd:layout=9570,0,0,229.4,-228.8,5.9,5.9,400;fqe4j:layout=7430,0,0,314.8,-297.8,5.9,5.9,400;stak5:layout=2550,0,0,123.5,-143.1,5.9,5.9,400;sng46:layout=1060,0,-3.5,24.4,-67.6,5.9,5.9,400;mmu5r:layout=1000,0,7.4,28.1,-56.5,5.9,5.9,400;making=d8zxu1;weighed=1xnjnhl,jbqc2c 12p7nc8,1o5yncp wc82t4,1hebked 1drnplx,jbqc2c 1b6o3ot,1pwshzv muy8vg,qhhciq e3id99,jbqc2c lwip1w,jbqc2c zwxkc8,1pwshzv 15xkqzp,1pwshzv xpjacv,1pwshzv 102t6c8,qhhciq gb2uyp,qhhciq xo3kus,qhhciq;#=jwuuya",
+  "loads": "source=drfv17u2166136261@3;axis=z;parts=067zc,3,0 155qd,4,1 1y3aj,2,0 2exv5,1,0 4h9r5,2,0 54xfu,30,0 593qj,1,0 5hqcp,1,1 6bgmv,1,0 991gl,1,0 c3dxe,1,0 cie9w,4,1 czyni,35,1 dybfw,1,0 fqe4j,1,0 gr9li,1,0 i0q8d,1,0 j9qso,1,0 mmu5r,1,0 npji3,1,0 ow00m,3,0 p1bpw,1,0 sng46,1,0 stak5,1,0 tp2r7,1,0 v3fcz,2,0 x7wfd,1,0 xkx4e,1,0 yn7b3,1,1 yud2a,1,1;155qd:contact=-2.9,3,-2.9,3 -3,3,-3,3 0,400,0,2.1;5hqcp:contact=-2.9,3,-2.9,3 -3,3,-3,3 0,400,171.6,215.4;cie9w:contact=-2.9,3,-2.9,3 -3,3,-3,3 0,400,381.3,400;czyni:contact=-2.9,3,-2.9,3 -3,3,2.6,3 0,400,0,0;yn7b3:contact=-2.9,3,-2.9,3 -3,3,-3,3 0,400,0,72.7;yud2a:contact=-2.9,3,-2.9,3 -3,3,-3,-3 0,400,185.6,225.9;yn7b3:material=PETG;battery.mass + motor.mass + hub.mass + block.mass + fork.mass + deck.mass + body_tube.mass + nose.mass + nose_tip.mass + board.mass + servo_bec.mass + flight_board.mass + legs.mass + feet.mass @ battery.mass:g1:137 motor.mass:g1:170 hub.mass:g1:156.4659 block.mass:g1:34.14659 fork.mass:g1:22.5779 deck.mass:g1:29.68329 body_tube.mass:g1:49.47539 nose.mass:g1:33.7905 nose_tip.mass:g1:18.387 board.mass:g1:22.3192 servo_bec.mass:g1:14 flight_board.mass:g1:17 legs.mass:g1:38.95279 feet.mass:g1:33.21434 @ battery.mass+motor.mass+hub.mass+block.mass+fork.mass+deck.mass+body_tube.mass+nose.mass+nose_tip.mass+board.mass+servo_bec.mass+flight_board.mass+legs.mass+feet.mass=777.0129;main.foot_r @ main.foot_r:mm1:352 @ main.foot_r=352;main.hub_z @ main.hub_z:mm1:268.5 @ main.hub_z=268.5;main.ankle @ main.ankle:mm1:40 @ main.ankle=40;legs.d^4 @ legs.d:mm1:6 @ legs.d^4=1296;legs.long @ legs.long:mm1:399.9696 @ legs.long=399.9696;legs.bore^4 @ legs.bore:mm1:4 @ legs.bore^4=256;yn7b3:layout=10900,0,0,-41.4,-9.8,5.9,5.9,400;ow00m:layout=0,31.1,0,-28.2,-34.9,5.9,5.9,400;cie9w:layout=10100,352.3,0,-229.7,142.4,5.9,5.9,400;j9qso:layout=2660,0,1.2,-68.4,13.5,5.9,5.9,400;dybfw:layout=2420,0,0,-76.4,18.5,5.9,5.9,400;2exv5:layout=3690,0,0,-124.5,57.4,5.9,5.9,400;gr9li:layout=5800,0,2.1,49,-80.2,5.9,5.9,400;tp2r7:layout=4780,0,0,87.3,-113.9,5.9,5.9,400;6bgmv:layout=10400,0,0,135.5,-152.9,5.9,5.9,400;x7wfd:layout=9570,0,0,229.4,-228.8,5.9,5.9,400;fqe4j:layout=7430,0,0,314.8,-297.8,5.9,5.9,400;stak5:layout=2550,0,0,123.5,-143.1,5.9,5.9,400;sng46:layout=1060,0,-3.5,24.4,-67.6,5.9,5.9,400;mmu5r:layout=1120,0,7.4,25.9,-54.7,5.9,5.9,400;making=17ehrjb;weighed=1xnjnhl,jbqc2c 12p7nc8,1o5yncp wc82t4,1hebked 1drnplx,jbqc2c 1b6o3ot,1pwshzv muy8vg,qhhciq e3id99,jbqc2c lwip1w,jbqc2c zwxkc8,1pwshzv 15xkqzp,1pwshzv xpjacv,1pwshzv 102t6c8,qhhciq gb2uyp,qhhciq xo3kus,qhhciq;#=1vv0xlq",
   "touches": "0=1;0:yn7b3=1;1=1;1:cie9w=1",
   "strength": "formed=Bought;settings=1o5yncp;layers=",
-  "answer": "source=dgpns5h2166136261@3;axis=z;solid=1204054073;strength=2876948404;up=[0,0.778,-0.629];asked=1067144229;seconds=2",
-  "edges": "il57wx=z 0~34 0~399.97 near min:0 max:399.97"
+  "answer": "source=drfv17u2166136261@3;axis=z;solid=1520189047;strength=1750490430;up=[0,0.778,-0.629];asked=2695009454;seconds=5",
+  "edges": "1horc92=z 0~34 0~399.97 near min:0 max:399.97"
  },
  "partBox": [
   [-3,-3,0],
@@ -27,10 +28,10 @@
  "down": [0,0,-1],
  "loadDuration": 0,
  "material": {
-  "name": "Carbon rod, fibers along it",
-  "modulus": "120000 MPa",
+  "name": "Carbon tube, fibers along it",
+  "modulus": "115000 MPa",
   "poisson": 0.3,
-  "yield": "1830 MPa",
+  "yield": "1370 MPa",
   "density": "part"
  },
  "allowances": [
@@ -43,7 +44,7 @@
   {
    "name": "Hub socket",
    "faces": [
-    "rod convex [0,0,1] from [-3,-3,0] to [3,3,399.97] 0t7z-lpm3-313-@4jb3"
+    "tube convex [0,0,-1] from [-3,-3,0] to [3,3,399.97] 0t7z-lpm3-313-@kitp"
    ],
    "between": {
     "z": [0,"34 mm"]
@@ -54,9 +55,9 @@
   {
    "name": "Foot",
    "faces": [
-    "rod flat [0,0,1] from [-3,-3,399.97] to [3,3,399.97] 0t7z-lpm3-78-@9u8l"
+    "tube flat [0,0,1] from [-3,-3,399.97] to [3,3,399.97] 0t7z-lpm3-43-@ntbg"
    ],
-   "force": ["41.7 N",0,0],
+   "force": ["38.4 N",0,0],
    "supports": false
   }
  ]

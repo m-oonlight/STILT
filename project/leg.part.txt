@@ -1,16 +1,17 @@
 partdown 3
-part "Leg rod" {
-  material "Carbon fiber rod" (density: 0.00155 g/mm3)
+part "Leg tube" {
+  material "Carbon fiber tube" (density: 0.00155 g/mm3)
   color "#565b62"
   bought
-  designation "Solid carbon fiber rod, {d:mm} x {sold:mm} mm"
-  // why: solid, not a tube. In a 1 m drop a woven tube of this size bends so far that the motor's tip hits the floor.
-  // rough: a round rod with its fibers along it, as sold for model planes.
-  param d: length = 6 mm in 5..8 mm "Diameter"
+  designation "Carbon fiber tube {d:mm} x {bore:mm} mm, {sold:mm} mm long, straight fibers"
+  // why: hollow, because the user has these and can't get solid rods. They're about a fifth less stiff and weaker, so it should stay below about half a meter. A solid 6 mm rod fits the same sockets.
+  // rough: a tube with all its fibers along it, as its seller describes it.
+  param d: length = 6 mm in 5..8 mm "Outside diameter"
+  param bore: length = 4 mm in 0..5 mm "Inside diameter (0 for a solid rod)"
   param long: length = 400 mm in 200..500 mm "Length"
   let sold = round(long / 1 mm) * 1 mm
-  sketch section on xy { rod = circle(d: d) }
-  rod = extrude(section, long)
+  sketch wall_half on xz { wall = polygon([[bore / 2, 0], [d / 2, 0], [d / 2, long], [bore / 2, long]]) }
+  tube = revolve(wall_half, axis: y)
   frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame tip = place(origin: [0, 0, long], z: [0, 0, 1], x: [1, 0, 0])
 }

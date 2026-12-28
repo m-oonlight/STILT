@@ -5,42 +5,50 @@ part "Flight controller and motor driver" {
   bought
   mass 17 g
   designation "NxtPX4v2 flight controller stack with 4-in-1 33 A motor driver, 20 mm holes"
-  // rough: both boards' outlines, holes and heights are published, and the flight controller's plugs follow the maker's drawing. The gap between the boards, the motor driver's parts, and the grams of wires and capacitor are guesses.
+  // The flight controller's outline, holes and plugs come from its maker's open circuit board file. The motor driver's are scaled off its maker's drawing, good to about half a millimeter.
+  // rough: the gap between the boards, the parts' heights, and the grams of wires and capacitor are guesses.
+  param drive_long: length = 31 mm in 28..34 mm "Motor driver, battery pads to plug"
   param drive_w: length = 29 mm in 27..32 mm "Motor driver width"
-  param drive_h: length = 31 mm in 28..34 mm "Motor driver height"
   param brain_w: length = 27 mm in 25..32 mm "Flight controller width"
-  param brain_h: length = 32 mm in 27..34 mm "Flight controller height"
+  param brain_h: length = 33 mm in 31..35 mm "Flight controller height"
   param hole_step: length = 20 mm in 19..26 mm "Hole spacing"
   param gap: length = 6.4 mm in 5..9 mm "Gap between the boards"
   let spots = grid(center: [0, 0], count: [2, 2], step: [hole_step, hole_step])
+  let edge = drive_w / 2 - 1.2 mm
   // Motor driver, nearest the plate.
-  sketch drive_plan on xy { drive = rect(drive_w, drive_h, corner: 2 mm) - repeat(circle(d: 3.1 mm), at: spots) }
+  // why: the lead that joins the two boards is only 30 mm long. So the driver is turned until its 8-pin plug is on the right, straight under the flight controller's. That puts its battery pads on the left, and the pads for motors 3 and 4 at the bottom, nearest the motor.
+  sketch drive_plan on xy { drive = rect(drive_long, drive_w, corner: 2 mm) - repeat(circle(d: 3.1 mm), at: spots) }
   drive = extrude(drive_plan, 1.6 mm)
-  sketch fet_plan on drive.top { fets = repeat(rect(3.3 mm, 3.3 mm, corner: 0.2 mm), at: grid(center: [0, 0], count: [3, 4], step: [4.6 mm, 4.4 mm])) }
+  sketch fet_plan on drive.top { fets = repeat(rect(2.9 mm, 2.9 mm, corner: 0.2 mm), at: mirrored(row(from: [-8 mm, 6.2 mm], to: [8 mm, 6.2 mm], count: 6), across: x)) + repeat(rect(2.9 mm, 2.9 mm, corner: 0.2 mm), at: mirrored(row(from: [-4.8 mm, 9.7 mm], to: [4.8 mm, 9.7 mm], count: 4), across: x)) }
   fets = extrude(fet_plan, 1 mm)
-  sketch pad_plan on drive.top { pads = repeat(rect(2.4 mm, 2.2 mm), at: mirrored(row(from: [13 mm, -6 mm], to: [13 mm, 6 mm], count: 6), across: y)) + rect(5 mm, 2.6 mm, center: [-3.6 mm, 14 mm]) + rect(5 mm, 2.6 mm, center: [3.6 mm, 14 mm]) }
+  sketch pad_plan on drive.top { pads = repeat(rect(2.2 mm, 2.4 mm), at: mirrored(row(from: [-8.7 mm, edge], to: [8.3 mm, edge], count: 6), across: x)) + rect(2.6 mm, 4.6 mm, center: [1.4 mm - drive_long / 2, 2.6 mm]) + rect(2.6 mm, 4.6 mm, center: [1.4 mm - drive_long / 2, -3.7 mm]) }
   pads = extrude(pad_plan, 0.4 mm)
+  sketch drive_plug_plan on drive.top { drive_plug = rect(4.4 mm, 10 mm, center: [drive_long / 2 - 2.4 mm, -0.4 mm]) }
+  drive_plug = extrude(drive_plug_plan, 2.9 mm)
+  // The numbers printed at the driver's corners.
+  sketch number_plan on drive.top { numbers = text("1", height: 2.2 mm, font: bold, at: [-12.7 mm, 11.2 mm], align: center) + text("2", height: 2.2 mm, font: bold, at: [12.7 mm, 11.2 mm], align: center) + text("3", height: 2.2 mm, font: bold, at: [-12.7 mm, -13.4 mm], align: center) + text("4", height: 2.2 mm, font: bold, at: [12.7 mm, -13.4 mm], align: center) }
+  numbers = extrude(number_plan, 0.2 mm)
   // Soft rings, between the plate and the lower board, between the boards, and on top.
   sketch ring_plan on xy(-1.2 mm) { rings = repeat(circle(d: 5 mm) - circle(d: 2.2 mm), at: spots) }
   rings = extrude(ring_plan, 1.6 mm + gap + 1.6 mm + 2.2 mm)
-  // Flight controller, nearest the back.
-  sketch brain_plan on xy(1.6 mm + gap) { brain = rect(brain_w, brain_h, corner: 2 mm) - repeat(circle(d: 3.1 mm), at: spots) }
+  // Flight controller, nearest the back. It reaches 3 mm further down than up from the middle of its holes.
+  sketch brain_plan on xy(1.6 mm + gap) { brain = rect(brain_w, brain_h, center: [0, -3 mm], corner: 2 mm) - repeat(circle(d: 3.1 mm), at: spots) }
   brain = extrude(brain_plan, 1.6 mm)
   // why: turned with its USB socket up and its printed arrow to the right, since a body rod blocks the cable on either side.
-  sketch chip_plan on brain.top { chips = rect(9 mm, 9 mm, center: [1.8 mm, 1.4 mm], corner: 0.4 mm) + rect(3.4 mm, 2.6 mm, center: [-5.4 mm, -4.4 mm], corner: 0.2 mm) }
+  sketch chip_plan on brain.top { chips = rect(8.4 mm, 8.4 mm, center: [1.7 mm, -1.4 mm], corner: 0.4 mm) + rect(3.4 mm, 2.6 mm, center: [-5.8 mm, -7.6 mm], corner: 0.2 mm) }
   chips = extrude(chip_plan, 1.2 mm)
-  sketch usb_plan on brain.top { usb = rect(9 mm, 8 mm, center: [-2.7 mm, 13.6 mm], corner: 0.6 mm) }
+  sketch usb_plan on brain.top { usb = rect(9 mm, 8.6 mm, center: [-2.7 mm, 11.3 mm], corner: 0.6 mm) }
   usb = extrude(usb_plan, 3.2 mm)
   // The slot for the memory card, on the left.
-  sketch card_plan on brain.top { card = rect(5.4 mm, 11.6 mm, center: [-10.8 mm, 1.6 mm], corner: 0.3 mm) }
+  sketch card_plan on brain.top { card = rect(6 mm, 11.6 mm, center: [-11.1 mm, -1.2 mm], corner: 0.3 mm) }
   card = extrude(card_plan, 1.6 mm)
   // Right: the lead to the motor driver. Along the bottom, from the right: RC (to the ESP32), TEL1 (for the sensor) and GPS.
-  sketch plug_plan on brain.top { plugs = rect(3.8 mm, 10 mm, center: [11.6 mm, 1 mm]) + rect(6 mm, 4 mm, center: [9.4 mm, -14.8 mm]) + rect(6 mm, 4 mm, center: [1 mm, -14.8 mm]) + rect(8 mm, 4 mm, center: [-8.2 mm, -14.8 mm]) }
+  sketch plug_plan on brain.top { plugs = rect(4.4 mm, 10 mm, center: [11.6 mm, -1.7 mm]) + rect(6.8 mm, 5.2 mm, center: [9.7 mm, -17.4 mm]) + rect(6.8 mm, 5.2 mm, center: [0.9 mm, -17.4 mm]) + rect(7.8 mm, 5.2 mm, center: [-8.8 mm, -17.4 mm]) }
   plugs = extrude(plug_plan, 3 mm)
   // On the other side, behind the RC plug: PWM, for the servos' signals.
-  sketch signal_plan on xy(gap - 1.4 mm) { signal = rect(7 mm, 4 mm, center: [8.6 mm, -14.9 mm]) }
+  sketch signal_plan on xy(gap - 1.4 mm) { signal = rect(7 mm, 5.8 mm, center: [9.1 mm, -17.6 mm]) }
   signal = extrude(signal_plan, 3 mm)
-  sketch arrow_plan on brain.top { arrow = polygon([[8.6 mm, -5 mm], [5.4 mm, -3.4 mm], [6.1 mm, -5 mm], [5.4 mm, -6.6 mm]]) }
+  sketch arrow_plan on brain.top { arrow = polygon([[8.4 mm, 4.6 mm], [5.2 mm, 6.2 mm], [5.9 mm, 4.6 mm], [5.2 mm, 3 mm]]) }
   arrow = extrude(arrow_plan, 0.2 mm)
   color fets "#4b4f56"
   color pads "#e3b04b"
@@ -48,7 +56,9 @@ part "Flight controller and motor driver" {
   color chips "#4b4f56"
   color usb "#c4c9cf"
   color plugs "#ece8dc"
+  color drive_plug "#ece8dc"
   color signal "#ece8dc"
+  color numbers "#ffffff"
   color arrow "#ffffff"
   color card "#c4c9cf"
   frame holes = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
