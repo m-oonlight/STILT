@@ -4,24 +4,27 @@ part "ESP32 radio board" {
   color "#4a4e56"
   bought
   mass 9 g
-  designation "ESP32-WROOM-32 dev board, 55 x 28 mm"
-  // rough: sized for the common 38-pin board; measure yours before printing the frame.
-  param w: length = 28 mm "Width"
-  param long: length = 55 mm "Length"
-  sketch board_plan on xy { board = rect(w, long, corner: 1 mm) }
+  designation "ESP32 DevKit V1 dev board, 30 pins, 52 x 28 mm"
+  // rough: sized from a photo of the real board, with its 2.54 mm pin spacing as the ruler. Good to about half a millimeter. The height, 15 mm from the pin tips to the chips, was measured.
+  param w: length = 28.2 mm "Width"
+  param long: length = 51.8 mm "Length"
+  sketch board_plan on xy { board = rect(w, long, corner: 2 mm) - repeat(circle(d: 2.9 mm), at: grid(center: [0, 0], count: [2, 2], step: [w - 4.4 mm, long - 4.4 mm])) }
   board = extrude(board_plan, 1.6 mm)
-  sketch module_plan on board.top { module = rect(18 mm, 25.5 mm, center: [0, long / 2 - 11.5 mm]) }
+  sketch module_plan on board.top { module = rect(18 mm, 25.5 mm, center: [0, long / 2 - 12.75 mm]) }
   module = extrude(module_plan, 0.8 mm)
-  sketch can_plan on module.top { can = rect(16 mm, 17.6 mm, center: [0, long / 2 - 15.2 mm], corner: 0.8 mm) }
+  sketch can_plan on module.top { can = rect(16 mm, 17.6 mm, center: [0, long / 2 - 15 mm], corner: 0.8 mm) }
   can = extrude(can_plan, 2.4 mm)
-  sketch usb_plan on board.top { usb = rect(8.9 mm, 7.4 mm, center: [0, 3 mm - long / 2], corner: 1 mm) }
-  usb = extrude(usb_plan, 3.2 mm)
-  sketch chip_plan on board.top { chips = rect(5 mm, 5 mm, center: [0, -8 mm], corner: 0.3 mm) + rect(3.4 mm, 3.4 mm, center: [-8.6 mm, 4 mm - long / 2]) + rect(3.4 mm, 3.4 mm, center: [8.6 mm, 4 mm - long / 2]) }
-  chips = extrude(chip_plan, 1.4 mm)
-  sketch header_plan on board.bottom { headers = rect(2.5 mm, 48 mm, center: [w / 2 - 1.6 mm, 0]) + rect(2.5 mm, 48 mm, center: [1.6 mm - w / 2, 0]) }
+  sketch usb_plan on board.top { usb = rect(7.6 mm, 6.2 mm, center: [0, 2.5 mm - long / 2], corner: 0.8 mm) }
+  usb = extrude(usb_plan, 2.8 mm)
+  // The USB chip, the 3.3 V regulator, and the EN and BOOT buttons beside the socket.
+  sketch chip_plan on board.top { chips = rect(5 mm, 5 mm, center: [6 mm, -12.5 mm], corner: 0.3 mm) + rect(3.6 mm, 6.6 mm, center: [-4.7 mm, -12.5 mm], corner: 0.3 mm) + rect(3.4 mm, 4.4 mm, center: [-7.7 mm, 3.9 mm - long / 2]) + rect(3.4 mm, 4.4 mm, center: [8 mm, 3.9 mm - long / 2]) }
+  chips = extrude(chip_plan, 1.8 mm)
+  // Two rows of 15 pins. From the socket's end up, TX2 is the seventh on the right and VIN the first on the left.
+  let low = 10.24 mm - long / 2
+  sketch header_plan on board.bottom { headers = repeat(rect(2.5 mm, 38.1 mm), at: [[-12.7 mm, -low - 17.78 mm], [12.7 mm, -low - 17.78 mm]]) }
   headers = extrude(header_plan, 2.5 mm)
-  sketch pin_plan on headers.end { pins = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [w / 2 - 1.6 mm, -22.86 mm], to: [w / 2 - 1.6 mm, 22.86 mm], count: 19)) + repeat(rect(0.64 mm, 0.64 mm), at: row(from: [1.6 mm - w / 2, -22.86 mm], to: [1.6 mm - w / 2, 22.86 mm], count: 19)) }
-  pins = extrude(pin_plan, 6 mm)
+  sketch pin_plan on headers.end { pins = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [12.7 mm, -low], to: [12.7 mm, -low - 35.56 mm], count: 15)) + repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-12.7 mm, -low], to: [-12.7 mm, -low - 35.56 mm], count: 15)) }
+  pins = extrude(pin_plan, 7.7 mm)
   color pins "#e3b04b"
   color can "#c4c9cf"
   color usb "#c4c9cf"

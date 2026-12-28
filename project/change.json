@@ -1,4 +1,4 @@
 {
- "title": "Bed the battery in foam",
- "reason": "The battery and power parts aren't flat, so foam takes up the gaps."
+ "title": "Fit the 30-pin ESP32 board",
+ "reason": "The real board is shorter than the one drawn, with 15 pins a side."
 }

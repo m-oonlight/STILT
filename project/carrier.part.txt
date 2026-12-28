@@ -15,8 +15,8 @@ part "Electronics plate" {
   param fc_holes: length = 20 mm in 19..26 mm "Flight stack hole spacing"
   param boss: length = 2 mm in 1.5..4 mm "Flight stack clear of the plate"
   param radio_y: length = 69.5 mm in 69..71 mm "ESP32 height"
-  param radio_w: length = 28 mm in 25..29 mm "ESP32 width"
-  param radio_long: length = 55 mm in 48..56 mm "ESP32 length"
+  param radio_w: length = 28.2 mm in 25..29 mm "ESP32 width"
+  param radio_long: length = 51.8 mm in 48..56 mm "ESP32 length"
   param radio_rise: length = 4.5 mm in 4..8 mm "ESP32 clear of the plate"
   param plug_y: length = 83.5 mm in 83..86 mm "Battery plug height"
   param fuse_y: length = 59.4 mm in 59..60 mm "Fuse height"
@@ -43,8 +43,8 @@ part "Electronics plate" {
   bosses = extrude(boss_plan, boss)
   stack_screws = hole(plate.top, at: stack, d: 2.4 mm, counterbore_d: 4.4 mm, counterbore_depth: 2.2 mm)
 
-  // The ESP32 rests on four corner pads with its chips toward the plate and its pins outward, where the jumper wires push on. Stops keep it from sliding, and a tie at each end holds it down.
-  let pad = formula(sx, sy, is: rect(4.4 mm, 3.8 mm, center: [sx * (r_side - 1.6 mm), -radio_y - sy * (r_end - 0.5 mm)]))
+  // The ESP32 rests on four corner pads with its chips toward the plate and its pins outward, where the jumper wires push on. Stops keep it from sliding, and a tie at each end holds it down. Each pad reaches past the mounting hole in that corner.
+  let pad = formula(sx, sy, is: rect(5.2 mm, 3.8 mm, center: [sx * (r_side - 2 mm), -radio_y - sy * (r_end - 0.5 mm)]))
   sketch pad_plan on plate.bottom { pads = pad(1, 1) + pad(-1, 1) + pad(1, -1) + pad(-1, -1) }
   pads = extrude(pad_plan, radio_rise)
   let stop = formula(sx, sy, is: rect(4.4 mm, 1.7 mm, center: [sx * (r_side - 1.6 mm), -radio_y - sy * (r_end + 1.15 mm)]))

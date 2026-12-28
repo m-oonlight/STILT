@@ -286,14 +286,14 @@
   },
   {
    "title": "Set up the ESP32 and gamepad",
-   "note": "It has to be an original ESP32 (ESP32-WROOM-32). An S3 or C3 can't pair with a PS5 gamepad.\nUpload the stilt_gamepad sketch over USB. In the finished rocket you can't reach its USB socket.\nHold PS and Create until the gamepad's light flashes fast.\nThe Serial Monitor should say \"gamepad ok stage 1\". It always starts at stage 1, which is meant to be too weak to take off.",
+   "note": "Use the 30-pin ESP32 board. An S3 or C3 can't pair with a PS5 gamepad.\nUpload the stilt_gamepad sketch over USB, with a micro-USB cable that carries data. The log should say that the chip is an ESP32-D0WD, or a similar name without S3 or C3. In the finished rocket you can't reach its USB socket.\nHold PS and Create until the gamepad's light flashes fast.\nThe Serial Monitor should say \"gamepad ok stage 1\". It always starts at stage 1, which is meant to be too weak to take off.",
    "show": [
     "radio"
    ]
   },
   {
    "title": "Join the two boards",
-   "note": "Three thin wires, no solder. They go to the 4-pin plug marked RC, on the same side as the USB socket.\nGround to G, ESP32 pin 17 to RCin, and ESP32 pin 16 to Tx. Go by those names, not the wire colors.\nTape over the plug's 5 V wire: for now each board runs from its own USB cable.\nThe gamepad's light should change from dim purple to dim white.\nSwitch the gamepad off. QGroundControl should report a lost radio.",
+   "note": "Three thin wires, no solder. They go to the 4-pin plug marked RC, on the same side as the USB socket.\nGND goes to G, TX2 to RCin, and RX2 to Tx. Go by the names printed on both boards, not the wire colors.\nTape over the plug's 5 V wire: for now each board runs from its own USB cable.\nThe gamepad's light should change from dim purple to dim white.\nSwitch the gamepad off. QGroundControl should report a lost radio.",
    "show": [
     "flight_board",
     "radio"
@@ -785,7 +785,7 @@
   },
   {
    "title": "Wire the power and the link",
-   "note": "Red: plug to fuse, then fuse through the slot to the motor driver's +.\nBlack: plug through the slot to the motor driver's −.\nThe regulator's input joins those same two leads, after the fuse.\nFour thin wires link the ESP32 to the flight controller's RC plug: 5 V, ground, pin 17 to RCin and pin 16 to Tx. The 7.4 V must never reach either board.\nTo change the ESP32's sketch later, unplug that link and cut its two zip ties first.\nTie every wire down.",
+   "note": "Red: plug to fuse, then fuse through the slot to the motor driver's +.\nBlack: plug through the slot to the motor driver's −.\nThe regulator's input joins those same two leads, after the fuse.\nFour thin wires link the ESP32 to the flight controller's RC plug: VIN to 5V, GND to G, TX2 to RCin and RX2 to Tx. The 7.4 V must never reach either board.\nTo change the ESP32's sketch later, unplug that link and cut its two zip ties first.\nTie every wire down.",
    "wires": [
     {
      "color": "red",
@@ -961,15 +961,15 @@
      "to": [
       [
        "radio",
-       "12.4 mm",
-       "-2.54 mm",
-       "-8.5 mm"
+       "12.7 mm",
+       "-0.42 mm",
+       "-10.2 mm"
       ],
       [
        "radio",
-       "12.4 mm",
-       "-5.08 mm",
-       "-8.5 mm"
+       "12.7 mm",
+       "-2.96 mm",
+       "-10.2 mm"
       ]
      ],
      "via": [
@@ -1015,9 +1015,9 @@
      "to": [
       [
        "radio",
-       "-12.4 mm",
-       "-22.86 mm",
-       "-8.5 mm"
+       "-12.7 mm",
+       "-15.66 mm",
+       "-10.2 mm"
       ]
      ],
      "via": [
@@ -1058,9 +1058,9 @@
      "to": [
       [
        "radio",
-       "-12.4 mm",
-       "-10.16 mm",
-       "-8.5 mm"
+       "-12.7 mm",
+       "-13.12 mm",
+       "-10.2 mm"
       ]
      ],
      "via": [
@@ -1576,7 +1576,7 @@
   },
   {
    "title": "Power up without propellers",
-   "note": "Check with the multimeter that + and − aren't joined. Then put the fuse in.\nUnplug both servos, and connect the battery through the smoke stopper. If it trips or anything gets hot, unplug and find the short.\nMeasure 7.4 V at the regulator's output and 5 V at the ESP32. Unplug the battery, and connect the servos again.",
+   "note": "Check with the multimeter that + and − aren't joined. Then put the fuse in.\nUnplug both servos, and connect the battery through the smoke stopper. If it trips or anything gets hot, unplug and find the short.\nMeasure 7.4 V at the regulator's output and 5 V between the ESP32's VIN and GND. Unplug the battery, and connect the servos again.",
    "show": [
     "battery_plug",
     "fuse"
