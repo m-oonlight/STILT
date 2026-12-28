@@ -5,7 +5,7 @@ part "Contra-rotating motor" {
   bought
   mass 170 g
   designation "CRM2413A contra-rotating motor, 1300 KV, 31 x 76 mm"
-  // rough: lengths and diameters are from the maker's drawing; the ring's four screw holes are judged from photos.
+  // rough: the ring's size is the maker's. The rest was checked against photos of the real one, good to about 1 mm. The ring has eight holes on one circle: four plain ones, for the fork, and four that hold it to the posts.
   param hole_circle: length = 37 mm in 32..41 mm "Mounting ring screw circle"
 
   // Only the red ring, the four posts and the middle flange stand still. Both silver halves spin.
@@ -25,9 +25,9 @@ part "Contra-rotating motor" {
   heads = extrude(head_plan, 3 mm)
 
   // Rear half, nearest the ring: silver magnet ring, red cap.
-  sketch rear_half on xz { half = rect(15.1 mm, 16.4 mm, center: [7.55 mm, -22.1 mm]) }
+  sketch rear_half on xz { half = rect(12.75 mm, 18.3 mm, center: [6.375 mm, -21.25 mm]) }
   rear = revolve(rear_half, axis: y)
-  sketch rear_cap_half on xz { half = polygon([[0, -14.2 mm], [15.5 mm, -14.2 mm], [15.5 mm, -12.4 mm], [12 mm, -12.4 mm], [11.4 mm, -9 mm], [12.2 mm, -9 mm], [12.2 mm, -8.25 mm], [0, -8.25 mm]]) }
+  sketch rear_cap_half on xz { half = polygon([[0, -12.4 mm], [12.75 mm, -12.4 mm], [12.75 mm, -10.6 mm], [11.4 mm, -10.6 mm], [10.8 mm, -9 mm], [11.6 mm, -9 mm], [11.6 mm, -8.25 mm], [0, -8.25 mm]]) }
   rear_cap = revolve(rear_cap_half, axis: y)
   // Front half, with the bevelled face that carries the first propeller.
   sketch front_half on xz { half = rect(15.1 mm, 16.6 mm, center: [7.55 mm, -44.6 mm]) }
@@ -39,7 +39,7 @@ part "Contra-rotating motor" {
   sketch core_plan on xy(-37 mm) { core = circle(d: 26 mm) }
   core = extrude(core_plan, 8 mm)
   // Shallow grooves of the two silver magnet rings.
-  sketch groove_half on xz { grooves = repeat(rect(0.8 mm, 0.9 mm, center: [15.2 mm, 0]), at: row(from: [0, -15.8 mm], to: [0, -28.4 mm], count: 8)) + repeat(rect(0.8 mm, 0.9 mm, center: [15.2 mm, 0]), at: row(from: [0, -38.2 mm], to: [0, -50.8 mm], count: 8)) }
+  sketch groove_half on xz { grooves = repeat(rect(0.8 mm, 0.9 mm, center: [12.85 mm, 0]), at: row(from: [0, -14.2 mm], to: [0, -28.4 mm], count: 9)) + repeat(rect(0.8 mm, 0.9 mm, center: [15.2 mm, 0]), at: row(from: [0, -38.2 mm], to: [0, -50.8 mm], count: 8)) }
   grooves = cut(groove_half, axis: y)
 
   mount_holes = hole(ring.end, at: ring(center: [0, 0], d: hole_circle, count: 4, start: 45 deg), d: 3.2 mm, depth: 3 mm)
@@ -49,7 +49,7 @@ part "Contra-rotating motor" {
   color heads "#5a5f67"
   frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame ring_heads = spin(place(origin: [hole_circle / 2 * sqrt(0.5), hole_circle / 2 * sqrt(0.5), -3 mm], z: [0, 0, -1], x: [sqrt(0.5), sqrt(0.5), 0]), count: 4, about: z)
-  frame upper_prop = place(origin: [0, 0, -62.75 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame lower_prop = place(origin: [0, 0, -80.75 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame upper_prop = place(origin: [0, 0, -62.45 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lower_prop = place(origin: [0, 0, -80.25 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame cup = place(origin: [0, 0, -56.75 mm], z: [0, 0, -1], x: [1, 0, 0])
 }

@@ -120,8 +120,13 @@
    "note": "Not solid-core wire: it cracks when it shakes."
   },
   {
-   "name": "Bullet connectors, 6 pairs",
-   "note": "Match them to the plugs on the motor's leads."
+   "name": "3.5 mm gold bullet connectors, 6 pairs",
+   "note": "The motor's wires already end in the plugs, so you use only the sockets."
+  },
+  {
+   "name": "M3 countersunk screw for the motor's red ring",
+   "note": "One of the four was missing. Take another one out to match its length, then put it back.",
+   "count": 1
   },
   {
    "name": "Lever connectors for two wires, pack",
@@ -166,7 +171,7 @@
   "Bread knife and a thin craft knife",
   "Dust mask and safety glasses",
   "Calipers",
-  "1.5 and 2.5 mm hex keys, 5.5 mm wrench",
+  "1.5, 2 and 2.5 mm hex keys, 5.5 mm wrench",
   "Small Phillips screwdriver",
   "Soldering iron, 60 W or more",
   "Wire strippers and side cutters",
@@ -272,7 +277,7 @@
  "steps": [
   {
    "title": "Take the propellers off the motor",
-   "note": "Take a photo first. Note which one sits nearest the motor, and which way its lettering faces.\nKeep the propellers, cup and tip in a box. They go back on last.\nRead the numbers molded into them, and buy two spare sets. Never glue a cracked one.",
+   "note": "Take a photo first, and put a bit of tape on the propeller nearest the motor. Each one goes back in its own place later.\nA small hex key undoes the screw at the tip. Hold the cone while you turn it, not the wires.\nKeep the propellers, cup, cone and screws in a box. They go back on last.\nRead the numbers molded into them, and buy two spare sets. Never glue a cracked one.",
    "show": [
     "motor"
    ]
@@ -310,14 +315,14 @@
   },
   {
    "title": "Solder leads to the motor driver",
-   "note": "The stack's lower board has only bare pads, so the motor can't be tested without this. Don't use clips: they slip. Practice on scrap wire first.\nThick red and black go on the battery pads, with the capacitor that came with it. Its striped side goes to −.\nSix thinner leads go on the pads for motors 1 and 2, with bullet connectors on their ends. If the motor's wires are bare, give them the other halves, and don't shorten them.\nCheck with the multimeter that + and − aren't joined, and that no motor pad is joined to +, to − or to the pad beside it.\nThen cover every joint with heat-shrink.",
+   "note": "The stack's lower board has only bare pads, so the motor can't be tested without this. Don't use clips: they slip. Practice on scrap wire first.\nThick red and black go on the battery pads, with the capacitor that came with it. Its striped side goes to −.\nSix thinner leads go on the pads for motors 1 and 2, with 3.5 mm bullet sockets on their ends. The motor's own wires already have the plugs, so leave those as they are.\nMark which three leads are motor 1 and which are motor 2.\nCheck with the multimeter that + and − aren't joined, and that no motor pad is joined to +, to − or to the pad beside it.\nThen cover every joint with heat-shrink.",
    "show": [
     "flight_board"
    ]
   },
   {
    "title": "Spin the motor without propellers",
-   "note": "Tape the motor's red ring down to something heavy, with both shafts clear. Wear safety glasses. Keep hair and sleeves away.\nJoin the two boards with the lead from the box. Its wires must run in the same order on both: a wrong order can put battery voltage on the processor.\nStand the flight controller on edge with its USB socket at the top, or it won't switch on.\nBattery in through the smoke stopper. If it trips right away or anything gets hot, unplug it and find the short.\nWait half a minute, then hold Options for a second: both shafts should turn slowly. Squeeze R2 a little, for 10 seconds at most. A hard squeeze can trip the smoke stopper too.\nPress Cross: they should stop at once. Then unplug the battery.",
+   "note": "Tape the motor's red ring down to something heavy, with both shafts clear. Wear safety glasses. Keep hair and sleeves away.\nJoin the two boards with the lead from the box. Its wires must run in the same order on both: a wrong order can put battery voltage on the processor.\nPlug in the motor. The three wires that come out between the red posts, on the side of the red ring, go to motor 1. The other three go to motor 2.\nStand the flight controller on edge with its USB socket at the top, or it won't switch on.\nBattery in through the smoke stopper. If it trips right away or anything gets hot, unplug it and find the short.\nWait half a minute, then hold Options for a second: both shafts should turn slowly. Squeeze R2 a little, for 10 seconds at most. A hard squeeze can trip the smoke stopper too.\nPress Cross: they should stop at once. Then unplug the battery.",
    "show": [
     "motor"
    ]
@@ -676,7 +681,7 @@
   },
   {
    "title": "Bolt on the motor",
-   "note": "Drop four nuts into the lanes on top of the fork's plate.\nHold the motor's red ring against the plate, shafts pointing away from the hub.\nPut a small drop of blue threadlocker on each M{motor_screws.d / 1 mm} × {motor_screws.long / 1 mm} screw, and keep it off the plastic.\nRun them up through the ring. Slide each nut along its lane until its screw catches.\nThese four screws are all that hold the motor. Blue threadlocker still lets them undo.",
+   "note": "Four small countersunk screws hold the motor's red ring to its posts. All four have to be in and tight: once the ring is bolted on, you can't reach them.\nDrop four nuts into the lanes on top of the fork's plate.\nHold the motor's red ring against the plate, shafts pointing away from the hub.\nPut a small drop of blue threadlocker on each M{motor_screws.d / 1 mm} × {motor_screws.long / 1 mm} screw, and keep it off the plastic.\nRun them up through the ring. Slide each nut along its lane until its screw catches.\nThese four screws are all that hold the motor. Blue threadlocker still lets them undo.",
    "moves": [
     {
      "add": [
@@ -1117,7 +1122,7 @@
   },
   {
    "title": "Connect the motor and servos",
-   "note": "Join the motor's plugs inside the hub, through its openings. The motor's lower half goes to motor 1 and its upper half to motor 2.\nEach servo has three wires. Red and brown go to the regulator's output. The signal wire goes to the flight controller's PWM plug: upper servo to CH5, lower servo to CH6.\nLeave slack for the motor to tilt, and tie every wire well clear of the propellers.",
+   "note": "Join the motor's plugs inside the hub, through its openings. The three wires from between the red posts belong to the motor's upper half and go to motor 1. The other three go to motor 2.\nEach servo has three wires. Red and brown go to the regulator's output. The signal wire goes to the flight controller's PWM plug: upper servo to CH5, lower servo to CH6.\nLeave slack for the motor to tilt, and tie every wire well clear of the propellers.",
    "wires": [
     {
      "color": [
@@ -1584,7 +1589,7 @@
   },
   {
    "title": "Check every direction",
-   "note": "Still no propellers. Switched off, the servos follow the right stick, and the motor's lower end should swing the same way as the stick.\nA full stick tilts each servo as far as it ever will. Widen SERVO5 and SERVO6 MIN and MAX a little at a time until that's 13°, just short of the printed stops.\nHold Options for a second, and lean the rocket by hand: the lower end should now swing the other way. If both tests are wrong, reverse that servo. If only one is, the board's direction setting is wrong.\nPut a tape flag on each shaft. Seen from above, output 1 should turn the motor's lower half counterclockwise, and output 2 the thin shaft clockwise. If one runs backward, swap any two of its three plugs.\nIt switches itself off after about 10 seconds without power.",
+   "note": "Still no propellers. Switched off, the servos follow the right stick, and the motor's lower end should swing the same way as the stick.\nA full stick tilts each servo as far as it ever will. Widen SERVO5 and SERVO6 MIN and MAX a little at a time until that's 13°, just short of the printed stops.\nHold Options for a second, and lean the rocket by hand: the lower end should now swing the other way. If both tests are wrong, reverse that servo. If only one is, the board's direction setting is wrong.\nPut a tape flag on the thin shaft and one on the motor's lower half. Test one set of plugs at a time, with the other three pulled out and kept apart. Unplug the battery each time before you touch them.\nSeen from above, motor 1 should turn the thin shaft counterclockwise, and motor 2 the lower half clockwise. If the wrong one turns, swap the two sets. If one runs backward, swap any two of its three plugs.\nDon't skip this. With the two sets swapped, it fell over right after takeoff in the simulator.\nIt switches itself off after about 10 seconds without power.",
    "show": [
     "motor",
     "fork",
@@ -1609,7 +1614,7 @@
   },
   {
    "title": "Fit the propellers",
-   "note": "Battery unplugged, fuse out. From now on, take the fuse out before any work on the rocket.\nFit them as in your photo, with the lettering facing up, toward the motor. They push from below.\nThe one that pushes air down when it turns counterclockwise, seen from above, goes nearest the motor.\nTurn both by hand and check that they clear each other, the wires and the legs.",
+   "note": "Battery unplugged, fuse out. From now on, take the fuse out before any work on the rocket.\nEach one goes back in its own place, but turned over, so that its lettering faces up, toward the motor. They came facing the tip, as on a plane, and that way they would push the rocket down.\nThe two can't trade places: the slots in the cup and the cone are cut for the slant of one or the other. Turning one over doesn't change its slant.\nSeen from above, the upper one now has to turn clockwise and the lower one counterclockwise, as you checked.\nThe lower one turns the way that can loosen its nut. Put a small drop of blue threadlocker on the thread, keep it off the propeller, and do the nut up firmly.\nTurn both by hand and check that they clear each other, the cup, the cone, the wires and the legs.",
    "moves": [
     {
      "on": "hub",

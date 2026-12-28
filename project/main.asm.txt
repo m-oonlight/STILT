@@ -88,9 +88,10 @@ assembly "Electric hopper rocket" {
   joint rest_nut_a_fix = fixed(fork.rest_nut_low, rest_nut_a.seat, same_way: true)
   use rest_nut_b = part("plain_nut.part")
   joint rest_nut_b_fix = fixed(fork.rest_nut_high, rest_nut_b.seat, same_way: true)
-  use prop_upper = part("prop.part", hand: 1)
+  // why: the slots in the motor's cup and cone are cut for the slant of its own two propellers, so each has to stay where it came. The upper one turns clockwise, seen from above.
+  use prop_upper = part("prop.part", hand: -1)
   joint upper_spin = revolute(motor.upper_prop, prop_upper.seat, at: 20 deg, same_way: true)
-  use prop_lower = part("prop.part", hand: -1)
+  use prop_lower = part("prop.part", hand: 1)
   joint lower_spin = revolute(motor.lower_prop, prop_lower.seat, at: 0 deg, same_way: true)
   use prop_cup = part("prop_cup.part")
   joint cup_fix = fixed(prop_upper.seat, prop_cup.prop, same_way: true)

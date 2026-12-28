@@ -735,11 +735,11 @@
    },
    {
     "motor": "upper_spin",
-    "speed": "w + dw"
+    "speed": "dw - w"
    },
    {
     "motor": "lower_spin",
-    "speed": "dw - w"
+    "speed": "w + dw"
    }
   ]
  },
