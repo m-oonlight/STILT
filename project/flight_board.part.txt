@@ -37,12 +37,15 @@ part "Flight controller and motor driver" {
   // why: turned with its USB socket up and its printed arrow to the right, since a body rod blocks the cable on either side.
   sketch chip_plan on brain.top { chips = rect(8.4 mm, 8.4 mm, center: [1.7 mm, -1.4 mm], corner: 0.4 mm) + rect(3.4 mm, 2.6 mm, center: [-5.8 mm, -7.6 mm], corner: 0.2 mm) }
   chips = extrude(chip_plan, 1.2 mm)
+  // The air pressure sensor, just above the boot button. It measures the height.
+  sketch baro_plan on brain.top { baro = rect(2.5 mm, 2 mm, center: [-5.7 mm, -3.7 mm], corner: 0.2 mm) - circle(d: 0.5 mm, center: [-5.1 mm, -3.3 mm]) }
+  baro = extrude(baro_plan, 1 mm)
   sketch usb_plan on brain.top { usb = rect(9 mm, 8.6 mm, center: [-2.7 mm, 11.3 mm], corner: 0.6 mm) }
   usb = extrude(usb_plan, 3.2 mm)
   // The slot for the memory card, on the left.
   sketch card_plan on brain.top { card = rect(6 mm, 11.6 mm, center: [-11.1 mm, -1.2 mm], corner: 0.3 mm) }
   card = extrude(card_plan, 1.6 mm)
-  // Right: the lead to the motor driver. Along the bottom, from the right: RC (to the ESP32), TEL1 (for the sensor) and GPS.
+  // Right: the lead to the motor driver. Along the bottom, from the right: RC (to the ESP32), TEL1 and GPS.
   sketch plug_plan on brain.top { plugs = rect(4.4 mm, 10 mm, center: [11.6 mm, -1.7 mm]) + rect(6.8 mm, 5.2 mm, center: [9.7 mm, -17.4 mm]) + rect(6.8 mm, 5.2 mm, center: [0.9 mm, -17.4 mm]) + rect(7.8 mm, 5.2 mm, center: [-8.8 mm, -17.4 mm]) }
   plugs = extrude(plug_plan, 3 mm)
   // On the other side, behind the RC plug: PWM, for the servos' signals.
@@ -55,6 +58,7 @@ part "Flight controller and motor driver" {
   color rings "#3c4046"
   color chips "#4b4f56"
   color usb "#c4c9cf"
+  color baro "#dfe3e8"
   color plugs "#ece8dc"
   color drive_plug "#ece8dc"
   color signal "#ece8dc"
@@ -63,4 +67,7 @@ part "Flight controller and motor driver" {
   color card "#c4c9cf"
   frame holes = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame nut_seats = place(rings.end, at: spots)
+  // On top of the pressure sensor and the edge of the card slot.
+  // why: it stops short of the boot button. If that is held down when the power comes on, the board does not start.
+  frame baro_foam = place(origin: [-5.7 mm, -2.3 mm, 4.8 mm + gap], z: [0, 0, 1], x: [1, 0, 0])
 }

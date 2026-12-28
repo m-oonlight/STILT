@@ -757,7 +757,7 @@
  },
  "scenes": [
   {
-   "title": "Hop with the sensor",
+   "title": "Hop, steered by hand",
    "duration": "22 s",
    "expect": [
     "design stays upright"
@@ -780,7 +780,7 @@
      "h": "p.z - z0",
      "chg": "abs(xt - xl) > 1 mm",
      "xl": "xt",
-     "near": "(abs(xt + x0 - p.x) < 80 mm) * (abs(vx) < 130 mm/s) * (h > 0.8 * hop * 1 mm)",
+     "near": "(abs(xt + x0 - p.x) < 200 mm) * (abs(vx) < 260 mm/s) * (h > 0.8 * hop * 1 mm)",
      "st": "if(chg, 1, if(is(st, 1) * (held(near) > 0.25 s), 2, if(is(st, 2) * (held(h < 14 mm) > 0.3 s), 0, st)))",
      "tip": "max(tip, a > 50 deg)",
      "on": "(st > 0) * not(tip)",
@@ -793,10 +793,12 @@
      "xs": "smooth(xa, 0.4 s)",
      "vs": "rate(xs)",
      "vzs": "rate(zs)",
-     "ix": "(h > 60 mm) * clamp(ix + 0.6 * clamp(xs + x0 - p.x, -120 mm, 120 mm) / 1 mm * dt / 1 s, -1200, 1200)",
-     "iy": "(h > 60 mm) * clamp(iy + 0.6 * clamp(y0 - p.y, -120 mm, 120 mm) / 1 mm * dt / 1 s, -1200, 1200)",
-     "axw": "clamp(1.960 * (xs + x0 - p.x) / 1 mm + 2.660 * (vs - vx) / 1 mm/s + 0.9 * smooth(rate(vs), 0.05 s) / 1 mm/s2 + ix, -1400, 1400)",
-     "ayw": "clamp(1.960 * (y0 - p.y) / 1 mm - 2.660 * vy / 1 mm/s + iy, -1400, 1400)",
+     "wx": "(h > 60 mm) * (75 mm * sin(360 deg * time / 6.1 s) + 45 mm * sin(360 deg * time / 3.7 s))",
+     "wy": "(h > 60 mm) * (70 mm * sin(360 deg * time / 5.3 s + 50 deg) + 45 mm * sin(360 deg * time / 3.1 s))",
+     "ix": "(h > 60 mm) * clamp(ix + 0.6 * clamp(xs + wx + x0 - p.x, -120 mm, 120 mm) / 1 mm * dt / 1 s, -1200, 1200)",
+     "iy": "(h > 60 mm) * clamp(iy + 0.6 * clamp(y0 + wy - p.y, -120 mm, 120 mm) / 1 mm * dt / 1 s, -1200, 1200)",
+     "axw": "clamp(1.960 * (xs + wx + x0 - p.x) / 1 mm + 2.660 * (vs - vx) / 1 mm/s + 0.9 * smooth(rate(vs), 0.05 s) / 1 mm/s2 + ix, -1400, 1400)",
+     "ayw": "clamp(1.960 * (y0 + wy - p.y) / 1 mm - 2.660 * vy / 1 mm/s + iy, -1400, 1400)",
      "tx": "5.84 * (axw * cos(a.heading) + ayw * sin(a.heading)) / 1000 * 1 deg",
      "ty": "5.84 * (ayw * cos(a.heading) - axw * sin(a.heading)) / 1000 * 1 deg",
      "rx": "smooth(rate(a.x), 0.01 s)",

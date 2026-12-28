@@ -73,6 +73,10 @@
    "note": "For the battery and the power parts. Weatherstrip and mounting tape from a hardware store are fine."
   },
   {
+   "name": "A new scrubbing sponge",
+   "note": "A small slice of its soft side shields the flight controller's pressure sensor. Any soft foam that you can blow through will do."
+  },
+  {
    "name": "Blue threadlocker",
    "count": 1,
    "note": "Loctite 242 or 243, for example. Not the red kind. It's only for metal on metal, so keep it off the plastic."
@@ -160,21 +164,6 @@
     {
      "title": "Clean out the holes",
      "note": "Turn the 6 mm bit by hand in every rod and tube hole until they slide in.\nTry a nut in every pocket."
-    }
-   ]
-  },
-  {
-   "parts": [
-    "sensor_clip.part"
-   ],
-   "inputs": [
-    "method = print"
-   ],
-   "steps": [
-    {
-     "title": "Later: print the sensor's clip",
-     "note": "Flying by hand doesn't need it. Wait until you have the sensor and have measured it.",
-     "by": "print"
     }
    ]
   }
@@ -709,6 +698,21 @@
        "6.6 mm"
       ]
      ]
+    }
+   ]
+  },
+  {
+   "title": "Shield the pressure sensor",
+   "note": "This rocket has no sensor that looks at the floor. It works out its height from the air pressure alone, and wind or sunlight on that sensor makes the reading jump.\nThe pressure sensor is a tiny metal chip with a pinhole. It's between the big square chip and the memory card's slot, just above the boot button.\nCut a piece of soft foam that you can blow through, about {baro_foam.w as length} × {baro_foam.w as length} × {baro_foam.t as length}. The soft side of a new scrubbing sponge will do, if it's completely dry. The darker, the better.\nLay it over the chip, and hold it down with a thin strip of tape across its middle. Don't press hard, and leave the sides open so that air gets in.\nKeep the foam and the tape off the boot button. If that is held down when the power comes on, the board doesn't start.\nCheck it with only USB plugged in: lift the plate by 1 m, and the relative altitude in QGroundControl should go up by about 1 m.",
+   "moves": [
+    {
+     "on": "flight_board",
+     "up": "+y"
+    },
+    {
+     "add": "baro_foam",
+     "on": "flight_board",
+     "from": "+y"
     }
    ]
   },
@@ -2205,11 +2209,15 @@
   },
   {
    "title": "Get ready to fly on the string",
-   "note": "Wait for calm air. Never fly in more than a light breeze, about 3 m/s (7 mph), when leaves just rustle. At 5 m/s (11 mph), it was blown 2 to 24 m away in the simulator.\nUse a flat, hard, clean floor. Nothing loose within 2 m, nobody within 5 m, and glasses on.\nTie the long cord to the loop on the nose. Run it straight up, with a short loop of bungee in it, to something that holds 20 kg at least 1.5 m above the nose. Leave about 60 mm of slack. It's meant to stop a fall onto its side."
+   "note": "Wait for calm air. Never fly in more than a light breeze, about 3 m/s (7 mph), when leaves just rustle. At 5 m/s (11 mph), a gust brought it down in every simulator flight, up to 5 m from its spot.\nStay out of direct sun, which can upset the height reading. Indoors, keep doors and windows shut while it flies: one that slams does the same.\nUse a flat, hard, clean floor. Nothing loose within 2 m, nobody within 5 m, and glasses on.\nStand something half a meter tall, such as a chair, 3 m to the side of the rocket and just as far from you. Nothing on the rocket sees the floor, so use that to judge how high the feet are.\nTie the long cord to the loop on the nose. Run it straight up, with a short loop of bungee in it, to something that holds 20 kg at least 1.5 m above the nose. Leave about 60 mm of slack. It's meant to stop a fall onto its side."
+  },
+  {
+   "title": "Learn what to press if it goes wrong",
+   "note": "Read this before the first flight. Cross always stops both motors at once, even in the air.\nIf it leans hard or gets away from you, press Cross. The legs are meant to take the drop from this height.\nIf it climbs or sinks by itself, press Circle, not Cross. The height reading is wrong, so let it land, and wait for calmer air. In the simulator, a reading that was suddenly half a meter off made it climb to about 0.8 m, and the hollow legs could break in a fall from there.\nIf the feet touch the floor by accident, press Cross, and don't steer. With its feet down it can't lean, so steering makes it slide the wrong way. It's meant to notice this and switch itself off after about a second, but don't count on that.\nIf it shakes while it stands on the floor, press Cross."
   },
   {
    "title": "Fly it by hand, on the string",
-   "note": "Fuse in, battery last. Stand 5 m behind it, on the flight controller's side, so that its left is your left.\nHold Create and Triangle for 2 seconds, until the light flashes orange: stage 2. It goes back to stage 1 each time you unplug it.\nThen hold Options for a second. The light stays orange. Nudge the left stick up: it should rise to about 0.4 m and hold its height.\nKeep the feet below half a meter (20 in). The legs are hollow, and a drop from higher could break them. The settings only stop it from climbing at 0.6 to 0.9 m, so watch the height yourself.\nIt can't hold its place by itself. Push the right stick gently toward where it should go, in small pushes. If you have to keep pushing one way, it slowly takes that over.\nCircle lands it. It can't see the floor, so it sinks slowly all the way down. In the simulator it touched at about 0.5 m/s, like a drop from 1 to 2 cm. Keep steering until the feet touch, then press Cross. If you don't, it should notice that it has stopped sinking, and switch itself off 3 to 4 seconds later. If it shakes while it stands there, press Cross at once.\nIf it leans hard or gets away from you, press Cross at once. The legs are meant to take the drop from this height.\nOnly after many dull flights in a row, take out the string and screw on the smooth nose. The rocket weighs over 250 g, so check the drone rules before you fly outdoors."
+   "note": "Fuse in, battery last. Stand 5 m behind it, on the flight controller's side, so that its left is your left. Now wait two minutes: the height reading drifts while the board warms up.\nHold Create and Triangle for 2 seconds, until the light flashes orange: stage 2. It goes back to stage 1 each time you unplug it.\nThen hold Options for a second. The light stays orange. Nudge the left stick up: it should rise to about 0.4 m and hold its height.\nKeep the feet below half a meter (20 in). The legs are hollow, and a drop from higher could break them. The settings only stop it from climbing at 0.6 to 0.9 m, so watch the height yourself.\nIt can't hold its place by itself. Push the right stick gently toward where it should go, in small pushes. If you have to keep pushing one way, it slowly takes that over.\nCircle lands it. It can't see the floor, so it sinks slowly all the way down. In the simulator it touched at about 0.5 m/s, like a drop from 1 to 2 cm. Keep steering until the feet touch, then press Cross. If you don't, it's meant to feel the floor and switch itself off within a second.\nOnly after many dull flights in a row, take out the string and screw on the smooth nose. The rocket weighs over 250 g, so check the drone rules before you fly outdoors."
   },
   {
    "title": "After every run",
@@ -2238,118 +2246,6 @@
     "hub_screws",
     "nose",
     "body_tube"
-   ]
-  },
-  {
-   "title": "Later: clip on the downward sensor",
-   "note": "This is an add-on. Flying by hand doesn't need it. Keep the propellers off for this step and the next.\nMeasure the sensor ({sensor.w as length} × {sensor.long as length} here, with its screws {sensor.hole_w as length} and {sensor.hole_long as length} apart). If yours is different, change its size in the model. Then print its clip.\nFix the sensor to its clip with two of its own corner screws, or with two zip ties round its ends, clear of the lenses.\nIt goes on the back left leg, as you stand behind the rocket. Wrap a layer of tape round the leg {(main.foot_r - main.sensor_r) / sin(main.lean) - 34.5 mm as length} above the foot, so that the clip can't creep, and tie it on with two zip ties.\nThe lenses look straight down, and the sensor's arrow points to the front.\nIts four wires run up the leg to the plug marked TEL1, beside the RC one: 5 V, ground, its TX to Rx and its RX to Tx. Tape them along the top of the leg, and down right beside the clip, so that it can't swing into the propellers if it comes loose. Snip the ties' ends.",
-   "moves": [
-    {
-     "add": "sensor_clip",
-     "on": "legs[0]",
-     "from": [
-      -0.4446,
-      -0.4446,
-      -0.7776
-     ]
-    },
-    {
-     "add": "sensor",
-     "on": "sensor_clip",
-     "from": "-z"
-    }
-   ],
-   "wires": [
-    {
-     "color": [
-      "black",
-      "red",
-      "white",
-      "green"
-     ],
-     "d": "1 mm",
-     "ends": [
-      "plug",
-      "plug"
-     ],
-     "from": [
-      [
-       "sensor",
-       "-1.8 mm",
-       "15.6 mm",
-       "-1 mm"
-      ],
-      [
-       "sensor",
-       "1.8 mm",
-       "15.6 mm",
-       "-1 mm"
-      ]
-     ],
-     "to": [
-      [
-       "flight_board",
-       "-0.65 mm",
-       "-20 mm",
-       "11 mm"
-      ],
-      [
-       "flight_board",
-       "2.35 mm",
-       "-20 mm",
-       "11 mm"
-      ]
-     ],
-     "via": [
-      [
-       "116 mm",
-       "139 mm",
-       "181.5 mm"
-      ],
-      [
-       "104 mm",
-       "104 mm",
-       "218.5 mm"
-      ],
-      [
-       "72.6 mm",
-       "72.6 mm",
-       "247.5 mm"
-      ],
-      [
-       "52 mm",
-       "56 mm",
-       "283.5 mm"
-      ],
-      [
-       "26 mm",
-       "30 mm",
-       "320.5 mm"
-      ],
-      [
-       "15.6 mm",
-       "23.5 mm",
-       "333.4 mm"
-      ],
-      [
-       "13.2 mm",
-       "19 mm",
-       "333 mm"
-      ],
-      [
-       "5 mm",
-       "15.6 mm",
-       "330.5 mm"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Later: check the sensor by hand",
-   "note": "Still no propellers. If the sensor's protocol can be set, choose Mav_APM.\nLoad the settings file 2-sensor, restart the board, load it again and restart. Set RNGFND1_GNDCLR to the height of its lenses above the floor in meters, about {sensor.zmin / 1000 mm:2}.\nIn QGroundControl, open Analyze Tools, then MAVLink Inspector. The distance should grow as you lift the rocket. If it stays blank on USB, use the battery and don't arm it.\nCarry the rocket forward over a patterned floor: under OPTICAL_FLOW, flow_comp_m_y should go above 0. Carry it to its right: flow_comp_m_x should go below 0.\nIf both go the wrong way, set FLOW_ORIENT_YAW to 18000. If they've swapped places, try 9000, then -9000. A sensor that's turned wrong would drive the rocket away.\nWeigh the feet again, and start over on the string. This is stage 3: hold Create and Circle for 2 seconds, until the light flashes green. A few seconds after you switch it on, the light turns green, and it's meant to hold its place by itself.",
-   "show": [
-    "sensor"
    ]
   }
  ],
