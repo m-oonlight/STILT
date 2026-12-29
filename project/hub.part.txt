@@ -176,6 +176,9 @@ part "Leg hub" {
   let horn_at = 7.62 mm * c45
   sketch horn_plan on front_ear.end { slots = move(turn(spin(slot(from: [7 mm, 0], to: [8.2 mm, 0], width: 2.3 mm), count: 4), 45 deg) + circle(d: 6.6 mm), [0, -pivot_drop]) }
   horn_slots = cut(horn_plan, depth: ear_t + 1 mm)
+  // A shallow way for the raised ring round the plastic arm's middle, which slides in from below.
+  sketch ring_way_plan on xz(ear_gap / 2 + 0.7 mm) { way = rect(6.6 mm, 16 mm, center: [0, -pivot_drop - 8 mm]) }
+  ring_way = cut(ring_way_plan, depth: 1 mm)
   // Back ear: a flanged bearing drops in from inside, its screw goes in from outside.
   sketch bearing_plan on back_ear.end { seat = circle(d: 10.1 mm, center: [0, -pivot_drop]) }
   bearing_seat = cut(bearing_plan, depth: 3.1 mm)

@@ -10,4 +10,5 @@ part "Washer" {
   sketch ring_plan on xy { ring = circle(d: wide) - circle(d: bore + 0.2 mm) }
   ring = extrude(ring_plan, tall)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, tall], z: [0, 0, 1], x: [1, 0, 0])
 }

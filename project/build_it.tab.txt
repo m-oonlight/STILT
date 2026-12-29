@@ -168,7 +168,7 @@
  "steps": [
   {
    "title": "Take the propellers off the motor",
-   "note": "Take a photo first, and put a bit of tape on the propeller nearest the motor. Each one goes back in its own place later.\nA small hex key undoes the screw at the tip. Hold the cone while you turn it, not the wires.\nKeep the propellers, cup, cone and screws in a box. They go back on last.\nRead the numbers molded into them, and buy two spare sets. Never glue a cracked one.",
+   "note": "Take a photo first, and put a bit of tape on the propeller nearest the motor. Each one goes back in its own place later.\nA 2 mm hex key should fit the screw at the tip. Hold the cone while you turn it, not the wires.\nKeep the propellers, cup, cone and screws in a box. They go back on last.\nRead the numbers molded into them, and buy two spare sets. Never glue a cracked one.",
    "show": [
     "motor"
    ]
@@ -445,7 +445,7 @@
   },
   {
    "title": "Fit the servo arms",
-   "note": "Use the white four-armed arm from each servo's bag. On each of its arms, open the second hole out from the middle with a 2 mm drill bit, turned by hand.\nThe servo has to be centered, as you left it on the desk. Turn the white arm so that it makes an X with the block. Try all four quarter turns and keep the one that comes closest. You can trim the rest in the software.\nPut in its middle screw and tighten it until the arm stops moving down. Hold the arm, not the servo, while you do. Then take that screw out again. The arm stays where it is, and the block can slide into place.",
+   "note": "Use the white four-armed arm from each servo's bag. On each of its arms, open the second hole out from the middle with a 2 mm drill bit, turned by hand.\nThe servo has to be centered, as you left it on the desk. Push the white arm on so that its four arms point to the corners, like an X. Try all four quarter turns and keep the one that comes closest. You can trim the rest in the software.\nPut in its middle screw and tighten it until the arm stops moving down. Hold the arm, not the servo, while you do. Then take that screw out again. The arm stays where it is, and the block can slide into place.",
    "moves": [
     {
      "add": "horn_a",
@@ -522,7 +522,7 @@
   },
   {
    "title": "Hang the block in the hub",
-   "note": "Slide it up between the ears, white arm at the front.\nFour M{horn_a_screws.d / 1 mm} × {horn_a_screws.long / 1 mm} screws go through the front ear and the white arm. Hold an M{horn_a_screws.d / 1 mm} nut behind each one with tweezers. Then the servo's own middle screw goes back in through the large hole.\nNow the back. Slip M3 washers between the block and the bearing until the gap is filled, but don't push the ears apart. One is usual, and none or two are fine.\nThe M{pivot_back.d / 1 mm} × {pivot_back.long / 1 mm} screw goes through the bearing and the washers into the hidden nut, with a drop of threadlocker. Keep that off the plastic.",
+   "note": "Slide it up between the ears, white arm at the front.\nFour M{horn_a_screws.d / 1 mm} × {horn_a_screws.long / 1 mm} screws go through the front ear and the white arm. Hold an M{horn_a_screws.d / 1 mm} nut behind each one with tweezers. Once they're snug, a small drop of super glue where each nut meets the end of its screw keeps the shaking from undoing it. Then the servo's own middle screw goes back in through the large hole.\nNow the back. Slip M3 washers between the block and the bearing until the gap is filled, but don't push the ears apart. Two are usual, and one or three are fine.\nThe M{pivot_back.d / 1 mm} × {pivot_back.long / 1 mm} screw goes through the bearing and the washers into the hidden nut, with a drop of threadlocker. Keep that off the plastic.",
    "moves": [
     {
      "add": "block",
@@ -553,7 +553,10 @@
      "from": "-x"
     },
     {
-     "add": "washer_back",
+     "add": [
+      "washer_back",
+      "washer_back_b"
+     ],
      "on": "block",
      "from": "+x"
     },
@@ -599,7 +602,10 @@
      "from": "-y"
     },
     {
-     "add": "washer_left",
+     "add": [
+      "washer_left",
+      "washer_left_b"
+     ],
      "on": "block",
      "from": "+y"
     },
@@ -727,14 +733,6 @@
        "13.9 mm",
        "1.8 mm",
        "11.5 mm"
-      ]
-     ],
-     "via": [
-      [
-       "flight_board",
-       "20 mm",
-       "-0.6 mm",
-       "6.6 mm"
       ]
      ]
     }
@@ -2291,7 +2289,7 @@
   },
   {
    "title": "Stop it and look it over",
-   "note": "Disarm, and wait until both propellers have stopped. Then unplug the battery.\nFeel the plate above the motor. If it's too hot to keep a finger on, don't run it any longer: PETG softens with heat.\nOnce it has cooled, check the four motor screws, then every other screw.",
+   "note": "Disarm, and wait until both propellers have stopped. Then unplug the battery.\nFeel the plate above the motor. If it's too hot to keep a finger on, don't run it any longer: PETG softens with heat.\nOnce it has cooled, check the four motor screws and the eight small ones in the white servo arms, then every other screw.",
    "show": [
     "motor",
     "fork"
@@ -2327,7 +2325,7 @@
   },
   {
    "title": "After a crash",
-   "note": "Press Cross, and wait until both propellers have stopped. Unplug the battery first, take the body tube off and look at it. If it's dented, puffy or warm, put it outside on concrete and don't use it again.\nTurn both shafts by hand: they should run true and quiet. Look along every blade edge. Never fly or glue a cracked one.\nFlex each leg. Look for white lines or cracks in the feet, in the hub around the legs, where the motor's mount hangs from it, in the fork and in the deck. Wiggle the motor: nothing should rattle.\nSwap whatever is cracked.\nThen repeat \"Check every direction\" without propellers, before the next run.",
+   "note": "Press Cross, and wait until both propellers have stopped. Unplug the battery first, take the body tube off and look at it. If it's dented, puffy or warm, put it outside on concrete and don't use it again.\nTurn both shafts by hand: they should run true and quiet. Look along every blade edge. Never fly or glue a cracked one.\nFlex each leg. Look for white lines or cracks in the feet, in the hub around the legs, where the motor's mount hangs from it, in the fork, in the deck and in the two white servo arms. Wiggle the motor: nothing should rattle.\nSwap whatever is cracked.\nThen repeat \"Check every direction\" without propellers, before the next run.",
    "show": [
     "battery",
     "motor",

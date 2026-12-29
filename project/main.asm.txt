@@ -67,11 +67,15 @@ assembly "Electric hopper rocket" {
   use pivot_nut_left = part("plain_nut.part")
   joint pivot_nut_left_fix = fixed(block.left_nut_seat, pivot_nut_left.seat, same_way: true)
 
-  // why: how far the servos' arms go onto their shafts isn't known closely, so each side has room for none, one or two of these.
+  // why: how far the servos' arms go onto their shafts isn't known closely, so each side has room for one, two or three of these.
   use washer_back = part("washer.part")
   joint washer_back_fix = fixed(block.back_washer_seat, washer_back.seat, same_way: true)
+  use washer_back_b = part("washer.part")
+  joint washer_back_b_fix = fixed(washer_back.top, washer_back_b.seat, same_way: true)
   use washer_left = part("washer.part")
   joint washer_left_fix = fixed(block.left_washer_seat, washer_left.seat, same_way: true)
+  use washer_left_b = part("washer.part")
+  joint washer_left_b_fix = fixed(washer_left.top, washer_left_b.seat, same_way: true)
 
   // The motor bolts up against the fork. A bearing behind it stops its rear half from sliding up.
   use motor = part("motor.part")
