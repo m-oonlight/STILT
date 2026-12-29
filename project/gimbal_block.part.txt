@@ -5,31 +5,41 @@ part "Gimbal block" {
   made by print(walls: 4, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
-  param servo_l: length = 23.4 mm in 22..26 mm "Servo pocket length"
+  param servo_l: length = 23.5 mm in 22..26 mm "Servo pocket length"
   param servo_w: length = 12.4 mm in 11.5..13.5 mm "Servo pocket width"
   param drop: length = 15.5 mm in 15.4..18 mm "Distance between the two tilt axes"
   param span: length = 48 mm in 47..54 mm "Gap that the block fills"
-  param horn_reach: length = 13 mm in 11..16 mm "From servo lug to horn face"
+  // why: photos put this between 12.3 and 13.4, depending on how far the arm goes onto the shaft. Thin washers beside the bearings take up the rest.
+  param horn_reach: length = 12.9 mm in 11..16 mm "From the servo's lugs to its arm's outer face"
+  param servo_deep: length = 20.8 mm in 15..24 mm "Servo behind its lugs"
+  param washer: length = 0.5 mm in 0..1.5 mm "Washers beside each bearing"
   param top: length = 9 mm in 8.4..10 mm "Block top, which is also the tilt stop"
   param stop: angle = 13.8 deg in 13.4..16.5 deg "Tilt where the stops touch"
 
   let face = span / 2 - horn_reach
   let half = servo_w / 2
-  let reach = span / 2 - 1.2 mm
+  let tip = span / 2 - 1 mm - washer
+  let pocket = servo_deep + 0.4 mm
+  let floor_at = pocket - face
+  let nut_floor = floor_at + 3.5 mm
+  let back = floor_at + 2.5 mm
+  // The servo's shaft sits 5.6 from the near end of its case, which is also where its cable leaves, 5.2 from the back.
+  let near_end = 5.85 mm
+  let cable_at = servo_deep - 5.2 mm - face
 
   // Upper half: holds the servo that tilts the motor side to side, output to the front.
-  sketch upper_plan on xz(-12 mm) {
-    box = rect(32 mm, half + 11.4 mm, center: [-4 mm, top - (half + 11.4 mm) / 2], corner: [0, 0, 2 mm, 2 mm])
+  sketch upper_plan on xz(-back) {
+    box = rect(34.5 mm, half + 11.4 mm, center: [-2.75 mm, top - (half + 11.4 mm) / 2], corner: [0, 0, 2 mm, 2 mm])
   }
-  upper = extrude(upper_plan, 12 mm + face)
+  upper = extrude(upper_plan, back + face)
   sketch upper_lugs on xz(face - 8.6 mm) { plate = rect(37.8 mm, half + 11.4 mm, center: [-3.9 mm, top - (half + 11.4 mm) / 2], corner: [0, 0, 2 mm, 2 mm]) }
   upper_flange = extrude(upper_lugs, 8.6 mm)
 
   // Lower half: the same servo turned a quarter, output to the right.
-  sketch lower_plan on yz(-12 mm) {
-    box = rect(29 mm, 2 * half + 6.7 mm, center: [5.5 mm, -drop + 0.45 mm], corner: [0, 0, 2 mm, 2 mm])
+  sketch lower_plan on yz(-back) {
+    box = rect(30.5 mm, 2 * half + 6.7 mm, center: [4.75 mm, -drop + 0.45 mm], corner: [0, 0, 2 mm, 2 mm])
   }
-  lower = extrude(lower_plan, 12 mm + face)
+  lower = extrude(lower_plan, back + face)
   sketch lower_lugs on yz(face - 8.6 mm) { plate = rect(34.8 mm, 2 * half + 5.8 mm, center: [5.4 mm, -drop], corner: 2 mm) }
   lower_flange = extrude(lower_lugs, 8.6 mm)
 
@@ -90,51 +100,62 @@ part "Gimbal block" {
 
   // Bosses for the two pivot screws opposite the servos, with a small step that touches only the bearing's inner ring.
   sketch back_boss_plan on xz(-12 mm) { boss = circle(d: 10.4 mm) }
-  back_boss = extrude(back_boss_plan, reach - 12.2 mm, down: true)
+  back_boss = extrude(back_boss_plan, tip - 12.2 mm, down: true)
   sketch back_tip_plan on back_boss.end { tip = circle(d: 5.2 mm) }
   back_tip = extrude(back_tip_plan, 0.2 mm)
   sketch left_boss_plan on yz(-12 mm) { boss = circle(d: 10.4 mm, center: [0, -drop]) }
-  left_boss = extrude(left_boss_plan, reach - 12.2 mm, down: true)
+  left_boss = extrude(left_boss_plan, tip - 12.2 mm, down: true)
   sketch left_tip_plan on left_boss.end { tip = circle(d: 5.2 mm, center: [0, -drop]) }
   left_tip = extrude(left_tip_plan, 0.2 mm)
 
   // Slopes that carry the lower half and the left boss while it prints upside down.
-  sketch back_slope_side on yz(-12 mm) { slope = polygon([[11 mm, 6.8 mm], [22.8 mm, -5 mm], [22.8 mm, -7 mm], [11 mm, -7 mm]]) }
+  sketch back_slope_side on yz(-12 mm) { slope = polygon([[11 mm, 6.3 mm], [tip - 0.2 mm, 17.1 mm - tip], [tip - 0.2 mm, -7 mm], [11 mm, -7 mm]]) }
   back_slope = extrude(back_slope_side, 12 mm + face)
-  sketch back_rib_side on yz(-2.8 mm) { rib = rect(11.4 mm, top, center: [16.9 mm, top / 2]) }
+  sketch back_rib_side on yz(-2.8 mm) { rib = rect(tip - 11.6 mm, top, center: [tip / 2 + 5.4 mm, top / 2]) }
   back_rib = extrude(back_rib_side, 5.6 mm)
   sketch left_web_plan on yz(-21.6 mm) { web = polygon([[-8.5 mm, -7 mm], [-8.5 mm, -8.6 mm], [-5.1 mm, -13.5 mm], [-5.1 mm, -16 mm], [5.1 mm, -16 mm], [5.1 mm, -13.5 mm], [8.5 mm, -8.6 mm], [8.5 mm, -7 mm]]) }
   left_web = extrude(left_web_plan, 11 mm)
 
   // Servo pockets, open at the front and at the right.
-  sketch pocket_a_plan on xz(face) { pocket = rect(servo_l, servo_w, center: [5.9 mm - servo_l / 2 + 0.2 mm, 0], corner: 0.8 mm) }
-  pocket_a = cut(pocket_a_plan, depth: 17.5 mm)
-  sketch pocket_b_plan on yz(face) { pocket = rect(servo_l, servo_w, center: [servo_l / 2 - 6.1 mm, -drop], corner: 0.8 mm) }
-  pocket_b = cut(pocket_b_plan, depth: 17.5 mm)
+  sketch pocket_a_plan on xz(face) { pocket = rect(servo_l, servo_w, center: [near_end - servo_l / 2, 0], corner: 0.8 mm) }
+  pocket_a = cut(pocket_a_plan, depth: pocket)
+  sketch pocket_b_plan on yz(face) { pocket = rect(servo_l, servo_w, center: [servo_l / 2 - near_end, -drop], corner: 0.8 mm) }
+  pocket_b = cut(pocket_b_plan, depth: pocket)
 
-  // Ways out for the two servo cables.
-  sketch cable_a_plan on yz(-15 mm) { slot = rect(7 mm, 8 mm, center: [3 mm, -1.9 mm], corner: 1 mm) }
-  cable_a = cut(cable_a_plan, depth: 9 mm)
-  sketch cable_b_plan on xz(-15 mm) { slot = rect(7 mm, 8 mm, center: [-3 mm, -drop], corner: 1 mm) }
-  cable_b = cut(cable_b_plan, depth: 9 mm)
+  // why: each servo's cable leaves at the shaft's end of the case, near its back. A groove lets the cable's rubber sleeve slide in with the servo. Behind it the hole is large enough for the plug, which goes through first.
+  sketch groove_a_plan on xz(face) { groove = rect(3.6 mm, 5.6 mm, center: [near_end, 0], corner: 0.8 mm) + rect(6.4 mm, 4.4 mm, center: [near_end, 0], corner: 0.8 mm) }
+  groove_a = cut(groove_a_plan, depth: face + 1 mm)
+  // The upper servo's cable turns back beside its case, and comes out behind, next to the pivot, where the block moves least.
+  sketch cable_a_plan on xz(0.5 mm) { slot = rect(5.7 mm, 8.4 mm, center: [near_end + 2.6 mm, 0], corner: 0.8 mm) }
+  cable_a = cut(cable_a_plan, depth: 26 mm)
+  sketch groove_b_plan on yz(face) { groove = rect(3.6 mm, 5.6 mm, center: [-near_end, -drop], corner: 0.8 mm) + rect(6.4 mm, 4.4 mm, center: [-near_end, -drop], corner: 0.8 mm) }
+  groove_b = cut(groove_b_plan, depth: face - 0.1 mm)
+  // The lower servo's cable goes straight out at the front.
+  sketch cable_b_plan on xz(11.5 mm) { slot = rect(9.4 mm, 5.6 mm, center: [-cable_at, -drop], corner: 0.8 mm) }
+  cable_b = cut(cable_b_plan, depth: 13 mm - near_end)
 
-  // Pivot screws run into nuts that sit inside the pockets, behind the servos.
-  back_screw = hole(back_tip.end, at: [0, 0], d: 3.2 mm, depth: reach + face - 19 mm)
-  left_screw = hole(left_tip.end, at: [0, -drop], d: 3.2 mm, depth: reach + face - 19 mm)
-  sketch back_nut_plan on xz(-(17.5 mm - face)) { nut = ngon(6, across: 5.7 mm) }
-  back_nut = cut(back_nut_plan, depth: 2.5 mm)
-  sketch left_nut_plan on yz(-(17.5 mm - face)) { nut = ngon(6, across: 5.7 mm, center: [0, -drop]) }
-  left_nut = cut(left_nut_plan, depth: 2.5 mm)
+  // Pivot screws run into nuts that sit deep behind the servos.
+  back_screw = hole(back_tip.end, at: [0, 0], d: 3.2 mm, depth: tip - floor_at - 1 mm)
+  left_screw = hole(left_tip.end, at: [0, -drop], d: 3.2 mm, depth: tip - floor_at - 1 mm)
+  sketch back_nut_plan on xz(-floor_at) { nut = ngon(6, across: 5.7 mm) }
+  back_nut = cut(back_nut_plan, depth: nut_floor - floor_at)
+  sketch left_nut_plan on yz(-floor_at) { nut = ngon(6, across: 5.7 mm, center: [0, -drop]) }
+  left_nut = cut(left_nut_plan, depth: nut_floor - floor_at)
 
-  // Pilot holes for the servos' own small screws.
-  lug_screws_a = hole(upper_flange.end, at: [[-19.4 mm, 0], [8.2 mm, 0]], d: 1.7 mm, depth: 7 mm)
-  lug_screws_b = hole(lower_flange.end, at: [[19.4 mm, -drop], [-8.2 mm, -drop]], d: 1.7 mm, depth: 7 mm)
+  // Pilot holes for the servos' own small screws, four each.
+  let lug_near = 8.17 mm
+  let lug_far = 20.03 mm
+  let lug_side = 3.6 mm
+  lug_screws_a = hole(upper_flange.end, at: [[lug_near, lug_side], [lug_near, -lug_side], [-lug_far, lug_side], [-lug_far, -lug_side]], d: 1.7 mm, depth: 7.5 mm)
+  lug_screws_b = hole(lower_flange.end, at: [[-lug_near, lug_side - drop], [-lug_near, -lug_side - drop], [lug_far, lug_side - drop], [lug_far, -lug_side - drop]], d: 1.7 mm, depth: 7.5 mm)
 
   frame roll = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame pitch = place(origin: [0, 0, -drop], z: [1, 0, 0], x: [0, 1, 0])
   frame servo_a = place(origin: [0, -face, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame servo_b = place(origin: [face, 0, -drop], z: [1, 0, 0], x: [0, -1, 0])
-  frame back_nut_seat = place(origin: [0, 17.5 mm - face, 0], z: [0, 1, 0], x: [1, 0, 0])
-  frame left_nut_seat = place(origin: [face - 17.5 mm, 0, -drop], z: [-1, 0, 0], x: [0, 1, 0])
+  frame back_nut_seat = place(origin: [0, nut_floor - 2.4 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame left_nut_seat = place(origin: [2.4 mm - nut_floor, 0, -drop], z: [-1, 0, 0], x: [0, 1, 0])
+  frame back_washer_seat = place(origin: [0, tip, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame left_washer_seat = place(origin: [-tip, 0, -drop], z: [-1, 0, 0], x: [0, 1, 0])
   frame print_bed = place(wing.end, at: [0, 0])
 }

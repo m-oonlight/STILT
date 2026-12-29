@@ -5,14 +5,16 @@ part "Flight controller and motor driver" {
   bought
   mass 17 g
   designation "NxtPX4v2 flight controller stack with 4-in-1 33 A motor driver, 20 mm holes"
-  // The flight controller's outline, holes and plugs come from its maker's open circuit board file. The motor driver's are scaled off its maker's drawing, good to about half a millimeter.
-  // rough: the gap between the boards, the parts' heights, and the grams of wires and capacitor are guesses.
-  param drive_long: length = 31 mm in 28..34 mm "Motor driver, battery pads to plug"
-  param drive_w: length = 29 mm in 27..32 mm "Motor driver width"
+  // The flight controller's outline, holes and plugs come from its maker's open circuit board file. The motor driver and the rubber mounts are sized from photos of the real ones beside a ruler, good to about 0.3 mm.
+  // rough: the parts' heights, and the grams of wires and capacitor are guesses.
+  param drive_long: length = 30 mm in 28..34 mm "Motor driver, battery pads to plug"
+  param drive_w: length = 28 mm in 27..32 mm "Motor driver width"
   param brain_w: length = 27 mm in 25..32 mm "Flight controller width"
   param brain_h: length = 33 mm in 31..35 mm "Flight controller height"
   param hole_step: length = 20 mm in 19..26 mm "Hole spacing"
-  param gap: length = 6.4 mm in 5..9 mm "Gap between the boards"
+  param mount_short: length = 2 mm in 1.5..3 mm "Rubber mount, short end"
+  param mount_long: length = 4.8 mm in 4..6 mm "Rubber mount, long end"
+  let gap = mount_short + mount_long
   let spots = grid(center: [0, 0], count: [2, 2], step: [hole_step, hole_step])
   let edge = drive_w / 2 - 1.2 mm
   // Motor driver, nearest the plate.
@@ -28,9 +30,9 @@ part "Flight controller and motor driver" {
   // The numbers printed at the driver's corners.
   sketch number_plan on drive.top { numbers = text("1", height: 2.2 mm, font: bold, at: [-12.7 mm, 11.2 mm], align: center) + text("2", height: 2.2 mm, font: bold, at: [12.7 mm, 11.2 mm], align: center) + text("3", height: 2.2 mm, font: bold, at: [-12.7 mm, -13.4 mm], align: center) + text("4", height: 2.2 mm, font: bold, at: [12.7 mm, -13.4 mm], align: center) }
   numbers = extrude(number_plan, 0.2 mm)
-  // Soft rings, between the plate and the lower board, between the boards, and on top.
-  sketch ring_plan on xy(-1.2 mm) { rings = repeat(circle(d: 5 mm) - circle(d: 2.2 mm), at: spots) }
-  rings = extrude(ring_plan, 1.6 mm + gap + 1.6 mm + 2.2 mm)
+  // One rubber mount in each hole of each board, short end toward the plate. The board sits in the groove round it.
+  sketch ring_plan on xy(-mount_short) { rings = repeat(circle(d: 4.5 mm) - circle(d: 2.2 mm), at: spots) }
+  rings = extrude(ring_plan, 2 * (gap + 1.6 mm))
   // Flight controller, nearest the back. It reaches 3 mm further down than up from the middle of its holes.
   sketch brain_plan on xy(1.6 mm + gap) { brain = rect(brain_w, brain_h, center: [0, -3 mm], corner: 2 mm) - repeat(circle(d: 3.1 mm), at: spots) }
   brain = extrude(brain_plan, 1.6 mm)
@@ -48,9 +50,13 @@ part "Flight controller and motor driver" {
   // Right: the lead to the motor driver. Along the bottom, from the right: RC (to the ESP32), TEL1 and GPS.
   sketch plug_plan on brain.top { plugs = rect(4.4 mm, 10 mm, center: [11.6 mm, -1.7 mm]) + rect(6.8 mm, 5.2 mm, center: [9.7 mm, -17.4 mm]) + rect(6.8 mm, 5.2 mm, center: [0.9 mm, -17.4 mm]) + rect(7.8 mm, 5.2 mm, center: [-8.8 mm, -17.4 mm]) }
   plugs = extrude(plug_plan, 3 mm)
-  // On the other side, behind the RC plug: PWM, for the servos' signals.
+  // On the other side, behind the RC plug: PWM, for the servos' signals. Beside it are plugs that stay empty, and two coils.
   sketch signal_plan on xy(gap - 1.4 mm) { signal = rect(7 mm, 5.8 mm, center: [9.1 mm, -17.6 mm]) }
   signal = extrude(signal_plan, 3 mm)
+  sketch spare_plan on xy(gap - 1.4 mm) { spare = rect(7.8 mm, 5.2 mm, center: [0.4 mm, -17.3 mm]) + rect(7.8 mm, 5.2 mm, center: [-8.9 mm, -17.3 mm]) + rect(3.7 mm, 8.6 mm, center: [12 mm, -2.8 mm]) + rect(4.4 mm, 6 mm, center: [-10.6 mm, -4.7 mm]) }
+  spare = extrude(spare_plan, 3 mm)
+  sketch coil_plan on xy(gap - 0.9 mm) { coils = rect(4.2 mm, 4.2 mm, center: [4.7 mm, 10.4 mm], corner: 0.5 mm) + rect(4.2 mm, 4.2 mm, center: [-2.3 mm, 6.8 mm], corner: 0.5 mm) }
+  coils = extrude(coil_plan, 2.5 mm)
   sketch arrow_plan on brain.top { arrow = polygon([[8.4 mm, 4.6 mm], [5.2 mm, 6.2 mm], [5.9 mm, 4.6 mm], [5.2 mm, 3 mm]]) }
   arrow = extrude(arrow_plan, 0.2 mm)
   color fets "#4b4f56"
@@ -62,6 +68,8 @@ part "Flight controller and motor driver" {
   color plugs "#ece8dc"
   color drive_plug "#ece8dc"
   color signal "#ece8dc"
+  color spare "#ece8dc"
+  color coils "#8b9097"
   color numbers "#ffffff"
   color arrow "#ffffff"
   color card "#c4c9cf"

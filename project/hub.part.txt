@@ -172,8 +172,9 @@ part "Leg hub" {
   nut_trap = cut(nut_plan, depth: 11 mm)
   nut_traps = spin(nut_trap, count: 4, about: z)
 
-  // Front ear: the servo's own horn screws on from outside. The slots take any hole circle from 12 to 17.
-  sketch horn_plan on front_ear.end { slots = move(spin(slot(from: [6 mm, 0], to: [8.5 mm, 0], width: 2.3 mm), count: 4) + circle(d: 6.6 mm), [0, -pivot_drop]) }
+  // Front ear: the servo's own four-armed plastic arm screws on from inside, and its middle screw goes through the large hole. The slots take holes from 6.8 to 8.4 off the middle.
+  let horn_at = 7.62 mm * c45
+  sketch horn_plan on front_ear.end { slots = move(turn(spin(slot(from: [7 mm, 0], to: [8.2 mm, 0], width: 2.3 mm), count: 4), 45 deg) + circle(d: 6.6 mm), [0, -pivot_drop]) }
   horn_slots = cut(horn_plan, depth: ear_t + 1 mm)
   // Back ear: a flanged bearing drops in from inside, its screw goes in from outside.
   sketch bearing_plan on back_ear.end { seat = circle(d: 10.1 mm, center: [0, -pivot_drop]) }
@@ -182,10 +183,10 @@ part "Leg hub" {
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame roll = place(origin: [0, 0, -pivot_drop], z: [0, -1, 0], x: [1, 0, 0])
-  frame front_horn = place(origin: [0, -ear_gap / 2, -pivot_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame front_horn = place(origin: [0, -ear_gap / 2, -pivot_drop], z: [0, -1, 0], x: [c45, 0, c45])
   frame back_bearing = place(origin: [0, ear_gap / 2, -pivot_drop], z: [0, 1, 0], x: [1, 0, 0])
   frame back_pivot = place(origin: [0, ear_gap / 2 + 3 mm, -pivot_drop], z: [0, 1, 0], x: [1, 0, 0])
-  frame horn_screws = place(front_ear.end, at: [[0, 7 mm - pivot_drop], [7 mm, -pivot_drop], [0, -7 mm - pivot_drop], [-7 mm, -pivot_drop]])
+  frame horn_screws = place(front_ear.end, at: [[horn_at, horn_at - pivot_drop], [-horn_at, horn_at - pivot_drop], [-horn_at, -horn_at - pivot_drop], [horn_at, -horn_at - pivot_drop]])
   frame rod_seats = spin(place(origin: [c45 * rr, c45 * rr, tall - 22 mm], z: [0, 0, 1], x: [c45, c45, 0]), count: 4, about: z)
   frame leg_seats = spin(place(origin: leg(-3 mm, 0), z: along, x: side), count: 4, about: z)
   frame clamp_heads = spin(place(origin: off(7.5 mm), z: [c45, -c45, 0], x: [0, 0, 1]), count: 4, about: z)

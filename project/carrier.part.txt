@@ -13,7 +13,9 @@ part "Electronics plate" {
   param corner_y: length = 4.75 mm "Corner holes from the edge"
   param fc_y: length = 18.5 mm in 17..20 mm "Flight stack height"
   param fc_holes: length = 20 mm in 19..26 mm "Flight stack hole spacing"
-  param boss: length = 2 mm in 1.5..4 mm "Flight stack clear of the plate"
+  // why: the mounts, both boards and a nut fill a 20 mm screw almost to its end, so these stay low.
+  param boss: length = 0.6 mm in 0.4..4 mm "Flight stack clear of the plate"
+  param mount: length = 2 mm in 1.5..3 mm "Rubber mounts under the driver"
   param radio_y: length = 69.5 mm in 69..71 mm "ESP32 height"
   param radio_w: length = 28.2 mm in 25..29 mm "ESP32 width"
   param radio_long: length = 51.8 mm in 48..56 mm "ESP32 length"
@@ -31,7 +33,7 @@ part "Electronics plate" {
     plate = rect(w, h, center: [0, h / 2], corner: 2 mm)
     corners = repeat(circle(d: 3.3 mm), at: [[-corner_x, corner_y], [corner_x, corner_y], [-corner_x, h - corner_y], [corner_x, h - corner_y]])
     // Slots for the zip ties: battery plug, servo regulator, the fuse holder's two collars, and one tie over each end of the ESP32.
-    power_ties = repeat(rect(3.4 mm, 1.8 mm, corner: 0.6 mm), at: [[-9.3 mm, plug_y - 9.4 mm], [-9.3 mm, plug_y + 9.4 mm], [-19.5 mm, bec_y - 12.4 mm], [19.5 mm, bec_y - 12.4 mm], [-19.5 mm, bec_y + 12.4 mm], [19.5 mm, bec_y + 12.4 mm]])
+    power_ties = repeat(rect(3.4 mm, 1.8 mm, corner: 0.6 mm), at: [[-9.3 mm, plug_y - 9.4 mm], [-9.3 mm, plug_y + 9.4 mm], [-16.5 mm, bec_y - 12.4 mm], [16.5 mm, bec_y - 12.4 mm], [-16.5 mm, bec_y + 12.4 mm], [16.5 mm, bec_y + 12.4 mm]])
     // why: these ties go over the holder's round ends and not over its cap, so that the cap opens and the fuse comes out without cutting them. The slots are wide, so that a tie can sit beside the root of the cap's strap, and holders from about 38 to 45 mm long fit.
     fuse_ties = repeat(rect(5.2 mm, 1.8 mm, corner: 0.6 mm), at: [[-fuse_x, fuse_y - 7 mm], [fuse_x, fuse_y - 7 mm], [-fuse_x, fuse_y + 7 mm], [fuse_x, fuse_y + 7 mm]])
     radio_ties = repeat(rect(1.8 mm, 3.4 mm, corner: 0.6 mm), at: [[-tie_x, radio_y - r_end + 2 mm], [tie_x, radio_y - r_end + 2 mm], [-tie_x, radio_y + r_end - 2 mm], [tie_x, radio_y + r_end - 2 mm]])
@@ -61,8 +63,8 @@ part "Electronics plate" {
   frame fuse_seat = place(origin: [0, fuse_y, t], z: [0, 0, 1], x: [0, 1, 0])
   frame bec_seat = place(origin: [0, bec_y, t], z: [0, 0, 1], x: [1, 0, 0])
   frame radio_seat = place(origin: [0, radio_y, -radio_rise - 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
-  // A soft ring lies between each boss and the motor driver.
-  frame flight_seat = place(origin: [0, fc_y, -boss - 1.2 mm], z: [0, 0, -1], x: [-1, 0, 0])
+  // The short end of a rubber mount lies between each boss and the motor driver.
+  frame flight_seat = place(origin: [0, fc_y, -boss - mount], z: [0, 0, -1], x: [-1, 0, 0])
   frame stack_heads = place(stack_screws.counterbore_floor, at: stack)
   frame print_bed = place(plate.top, at: [0, 0])
 }

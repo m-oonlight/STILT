@@ -15,7 +15,7 @@ part "9 x 5 propeller" {
 
   let size = d / 254
   let r = formula(v, is: 5 mm + (d / 2 - 5 mm) * v)
-  let chord = formula(v, is: size * (13 + 78 * v - 134 * v * v + 52 * v * v * v))
+  let chord = formula(v, is: size * (10 + 87.5 * v - 147 * v * v + 58.5 * v * v * v))
   let thick = formula(v, is: chord(v) * (0.2 - 0.1 * v))
   let twist = formula(v, is: atan(pitch / (2 * pi * max(r(v), 24 * size))))
   let py = formula(v, t, is: chord(v) / 2 * cos(t))

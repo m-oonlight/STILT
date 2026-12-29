@@ -5,14 +5,18 @@ part "Servo regulator" {
   bought
   mass 14 g
   designation "ZTW UBEC 8A G2, 48 x 22 x 7 mm, set to 7.4 V"
-  // rough: the size and weight are published; which end each wire leaves is a guess.
-  param long: length = 48 mm in 40..52 mm "Length"
-  param w: length = 22 mm in 15..23 mm "Width"
+  // The weight and the thickness are the maker's. The rest is sized from a photo: the maker's 48 mm includes the little posts that hold the voltage jumper.
+  // The input wires leave beside the jumper, and the output wires at the other end.
+  param long: length = 41 mm in 38..52 mm "Length without the jumper's posts"
+  param w: length = 21 mm in 15..23 mm "Width"
   param t: length = 7 mm in 5..12 mm "Thickness"
   sketch body_plan on xy { body = rect(long, w, corner: 2 mm) }
   body = extrude(body_plan, t)
   soft = fillet(edges(body.end, body.sides), 1 mm)
   sketch label_plan on body.top { label = text("7.4 V", height: 6 mm, font: bold, at: [0, -3 mm], align: center) }
   label = cut(label_plan, depth: 0.3 mm)
+  sketch jumper_plan on xy(2 mm) { posts = rect(8 mm, 10.2 mm, center: [long / 2 + 2 mm, 4.5 mm]) }
+  jumper = extrude(jumper_plan, 2.6 mm)
+  color jumper "#2c5fd0"
   frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

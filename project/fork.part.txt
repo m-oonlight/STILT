@@ -60,8 +60,10 @@ part "Motor fork" {
   rest_seat = cut(rest_plan, depth: 3.1 mm)
   rest_hole = hole(plate.end, at: [0, 0], d: 7.4 mm, depth: plate_t + 1 mm)
 
-  // Right arm: the servo's horn screws on from outside. Slots take any hole circle from 12 to 17.
-  sketch horn_plan on right_arm.end { slots = spin(slot(from: [6 mm, 0], to: [8.5 mm, 0], width: 2.3 mm), count: 4) + circle(d: 7.4 mm) }
+  // Right arm: the servo's own four-armed plastic arm screws on from inside, and its middle screw goes through the large hole. The slots take holes from 6.8 to 8.4 off the middle.
+  // why: the slots lie on the diagonals, because an arm that points straight down would hit the soft inside corner.
+  let horn_at = 7.62 mm * c45
+  sketch horn_plan on right_arm.end { slots = turn(spin(slot(from: [7 mm, 0], to: [8.2 mm, 0], width: 2.3 mm), count: 4), 45 deg) + circle(d: 6.6 mm) }
   horn_slots = cut(horn_plan, depth: arm_t + 1 mm)
 
   // Left arm: a flanged bearing from inside, its screw from outside.
@@ -71,13 +73,13 @@ part "Motor fork" {
 
   frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame mount = place(origin: [0, 0, -seat], z: [0, 0, 1], x: [1, 0, 0])
-  frame horn = place(origin: [span / 2, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  frame horn_screws = spin(place(origin: [out, 7 mm, 0], z: [1, 0, 0], x: [0, 1, 0]), count: 4, about: x)
+  frame horn = place(origin: [span / 2, 0, 0], z: [1, 0, 0], x: [0, c45, c45])
+  frame horn_screws = spin(place(origin: [out, horn_at, horn_at], z: [1, 0, 0], x: [0, 1, 0]), count: 4, about: x)
   frame left_bearing = place(origin: [-span / 2, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
   frame left_pivot = place(origin: [-span / 2 - 3 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
   frame motor_nuts = spin(place(origin: [18.5 mm * c45, 18.5 mm * c45, -seat + plate_t - 2.6 mm], z: [0, 0, 1], x: [c45, c45, 0]), count: 4, about: z)
   frame rest_bearing = place(origin: [0, 0, -seat], z: [0, 0, -1], x: [1, 0, 0])
-  frame rest_screw = place(origin: [0, 0, -seat - 5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame rest_screw = place(origin: [0, 0, -seat - 5.6 mm], z: [0, 0, -1], x: [1, 0, 0])
   frame rest_nut_low = place(origin: [0, 0, -seat - 3.4 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame rest_nut_high = place(origin: [0, 0, -seat + 3 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(plate.start, at: [0, 0])

@@ -44,24 +44,34 @@ assembly "Electric hopper rocket" {
   joint horn_a_fix = fixed(hub.front_horn, horn_a.face, same_way: true)
   use horn_b = part("horn.part")
   joint horn_b_fix = fixed(fork.horn, horn_b.face, same_way: true)
-  use horn_a_screws = part("screw.part", d: 2 mm, long: 8 mm, head_d: 3.8 mm, head_h: 2 mm, key: 1.5 mm, copies: 4)
+  use horn_a_screws = part("screw.part", d: 2 mm, long: 10 mm, head_d: 3.8 mm, head_h: 2 mm, key: 1.5 mm, copies: 4)
   joint horn_a_screw_fix = fixed(hub.horn_screws, horn_a_screws.under_head, same_way: true)
-  use horn_b_screws = part("screw.part", d: 2 mm, long: 8 mm, head_d: 3.8 mm, head_h: 2 mm, key: 1.5 mm, copies: 4)
+  use horn_b_screws = part("screw.part", d: 2 mm, long: 10 mm, head_d: 3.8 mm, head_h: 2 mm, key: 1.5 mm, copies: 4)
   joint horn_b_screw_fix = fixed(fork.horn_screws, horn_b_screws.under_head, same_way: true)
+  use horn_a_nuts = part("plain_nut.part", across: 4 mm, tall: 1.6 mm, bore: 2 mm, copies: 4)
+  joint horn_a_nut_fix = fixed(horn_a.nut_seats, horn_a_nuts.seat, same_way: true)
+  use horn_b_nuts = part("plain_nut.part", across: 4 mm, tall: 1.6 mm, bore: 2 mm, copies: 4)
+  joint horn_b_nut_fix = fixed(horn_b.nut_seats, horn_b_nuts.seat, same_way: true)
 
   // The far side of each axis turns on a small flanged bearing.
   use bearing_back = part("bearing.part")
   joint bearing_back_fix = fixed(hub.back_bearing, bearing_back.seat)
   use bearing_left = part("bearing.part")
   joint bearing_left_fix = fixed(fork.left_bearing, bearing_left.seat)
-  use pivot_back = part("screw.part", long: 20 mm)
+  use pivot_back = part("screw.part", long: 16 mm)
   joint pivot_back_fix = fixed(hub.back_pivot, pivot_back.under_head, same_way: true)
-  use pivot_left = part("screw.part", long: 20 mm)
+  use pivot_left = part("screw.part", long: 16 mm)
   joint pivot_left_fix = fixed(fork.left_pivot, pivot_left.under_head, same_way: true)
   use pivot_nut_back = part("plain_nut.part")
   joint pivot_nut_back_fix = fixed(block.back_nut_seat, pivot_nut_back.seat, same_way: true)
   use pivot_nut_left = part("plain_nut.part")
   joint pivot_nut_left_fix = fixed(block.left_nut_seat, pivot_nut_left.seat, same_way: true)
+
+  // why: how far the servos' arms go onto their shafts isn't known closely, so each side has room for none, one or two of these.
+  use washer_back = part("washer.part")
+  joint washer_back_fix = fixed(block.back_washer_seat, washer_back.seat, same_way: true)
+  use washer_left = part("washer.part")
+  joint washer_left_fix = fixed(block.left_washer_seat, washer_left.seat, same_way: true)
 
   // The motor bolts up against the fork. A bearing behind it stops its rear half from sliding up.
   use motor = part("motor.part")

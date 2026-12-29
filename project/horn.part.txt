@@ -1,19 +1,30 @@
 partdown 3
-part "Servo disc horn" {
-  material "Aluminum 6061"
-  color "#c9ced4"
+part "Servo cross arm" {
+  material "Nylon" (density: 0.00115 g/mm3)
+  color "#eceff1"
   bought
-  designation ""
-  // rough: a 20 mm disc horn; measure the one in the servo's bag.
-  param d: length = 20 mm in 16..26 mm "Disc diameter"
-  param screws: length = 14 mm in 10..18 mm "Screw circle"
-  sketch disc_plan on xy(-2.2 mm) { disc = circle(d: d) }
-  disc = extrude(disc_plan, 2.2 mm)
-  sketch hub_plan on xy(-2.2 mm) { hub = circle(d: 9 mm) }
-  hub = extrude(hub_plan, 1.6 mm, down: true)
-  sketch spline_plan on hub.end { spline = circle(d: 5.1 mm) }
-  spline = cut(spline_plan, depth: 2.4 mm)
-  bore = hole(disc.top, at: [0, 0], d: 2.6 mm)
-  tapped = hole(disc.top, at: ring(center: [0, 0], d: screws, count: 4, start: 0 deg), d: 2 mm)
+  designation "White four-armed servo arm from the servo's bag, its four holes at 7.6 mm opened to 2 mm"
+  // Sized from photos beside a ruler, good to about 0.2 mm. The holes are 2.54 mm apart, the first at 5.08 mm.
+  // The origin is the middle of the outer face, and the servo is on -z.
+  param hole_r: length = 7.62 mm "Screws from the middle"
+  let step = 2.54 mm
+  sketch plate_plan on xy(-2.2 mm) {
+    long = slot(from: [2 mm, 0], to: [11.9 mm, 0], width: 6.6 mm, end_width: 4.2 mm)
+    short = slot(from: [2 mm, 0], to: [10.9 mm, 0], width: 6.6 mm, end_width: 4.2 mm)
+    cross = round(spin(long, count: 2) + turn(spin(short, count: 2), 90 deg) + circle(d: 8 mm), 1.5 mm)
+  }
+  plate = extrude(plate_plan, 2.2 mm)
+  sketch hub_plan on plate.bottom { hub = circle(d: 6.9 mm) }
+  hub = extrude(hub_plan, 2.1 mm)
+  sketch ring_plan on plate.top { ring = circle(d: 5.3 mm) }
+  ring = extrude(ring_plan, 0.4 mm)
+  // The toothed hole that is pushed onto the servo's shaft.
+  sketch socket_plan on hub.end { socket = circle(d: 5 mm) }
+  socket = cut(socket_plan, depth: 2.9 mm)
+  bore = hole(ring.top, at: [0, 0], d: 2.4 mm)
+  small_holes = hole(plate.top, at: [[2 * step, 0], [-2 * step, 0], [0, 2 * step], [0, -2 * step], [4 * step, 0], [-4 * step, 0], [0, 4 * step], [0, -4 * step], [5 * step, 0], [-5 * step, 0]], d: 1 mm)
+  // why: these come as 1 mm holes. Opened to 2 mm, each takes an M2 screw with a nut behind it, so that the servo's push doesn't hang on threads cut in soft plastic.
+  screw_holes = hole(plate.top, at: ring(center: [0, 0], d: 2 * hole_r, count: 4), d: 2.1 mm)
   frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_seats = spin(place(origin: [hole_r, 0, -2.2 mm], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
 }

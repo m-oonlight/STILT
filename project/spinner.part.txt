@@ -5,26 +5,30 @@ part "Spinner with collet" {
   bought
   mass 14 g
   designation ""
-  // rough: read from photos, good to about 1 mm. Backplate, collet, nut and cover, which hold the second propeller on the thin shaft. The cover's two slots are slanted like that propeller's blades.
+  // rough: read from photos, good to about half a millimeter outside. What holds the second propeller to the thin shaft under the cone hasn't been seen, so the collet is a stand-in. The propeller sits on a ridged plate. The cover's two slots are slanted like that propeller's blades.
   // Origin on the motor's front face, z away from the motor.
-  sketch rim_plan on xy(13.85 mm) { rim = circle(d: 27.6 mm) - circle(d: 25 mm) }
-  rim = extrude(rim_plan, 5.95 mm)
-  sketch plate_plan on xy(16.4 mm) { plate = circle(d: 26 mm) - circle(d: 3 mm) }
-  plate = extrude(plate_plan, 3.4 mm)
+  sketch rim_plan on xy(13.85 mm) { rim = circle(d: 28.3 mm) - circle(d: 25 mm) }
+  rim = extrude(rim_plan, 4.7 mm)
+  sketch plate_plan on xy(15.6 mm) { plate = circle(d: 26 mm) - circle(d: 3 mm) }
+  plate = extrude(plate_plan, 3 mm)
+  sketch boss_plan on xy(12.6 mm) { boss = circle(d: 10 mm) - circle(d: 3 mm) }
+  boss = extrude(boss_plan, 3.4 mm)
+  sketch ridged_plan on xy(18.4 mm) { ridged = circle(d: 21 mm) - circle(d: 3 mm) }
+  ridged = extrude(ridged_plan, 2.2 mm)
   sketch cover_half on xz {
-    outer = path([0, 19.6 mm], line([13.6 mm, 19.6 mm]), arc([2.6 mm, 36.8 mm], radius: 29 mm, way: ccw), line([0, 36.8 mm]))
-    inner = path([0, 19 mm], line([12.4 mm, 19 mm]), arc([2.4 mm, 35.2 mm], radius: 28 mm, way: ccw), line([0, 35.2 mm]))
+    outer = path([0, 18.5 mm], line([13.9 mm, 18.5 mm]), arc([2.9 mm, 37.9 mm], radius: 36 mm, way: ccw), line([0, 37.9 mm]))
+    inner = path([0, 17.9 mm], line([12.7 mm, 17.9 mm]), arc([2.6 mm, 36.3 mm], radius: 35 mm, way: ccw), line([0, 36.3 mm]))
     cover = outer - inner
   }
   cover = revolve(cover_half, axis: y)
-  sketch slot_plan on yz { slot = rect(17 mm, 13 mm, center: [0, 23.5 mm]) }
+  sketch slot_plan on yz { slot = rect(17 mm, 11.6 mm, center: [0, 24.6 mm]) }
   slots = cut(slot_plan)
   sketch collet_plan on xy(15.4 mm) { collet = circle(d: 6.8 mm) - circle(d: 3 mm) }
   collet = extrude(collet_plan, 17 mm)
-  sketch tip_plan on xy(36 mm) { tip = circle(d: 4.4 mm) }
-  tip = extrude(tip_plan, 2.85 mm)
+  sketch tip_plan on xy(37 mm) { tip = circle(d: 4.6 mm) }
+  tip = extrude(tip_plan, 3.6 mm)
   color tip "#5a5f67"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // It turns with the second propeller, whose middle lies here.
-  frame prop = place(origin: [0, 0, 23.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame prop = place(origin: [0, 0, 24.85 mm], z: [0, 0, -1], x: [1, 0, 0])
 }
