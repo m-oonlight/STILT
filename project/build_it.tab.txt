@@ -61,8 +61,8 @@
    "note": "For the servo test on the desk. The plugs on the servos and on their regulator are all sockets."
   },
   {
-   "name": "Rosin-core solder, heat-shrink tube, electrical tape, masking tape, small zip ties, super glue gel and sandpaper of about 150 grit",
-   "note": "Super glue holds PETG if both sides are sanded and wiped clean first."
+   "name": "Rosin-core solder, heat-shrink tube, electrical tape, masking tape, small zip ties, super glue gel, two-part epoxy and sandpaper of about 150 grit",
+   "note": "The epoxy is for the feet, because it fills the small gap around each tube. Super glue does the rest. For both, sand the two sides and wipe them clean first."
   },
   {
    "name": "Soft foam tape, about 2 mm thick, and double-sided foam mounting tape",
@@ -365,7 +365,7 @@
   },
   {
    "title": "Glue on the feet",
-   "note": "Sand the end of each leg and the inside of each foot a little, and wipe them clean.\nStand it on a flat table. Put a drop of super glue in each foot and push it on, toe outward.\nTurn the foot until its whole sole touches the table.\nOnce the glue has set, stick a strip of smooth packing tape under each sole. A foot that slides softens the first knock of a landing.\nIf you have spare leg tubes, glue the spare feet onto them as well, so that they're ready after a crash.",
+   "note": "Sand the end of each leg and the inside of each foot a little, and wipe them clean.\nMix a little two-part epoxy. Spread a thin layer inside each foot and on the end of its leg, and push the foot on, toe outward.\nStand it on a flat table, and turn each foot until its whole sole touches the table. Leave it standing until the epoxy is hard.\nThen stick a strip of smooth packing tape under each sole. A foot that slides softens the first knock of a landing.\nIf you have spare leg tubes, glue the spare feet onto them as well, so that they're ready after a crash.",
    "moves": [
     {
      "add": "feet[0]",
