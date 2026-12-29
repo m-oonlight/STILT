@@ -2,7 +2,7 @@
  "title": "Build it",
  "about": "What to buy, print, cut and assemble",
  "show": "build",
- "format": "4.160",
+ "format": "4.161",
  "migratedFrom": "qd64h2=1q4mjxj",
  "buy": [
   {
@@ -57,10 +57,6 @@
    "count": 1
   },
   {
-   "name": "Arms or discs for the servos: 5 mm shaft, 25 teeth",
-   "note": "Only if none came in the servos' bag. Look before you print the leg hub and the motor fork: the holes in those two are made for a disc 20 mm across, with four M2 holes on a {horn_a.screws as length} circle."
-  },
-  {
    "name": "Male-to-male jumper wires, pack",
    "note": "For the servo test on the desk. The plugs on the servos and on their regulator are all sockets."
   },
@@ -106,6 +102,7 @@
   "3D printer that can print PETG, such as the A1 mini",
   "Fine hacksaw",
   "Loose 6 mm drill bit",
+  "2 mm drill bit, turned by hand, and tweezers",
   "Dust mask and safety glasses",
   "Ruler, or better, calipers",
   "1.5, 2 and 2.5 mm hex keys, 5.5 mm wrench",
@@ -121,8 +118,8 @@
  ],
  "before": [
   {
-   "title": "Measure the parts you bought",
-   "note": "Do this before you print. A ruler will do. For small holes, take a photo from straight above with the ruler beside the part, and read it off there.\nMeasure the servo case, its ears (up to 33 mm across fits), the servo disc's screw circle ({horn_a.screws as length} here) and the screw circle in the motor's red ring ({fork.ring_from as length} to {fork.ring_to as length} fits).\nThen measure the battery ({battery.w as length} × {battery.t as length} × {battery.long as length} here), the ESP32 ({board.radio_w as length} × {board.radio_long as length}) and the flight controller's screw holes ({board.fc_holes as length} apart).\nIf one is different, change that size in the model first.\nThen print the servo block first and try a servo in it, before the leg hub and the motor fork."
+   "title": "Try the real parts first",
+   "note": "The sizes of the servos, their arms, the motor, the boards and the bearings were read off photos of the real ones, good to about 0.2 to 0.5 mm. Check two of them with a ruler before you print.\nScrew a white four-armed arm all the way down onto a servo. From the back of the servo's thin lugs to the outer face of the arm should be about {block.horn_reach as length}. Anything from 12.3 to 13.4 mm fits, with thin washers.\nFrom the back of the lugs to the back of the servo's case should be {block.servo_deep as length}.\nAlso look at the battery ({battery.w as length} × {battery.t as length} × {battery.long as length} here), the ESP32 ({board.radio_w as length} × {board.radio_long as length}) and the screw circle in the motor's red ring ({fork.ring_from as length} to {fork.ring_to as length} fits).\nIf one is different, change that size in the model first.\nThen print the servo block first and try both servos in it, before the leg hub and the motor fork."
   },
   {
    "title": "Test the leg tubes",
@@ -414,7 +411,7 @@
   },
   {
    "title": "Drop nuts behind the servos",
-   "note": "One nut goes in the six-sided pocket at the back of each servo bay, with a dab of super glue.\nYou can't reach them once the servos are in.",
+   "note": "One nut goes deep into each servo bay, in the six-sided pocket at its back. Lower it in on the end of a long screw.\nPull it home with the M{pivot_back.d / 1 mm} × {pivot_back.long / 1 mm} screw from outside, put a dab of super glue on its edge, and take the screw out again. Keep the glue off the thread.\nYou can't reach these nuts once the servos are in.",
    "moves": [
     {
      "add": "pivot_nut_back",
@@ -432,7 +429,7 @@
   },
   {
    "title": "Slide in the servos",
-   "note": "Feed the cable out through its slot first.\nThe upper servo's cable then runs toward the back, flat against the block and under its stop wall. Tape it there, because the fork's arm moves right beside it.\nFix each servo with the two small screws that came with it.",
+   "note": "The cable goes first. The upper servo's plug goes in through the bay and out at the back, through the opening beside the pivot. The lower one's goes out through the window at the front.\nPull the cable gently while the servo slides in, so that its rubber sleeve follows the groove.\nFix each servo with the small pointed screws from its bag, four of them if you have enough, or else two at opposite corners. Stop when they're snug: the servo's lugs are thin.",
    "moves": [
     {
      "add": "servo_a",
@@ -447,8 +444,8 @@
    ]
   },
   {
-   "title": "Press on the servo discs",
-   "note": "Turn each disc so its screw holes point up, down, left and right.\nGet as close as the teeth allow. You can trim the rest in the software.",
+   "title": "Fit the servo arms",
+   "note": "Use the white four-armed arm from each servo's bag. On each of its arms, open the second hole out from the middle with a 2 mm drill bit, turned by hand.\nThe servo has to be centered, as you left it on the desk. Turn the white arm so that it makes an X with the block. Try all four quarter turns and keep the one that comes closest. You can trim the rest in the software.\nPut in its middle screw and tighten it until the arm stops moving down. Hold the arm, not the servo, while you do. Then take that screw out again. The arm stays where it is, and the block can slide into place.",
    "moves": [
     {
      "add": "horn_a",
@@ -504,7 +501,7 @@
   },
   {
    "title": "Set the motor's rest screw",
-   "note": "It should stop the motor's rear half sliding up when the propellers push.\nOn the motor, measure from the back of its red ring down to the cap inside: about 8.3 mm.\nPut an M{rest_screw.d / 1 mm} × {rest_screw.long / 1 mm} screw up through the middle bearing, with a nut below it and a nut above.\nSet the screw's head 0.3 mm less than that below the plate. Put blue threadlocker on the threads, off the plastic, then lock both nuts against the bearing.",
+   "note": "It should stop the motor's rear half sliding up when the propellers push.\nOn the motor, measure from the back of its red ring down to the cap inside: about 8.9 mm.\nPut an M{rest_screw.d / 1 mm} × {rest_screw.long / 1 mm} screw up through the middle bearing, with a nut below it and a nut above.\nSet the screw's head 0.3 mm less than that below the plate. Put blue threadlocker on the threads, off the plastic, then lock both nuts against the bearing.",
    "moves": [
     {
      "add": [
@@ -525,7 +522,7 @@
   },
   {
    "title": "Hang the block in the hub",
-   "note": "Slide it up between the ears, disc at the front.\nFour M{horn_a_screws.d / 1 mm} × {horn_a_screws.long / 1 mm} screws go through the front ear into the disc. The servo's own center screw goes through the middle hole.\nThe M{pivot_back.d / 1 mm} × {pivot_back.long / 1 mm} screw goes through the bearing into the hidden nut, with a drop of threadlocker. Keep that off the plastic.",
+   "note": "Slide it up between the ears, white arm at the front.\nFour M{horn_a_screws.d / 1 mm} × {horn_a_screws.long / 1 mm} screws go through the front ear and the white arm. Hold an M{horn_a_screws.d / 1 mm} nut behind each one with tweezers. Then the servo's own middle screw goes back in through the large hole.\nNow the back. Slip M3 washers between the block and the bearing until the gap is filled, but don't push the ears apart. One is usual, and none or two are fine.\nThe M{pivot_back.d / 1 mm} × {pivot_back.long / 1 mm} screw goes through the bearing and the washers into the hidden nut, with a drop of threadlocker. Keep that off the plastic.",
    "moves": [
     {
      "add": "block",
@@ -540,6 +537,27 @@
      "with": "hex_key"
     },
     {
+     "add": [
+      "horn_a_nuts[0]",
+      "horn_a_nuts[3]"
+     ],
+     "on": "horn_a",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "horn_a_nuts[1]",
+      "horn_a_nuts[2]"
+     ],
+     "on": "horn_a",
+     "from": "-x"
+    },
+    {
+     "add": "washer_back",
+     "on": "block",
+     "from": "+x"
+    },
+    {
      "add": "pivot_back",
      "on": "bearing_back",
      "from": "+y",
@@ -550,7 +568,7 @@
   },
   {
    "title": "Hang the fork on the block",
-   "note": "The same again, a quarter turn around: disc in the right arm, bearing in the left.\nTilt it by hand both ways. It should stop at about {block.stop / 1 deg:0}°, before a propeller could reach a leg.",
+   "note": "The same again, a quarter turn around: white arm on the right, bearing on the left, and washers on that side.\nTilt it by hand both ways. It should stop at about {block.stop / 1 deg:0}°, before a propeller could reach a leg.",
    "moves": [
     {
      "add": "fork",
@@ -563,6 +581,27 @@
      "from": "+x",
      "by": "screw",
      "with": "hex_key"
+    },
+    {
+     "add": [
+      "horn_b_nuts[0]",
+      "horn_b_nuts[3]"
+     ],
+     "on": "horn_b",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "horn_b_nuts[1]",
+      "horn_b_nuts[2]"
+     ],
+     "on": "horn_b",
+     "from": "-y"
+    },
+    {
+     "add": "washer_left",
+     "on": "block",
+     "from": "+y"
     },
     {
      "add": "pivot_left",
@@ -619,7 +658,7 @@
   },
   {
    "title": "Bolt on the flight controller",
-   "note": "It goes on the back of the plate, motor driver against the plate. Seen from the back, both 8-pin plugs are on the right, the battery pads on the left, and the motor cables lead down. The USB socket is at the top and the printed arrow points right: a rod would block the cable on either side.\nFour M{flight_screws.d / 1 mm} × {flight_screws.long / 1 mm} screws come through from the front, one soft ring under each corner of the motor driver.\nPut the memory card in first, and join the two 8-pin plugs with the short lead. Keep the stack's own rings between its two boards, and put an M{flight_screws.d / 1 mm} nut on each end.\nJust snug: the rings should still give a little. They keep the shaking away from the sensors.",
+   "note": "It goes on the back of the plate, motor driver against the plate. Seen from the back, both 8-pin plugs are on the right, the battery pads on the left, and the motor cables lead down. The USB socket is at the top and the printed arrow points right: a rod would block the cable on either side.\nFirst press the eight rubber mounts into the holes of both boards, all the same way around: the short end toward the plate, the long end away from it.\nPut the memory card in, and join the two 8-pin plugs with the short lead.\nFour M{flight_screws.d / 1 mm} × {flight_screws.long / 1 mm} screws come through from the front, and an M{flight_screws.d / 1 mm} nut goes on each end. They're only just long enough, so press the boards down while you start each nut.\nJust snug: the rubber should still give a little. It keeps the shaking away from the sensors.",
    "moves": [
     {
      "on": "board",
@@ -665,13 +704,13 @@
      "from": [
       [
        "flight_board",
-       "15.4 mm",
+       "14.9 mm",
        "-3.9 mm",
        "3 mm"
       ],
       [
        "flight_board",
-       "15.4 mm",
+       "14.9 mm",
        "3.1 mm",
        "3 mm"
       ]
@@ -681,13 +720,13 @@
        "flight_board",
        "13.9 mm",
        "-5.2 mm",
-       "11.1 mm"
+       "11.5 mm"
       ],
       [
        "flight_board",
        "13.9 mm",
        "1.8 mm",
-       "11.1 mm"
+       "11.5 mm"
       ]
      ],
      "via": [
@@ -729,7 +768,7 @@
   },
   {
    "title": "Tie on the power parts",
-   "note": "First put the servo regulator's jumper on 7.4 V. Check it with the multimeter before a servo touches it.\nTake the wires off the XT60 again. It's the plug at the top here.\nThe fuse holder comes with its red wire in a loop. Cut that in the middle, so that each end has its own lead.\nThe regulator covers the four small screw heads. The fuse holder goes above it and the plug on top, with zip ties through the slots. Put a piece of double-sided foam tape under each: none of them is quite flat, and it keeps them from sliding under the ties.\nThe fuse holder's cap points forward. Its ties go over the round ends, not over the cap, so that you can open it and pull the fuse. The cap's strap is soft: the tie can sit beside its root or right on it. Leave the fuse out for now.",
+   "note": "First put the servo regulator's jumper on 7.4 V. Check it with the multimeter before a servo touches it.\nTake the wires off the XT60 again. It's the plug at the top here.\nThe fuse holder comes with its red wire in a loop. Cut that in the middle, so that each end has its own lead.\nThe regulator goes at the bottom, with its voltage jumper to the right. The fuse holder goes above it and the plug on top, with zip ties through the slots. Put a piece of double-sided foam tape under each: none of them is quite flat, and it keeps them from sliding under the ties.\nThe fuse holder's cap points forward. Its ties go over the round ends, not over the cap, so that you can open it and pull the fuse. The cap's strap is soft: the tie can sit beside its root or right on it. Leave the fuse out for now.",
    "moves": [
     {
      "on": "board",
@@ -913,8 +952,8 @@
      "from": [
       [
        "servo_bec",
-       "24 mm",
-       "2 mm",
+       "20.5 mm",
+       "-4 mm",
        "3.5 mm"
       ]
      ],
@@ -938,8 +977,8 @@
      "from": [
       [
        "servo_bec",
-       "24 mm",
-       "-2 mm",
+       "20.5 mm",
+       "-7 mm",
        "3.5 mm"
       ]
      ],
@@ -966,13 +1005,13 @@
        "flight_board",
        "10.85 mm",
        "-20 mm",
-       "11 mm"
+       "11.4 mm"
       ],
       [
        "flight_board",
        "9.85 mm",
        "-20 mm",
-       "11 mm"
+       "11.4 mm"
       ]
      ],
      "to": [
@@ -1026,7 +1065,7 @@
        "flight_board",
        "8.85 mm",
        "-20 mm",
-       "11 mm"
+       "11.4 mm"
       ]
      ],
      "to": [
@@ -1079,7 +1118,7 @@
        "flight_board",
        "7.85 mm",
        "-20 mm",
-       "11 mm"
+       "11.4 mm"
       ]
      ],
      "to": [
@@ -1154,7 +1193,7 @@
   },
   {
    "title": "Connect the motor and servos",
-   "note": "Join the motor's plugs behind the hub, on the outside. Seen from the back, the three cables from pads 4 are on the right. They take the wires from between the motor's red posts. The three from pads 3 are on the left, for the other three wires.\nOne zip tie round the hub's back ear, just above the plugs, holds all six cables. It has to be about 15 cm (6 in) long, or two short ones joined. Then push the motor by hand as far as it goes each way. No wire may get tight, and none may come near the propellers.\nThe servos' plugs and the regulator's are all sockets. So cut them off, solder red and brown to the regulator's output, and put heat-shrink on each joint.\nThe signal wires go to a 5-pin lead in the PWM plug: upper servo to CH7, lower servo to CH8. Tape off its other three wires.",
+   "note": "Join the motor's plugs behind the hub, on the outside. Seen from the back, the three cables from pads 4 are on the right. They take the wires from between the motor's red posts. The three from pads 3 are on the left, for the other three wires.\nOne zip tie round the hub's back ear, just above the plugs, holds all six cables. It has to be about 15 cm (6 in) long, or two short ones joined. Then push the motor by hand as far as it goes each way. No wire may get tight, and none may come near the propellers.\nThe upper servo's cable comes up behind the block, and the lower one's in front, to the right of the upper servo. Leave each a small loop, and tilt the block both ways: nothing may pull or get pinched.\nThe servos' plugs and the regulator's are all sockets. So cut them off, solder red and brown to the regulator's output, and put heat-shrink on each joint.\nThe signal wires go to a 5-pin lead in the PWM plug: upper servo to CH7, lower servo to CH8. Tape off its other three wires.",
    "wires": [
     {
      "color": "red",
@@ -1209,7 +1248,7 @@
       [
        "flight_board",
        "8.3 mm",
-       "-13.9 mm",
+       "-13.4 mm",
        "3.5 mm"
       ]
      ],
@@ -1300,7 +1339,7 @@
       [
        "flight_board",
        "4.9 mm",
-       "-13.9 mm",
+       "-13.4 mm",
        "3.5 mm"
       ]
      ],
@@ -1391,7 +1430,7 @@
       [
        "flight_board",
        "1.5 mm",
-       "-13.9 mm",
+       "-13.4 mm",
        "3.5 mm"
       ]
      ],
@@ -1482,7 +1521,7 @@
       [
        "flight_board",
        "-1.9 mm",
-       "-13.9 mm",
+       "-13.4 mm",
        "3.5 mm"
       ]
      ],
@@ -1573,7 +1612,7 @@
       [
        "flight_board",
        "-5.3 mm",
-       "-13.9 mm",
+       "-13.4 mm",
        "3.5 mm"
       ]
      ],
@@ -1664,7 +1703,7 @@
       [
        "flight_board",
        "-8.7 mm",
-       "-13.9 mm",
+       "-13.4 mm",
        "3.5 mm"
       ]
      ],
@@ -1715,60 +1754,50 @@
      "from": [
       [
        "servo_a",
-       "-17.1 mm",
+       "9 mm",
        0,
-       "-14 mm"
+       "-15.6 mm"
       ]
      ],
      "to": [
       [
        "servo_bec",
-       "-24 mm",
-       "-7 mm",
+       "-20.5 mm",
+       "-3.5 mm",
        "3.5 mm"
       ],
       [
        "servo_bec",
-       "-24 mm",
-       "-9 mm",
+       "-20.5 mm",
+       "-5.5 mm",
        "3.5 mm"
       ]
      ],
      "via": [
       [
-       "-21.8 mm",
-       "5 mm",
-       "240.5 mm"
+       "9.4 mm",
+       "12.5 mm",
+       "243.8 mm"
       ],
       [
-       "-21.8 mm",
-       "13 mm",
-       "238.3 mm"
+       "8.4 mm",
+       "18.4 mm",
+       "250 mm"
       ],
       [
-       "-21.6 mm",
-       "21.8 mm",
-       "238.3 mm"
+       "6.5 mm",
+       "17.4 mm",
+       "262 mm"
       ],
       [
-       "-20.4 mm",
-       "22.2 mm",
-       "253.5 mm"
+       "5.5 mm",
+       "16.5 mm",
+       "285 mm"
       ],
       [
-       "-19.5 mm",
+       "5.5 mm",
        "11 mm",
-       "269.5 mm"
-      ],
-      [
-       "-13 mm",
-       "-3 mm",
-       "312.5 mm"
-      ],
-      [
-       "-14 mm",
-       "-6 mm",
-       "333.5 mm"
+       "304 mm"
       ]
      ]
     },
@@ -1785,23 +1814,60 @@
      "from": [
       [
        "servo_b",
-       "-17.1 mm",
+       "9 mm",
        0,
-       "-14 mm"
+       "-15.6 mm"
       ]
      ],
      "to": [
       [
        "servo_bec",
-       "24 mm",
-       "-7 mm",
+       "-20.5 mm",
+       "3.5 mm",
        "3.5 mm"
       ],
       [
        "servo_bec",
-       "24 mm",
-       "-9 mm",
+       "-20.5 mm",
+       "5.5 mm",
        "3.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-4.5 mm",
+       "-13.5 mm",
+       "228 mm"
+      ],
+      [
+       "8 mm",
+       "-16 mm",
+       "231 mm"
+      ],
+      [
+       "14.2 mm",
+       "-15.6 mm",
+       "238 mm"
+      ],
+      [
+       "13.6 mm",
+       "-15.8 mm",
+       "254 mm"
+      ],
+      [
+       "7 mm",
+       "-16.4 mm",
+       "268 mm"
+      ],
+      [
+       "5.5 mm",
+       "-15.5 mm",
+       "288 mm"
+      ],
+      [
+       "5.5 mm",
+       "-9 mm",
+       "304 mm"
       ]
      ]
     },
@@ -1817,9 +1883,9 @@
      "from": [
       [
        "servo_a",
-       "-17.1 mm",
+       "9 mm",
        0,
-       "-14 mm"
+       "-15.6 mm"
       ]
      ],
      "to": [
@@ -1827,39 +1893,34 @@
        "flight_board",
        "8.15 mm",
        "-20.5 mm",
-       "6.5 mm"
+       "6.9 mm"
       ]
      ],
      "via": [
       [
-       "-21.8 mm",
-       "5 mm",
-       "240.5 mm"
+       "9.4 mm",
+       "12.5 mm",
+       "243.8 mm"
       ],
       [
-       "-21.8 mm",
-       "13 mm",
-       "238.3 mm"
+       "8.4 mm",
+       "18.4 mm",
+       "250 mm"
       ],
       [
-       "-21.6 mm",
-       "21.8 mm",
-       "238.3 mm"
+       "6.5 mm",
+       "17.4 mm",
+       "262 mm"
       ],
       [
-       "-20.4 mm",
-       "22.2 mm",
-       "253.5 mm"
+       "5.5 mm",
+       "16.5 mm",
+       "285 mm"
       ],
       [
-       "-19.5 mm",
+       "5.5 mm",
        "11 mm",
-       "269.5 mm"
-      ],
-      [
-       "-11.5 mm",
-       "11.5 mm",
-       "313 mm"
+       "304 mm"
       ]
      ]
     },
@@ -1875,9 +1936,9 @@
      "from": [
       [
        "servo_b",
-       "-17.1 mm",
+       "9 mm",
        0,
-       "-14 mm"
+       "-15.6 mm"
       ]
      ],
      "to": [
@@ -1885,7 +1946,44 @@
        "flight_board",
        "7.15 mm",
        "-20.5 mm",
-       "6.5 mm"
+       "6.9 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-4.5 mm",
+       "-13.5 mm",
+       "228 mm"
+      ],
+      [
+       "8 mm",
+       "-16 mm",
+       "231 mm"
+      ],
+      [
+       "14.2 mm",
+       "-15.6 mm",
+       "238 mm"
+      ],
+      [
+       "13.6 mm",
+       "-15.8 mm",
+       "254 mm"
+      ],
+      [
+       "7 mm",
+       "-16.4 mm",
+       "268 mm"
+      ],
+      [
+       "5.5 mm",
+       "-15.5 mm",
+       "288 mm"
+      ],
+      [
+       "5.5 mm",
+       "-9 mm",
+       "304 mm"
       ]
      ]
     }

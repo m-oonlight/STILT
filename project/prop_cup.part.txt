@@ -12,9 +12,9 @@ part "Propeller cup" {
   sketch face_plan on xy(9.3 mm) { face = circle(d: 28.5 mm) - circle(d: 15 mm) }
   face = extrude(face_plan, 1.2 mm)
   // Two windows for the blades.
-  sketch window_plan on yz { window = rect(18 mm, 11.7 mm, center: [0, 4.25 mm], corner: 1 mm) }
-  windows = cut(window_plan)
-  screw_holes = hole(face.top, at: ring(center: [0, 0], d: 21 mm, count: 6, start: 0 deg), d: 2.1 mm, depth: 1.2 mm)
+  sketch window_plan on xy(11 mm) { window = rect(9.6 mm, 18 mm, center: [12.9 mm, 0]) + rect(9.6 mm, 18 mm, center: [-12.9 mm, 0]) }
+  windows = cut(window_plan, depth: 12 mm)
+  screw_holes = hole(face.top, at: [[0, 10.5 mm], [0, -10.5 mm], [5.25 mm, 9.1 mm], [-5.25 mm, 9.1 mm], [5.25 mm, -9.1 mm], [-5.25 mm, -9.1 mm]], d: 2.1 mm, depth: 1.2 mm)
   sketch heads_plan on xy(10.5 mm) { heads = circle(d: 3.6 mm, center: [0, 10.5 mm]) + circle(d: 3.6 mm, center: [0, -10.5 mm]) }
   heads = extrude(heads_plan, 1.4 mm)
   color heads "#5a5f67"

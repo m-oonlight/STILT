@@ -110,7 +110,7 @@ part "Gimbal block" {
 
   // Slopes that carry the lower half and the left boss while it prints upside down.
   sketch back_slope_side on yz(-12 mm) { slope = polygon([[11 mm, 6.3 mm], [tip - 0.2 mm, 17.1 mm - tip], [tip - 0.2 mm, -7 mm], [11 mm, -7 mm]]) }
-  back_slope = extrude(back_slope_side, 12 mm + face)
+  back_slope = extrude(back_slope_side, 26.5 mm)
   sketch back_rib_side on yz(-2.8 mm) { rib = rect(tip - 11.6 mm, top, center: [tip / 2 + 5.4 mm, top / 2]) }
   back_rib = extrude(back_rib_side, 5.6 mm)
   sketch left_web_plan on yz(-21.6 mm) { web = polygon([[-8.5 mm, -7 mm], [-8.5 mm, -8.6 mm], [-5.1 mm, -13.5 mm], [-5.1 mm, -16 mm], [5.1 mm, -16 mm], [5.1 mm, -13.5 mm], [8.5 mm, -8.6 mm], [8.5 mm, -7 mm]]) }
