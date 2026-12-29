@@ -9,31 +9,52 @@ part "Foot" {
   param tall: length = 40 mm in 30..50 mm "Leg's end above the floor"
   param out: length = 12 mm in 6..18 mm "Middle of the sole, out from the leg's end"
   param sole: length = 20 mm in 16..30 mm "Sole length"
-  param ankle_w: length = 10.2 mm in 9..16 mm "Ankle width"
-  param thick: length = 9.8 mm in 9.4..14 mm "Thickness"
+  param heel_cut: length = 2.4 mm in 1..4 mm "Sole shorter at the heel"
+  param ankle_w: length = 10.4 mm in 9..16 mm "Ankle width near the sole"
+  param ankle_mid: length = 10.8 mm in 9..16 mm "Ankle width halfway up"
+  param thick: length = 8.6 mm in 8..14 mm "Thickness at the sole"
+  param flare: angle = 1.8 deg in 0..4 deg "Thickening toward the leg"
+  param rim_w: length = 14.6 mm in 12..20 mm "Rim around the leg's hole"
 
   // why: it stands the rocket this much higher, so that in a hard drop the legs have room to bend before the motor's tip reaches the floor. It takes the place of foam blocks.
   // why: a foot that hits the floor and slides gets pushed up and inward. The ankle leans that way, so the push runs along it instead of folding it. It's light, because a heavy foot makes the first knock harder for the motor's mount.
+  // why: the user asked for a round hole, so it prints standing on the end that the leg goes into. Its layers then cross the ankle, which is weaker, so it's thickest where the leg ends, and slimmer toward the sole.
   // The leg's axis ends above the origin, at the height `tall`, and rises toward -X.
   let u = [-sin(lean), cos(lean)]
   let n = [cos(lean), sin(lean)]
   let up = [-sin(lean), 0, cos(lean)]
   let on_leg = formula(s, h, is: [s * u[0] + h * n[0], tall + s * u[1] + h * n[1]])
-  let half = tube_d / 2 + 2.2 mm
+  let half = tube_d / 2 + 2.4 mm
   // A place on the ankle: z up from the floor, w out from its middle line, which runs from the sole to the leg's end.
   let ankle = formula(z, w, is: [out - (out + 1 mm) * z / (tall + 2 mm) + w, z])
   let w = ankle_w / 2 * 1.05
-  sketch side on xz(-thick / 2) {
-    outline = path([out - sole / 2 + 1.5 mm, 0], line([out + sole / 2 - 1.5 mm, 0]), arc([out + sole / 2 - 0.6 mm, 2.8 mm], radius: 1.7 mm, way: ccw), spline([ankle(11 mm, w), ankle(tall * 0.6, w), on_leg(7 mm, half)], smooth: end), line(on_leg(22.6 mm, half)), arc(on_leg(23.6 mm, half - 1 mm), radius: 1 mm, way: ccw), line(on_leg(23.6 mm, 1 mm - half)), arc(on_leg(22.6 mm, -half), radius: 1 mm, way: ccw), line(on_leg(12 mm, -half)), spline([ankle(tall * 0.62, -w), ankle(11 mm, -w), [out - sole / 2 + 0.6 mm, 2.8 mm]], smooth: start), arc([out - sole / 2 + 1.5 mm, 0], radius: 1.7 mm, way: ccw))
+  let wm = ankle_mid / 2 * 1.05
+  let toe = out + sole / 2
+  // why: the heel is cut short so that it doesn't overhang by more than 45 degrees while it prints.
+  let heel = out - sole / 2 + heel_cut
+  sketch side on xz(-8 mm) {
+    outline = path([heel + 1.7 mm, 0], line([toe - 1.5 mm, 0]), arc([toe - 0.6 mm, 2.8 mm], radius: 1.7 mm, way: ccw), spline([ankle(11 mm, w), ankle(tall * 0.6, wm), on_leg(7 mm, half)], smooth: end), line(on_leg(23.6 mm, half)), line(on_leg(23.6 mm, -half)), line(on_leg(12 mm, -half)), spline([ankle(tall * 0.62, -wm), ankle(11 mm, -w), [heel, 1.7 mm]], smooth: both), arc([heel + 1.7 mm, 0], radius: 1.7 mm, way: ccw))
   }
-  blade = extrude(side, thick)
-  soft_edges = chamfer(edges(blade.start) + edges(blade.end), 0.8 mm)
+  blade = extrude(side, 16 mm)
+  let slim = formula(z, is: thick / 2 + z * tan(flare))
+  sketch front on yz { outline = polygon([[-slim(-1 mm), -1 mm], [slim(-1 mm), -1 mm], [slim(70 mm), 70 mm], [-slim(70 mm), 70 mm]]) }
+  sides = cut(front, outside: true)
+  soft_edges = chamfer(edges(sides.wall(outline.edge[1]), blade.sides) + edges(sides.wall(outline.edge[3]), blade.sides), 0.8 mm)
 
+  // A rim around the leg's hole. It holds the foot on the printer's bed.
   frame collar = place(origin: [on_leg(23.6 mm, 0)[0], 0, on_leg(23.6 mm, 0)[1]], z: up, x: [0, 1, 0])
+  frame rim_top = place(origin: [on_leg(22.6 mm, 0)[0], 0, on_leg(22.6 mm, 0)[1]], z: up, x: [0, 1, 0])
+  frame rim_end = place(origin: [on_leg(19.6 mm, 0)[0], 0, on_leg(19.6 mm, 0)[1]], z: up, x: [0, 1, 0])
+  sketch rim_plan on collar { rim = rect(rim_w, rim_w, corner: 4.5 mm) }
+  rim = extrude(rim_plan, 1 mm, down: true)
+  sketch rim_wide on rim_top { rim = rect(rim_w, rim_w, corner: 4.5 mm) }
+  sketch rim_slim on rim_end { rim = rect(11.6 mm, 2 * half - 0.4 mm, corner: 1.5 mm) }
+  rim_slope = loft([rim_wide, rim_slim])
   sketch bore_plan on collar { bore = circle(d: tube_d + 0.2 mm) }
   bore = cut(bore_plan, depth: 14.6 mm)
+  // The first layer spreads into the hole, so its edge is a little wider.
+  lead_in = chamfer(edges(bore, rim.start), 0.5 mm)
   frame seat = place(origin: [on_leg(9.4 mm, 0)[0], 0, on_leg(9.4 mm, 0)[1]], z: up, x: [0, 1, 0])
   frame on_floor = place(origin: [out, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  // why: it prints lying on its side, so that its layers run along it and a hard landing can't pull them apart.
-  frame print_bed = place(blade.start, at: [0, 0])
+  frame print_bed = place(rim.start, at: [on_leg(23.6 mm, 0)[0], 0, on_leg(23.6 mm, 0)[1]])
 }

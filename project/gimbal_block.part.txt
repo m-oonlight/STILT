@@ -16,6 +16,7 @@ part "Gimbal block" {
   param washer: length = 1 mm in 0..1.5 mm "Washers beside each bearing"
   param top: length = 9 mm in 8.4..10 mm "Block top, which is also the tilt stop"
   param stop: angle = 13.8 deg in 13.4..16.5 deg "Tilt where the stops touch"
+  param sag: length = 0.25 mm in 0..0.6 mm "Extra room at the top of sideways holes"
 
   use fork = part("fork.part")
   let face = span / 2 - horn_reach
@@ -122,10 +123,10 @@ part "Gimbal block" {
   left_web = extrude(left_web_plan, 11 mm)
 
   // Servo pockets, open at the front and at the right.
-  // why: the lower side of each pocket prints as a bridge, which sags a little, so it has 0.25 more room.
-  sketch pocket_a_plan on xz(face) { pocket = rect(servo_l, servo_w + 0.25 mm, center: [near_end - servo_l / 2, -0.125 mm], corner: 0.8 mm) }
+  // why: the lower side of each pocket prints as a bridge as long as the servo, which sags, so it has 0.5 more room.
+  sketch pocket_a_plan on xz(face) { pocket = rect(servo_l, servo_w + 0.5 mm, center: [near_end - servo_l / 2, -0.25 mm], corner: 0.8 mm) }
   pocket_a = cut(pocket_a_plan, depth: pocket)
-  sketch pocket_b_plan on yz(face) { pocket = rect(servo_l, servo_w + 0.25 mm, center: [servo_l / 2 - near_end, -drop - 0.125 mm], corner: 0.8 mm) }
+  sketch pocket_b_plan on yz(face) { pocket = rect(servo_l, servo_w + 0.5 mm, center: [servo_l / 2 - near_end, -drop - 0.25 mm], corner: 0.8 mm) }
   pocket_b = cut(pocket_b_plan, depth: pocket)
 
   // why: each servo's cable leaves at the shaft's end of the case, near its back. A groove lets the cable's rubber sleeve slide in with the servo. Behind it the hole is large enough for the plug, which goes through first.
@@ -141,11 +142,14 @@ part "Gimbal block" {
   cable_b = cut(cable_b_plan, depth: 13 mm - near_end)
 
   // Pivot screws run into nuts that sit deep behind the servos.
-  back_screw = hole(back_tip.end, at: [0, 0], d: 3.2 mm, depth: tip - floor_at - 1 mm)
-  left_screw = hole(left_tip.end, at: [0, -drop], d: 3.2 mm, depth: left_tip_at - floor_at - 1 mm)
-  sketch back_nut_plan on xz(-floor_at) { nut = ngon(6, across: 5.7 mm) }
+  // why: a hole that lies on its side sags a little at its top while it prints, so the screws' and nuts' holes are taller than wide. This part prints upside down, so the room is on their lower side.
+  sketch back_screw_plan on back_tip.end { screw = slot(from: [0, 0], to: [0, -sag], width: 3.2 mm) }
+  back_screw = cut(back_screw_plan, depth: tip - floor_at - 1 mm)
+  sketch left_screw_plan on left_tip.end { screw = slot(from: [0, -drop], to: [0, -drop - sag], width: 3.2 mm) }
+  left_screw = cut(left_screw_plan, depth: left_tip_at - floor_at - 1 mm)
+  sketch back_nut_plan on xz(-floor_at) { nut = ngon(6, across: 5.7 mm) + move(ngon(6, across: 5.7 mm), by: [0, -sag]) }
   back_nut = cut(back_nut_plan, depth: nut_floor - floor_at)
-  sketch left_nut_plan on yz(-floor_at) { nut = ngon(6, across: 5.7 mm, center: [0, -drop]) }
+  sketch left_nut_plan on yz(-floor_at) { nut = ngon(6, across: 5.7 mm, center: [0, -drop]) + ngon(6, across: 5.7 mm, center: [0, -drop - sag]) }
   left_nut = cut(left_nut_plan, depth: nut_floor - floor_at + fork.room)
 
   // Pilot holes for the servos' own small screws, four each.

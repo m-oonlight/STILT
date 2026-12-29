@@ -1,4 +1,4 @@
 {
- "title": "Moved force arrows put back",
- "reason": "Three strength tests of the leg hub showed wrong answers, because their loads had been moved or resized by accident."
+ "title": "Rounder holes when printed",
+ "reason": "Holes that lay on their side came out oval, so the feet now print with the leg's hole upright, and the sideways holes of three other parts have room for the sag."
 }

@@ -19,6 +19,7 @@ part "Leg hub" {
   param tie_w: length = 8 mm in 6..10 mm "Strip under the webs, width"
   param socket_w: length = 17 mm in 14..20 mm "Leg socket width at the mouth"
   param socket_long: length = 35 mm in 30..44 mm "Leg socket length"
+  param sag: length = 0.25 mm in 0..0.6 mm "Extra room at the top of sideways holes"
 
   // The leg's lean from upright comes from where the foot stands.
   let r0 = 36 mm
@@ -33,6 +34,8 @@ part "Leg hub" {
   let rr = rod_circle / 2
   let R = top_d / 2
   let bore = tube_d + slip
+  // why: a round hole that lies on its side or leans sags a little at its top while it prints, so each is this much taller than wide. This part prints upside down, so the room is on their lower side.
+  let tall_hole = formula(d, x, y, is: slot(from: [x, y], to: [x, y - sag], width: d))
   frame diag_a = place(origin: [0, 0, 0], z: [c45, -c45, 0], x: [c45, c45, 0])
   frame diag_b = place(origin: [0, 0, 0], z: [c45, c45, 0], x: [-c45, c45, 0])
 
@@ -138,13 +141,13 @@ part "Leg hub" {
 
   // Tubes: four upright for the body, four leaning for the legs. Each leg's bore is closed near its mouth, where it carries the bending.
   rod_holes = hole(bowl.top + block.start, at: ring(center: [0, 0], d: rod_circle, count: 4, start: 45 deg), d: bore, depth: 22 mm)
-  sketch leg_bore on mouth { hole = circle(d: bore) }
+  sketch leg_bore on mouth { hole = tall_hole(bore, 0, 0) }
   leg_hole = cut(leg_bore, from: 1.5 mm, depth: socket_long - 5.7 mm)
   leg_holes = spin(leg_hole, count: 4, about: z)
   sketch lead_in on mouth { hole = circle(d: bore + 0.8 mm) }
   leg_lead = cut(lead_in, depth: 1.5 mm)
   leg_leads = spin(leg_lead, count: 4, about: z)
-  sketch leg_grip on mouth { hole = circle(d: bore + 0.1 mm) }
+  sketch leg_grip on mouth { hole = circle(d: bore + 0.1 mm, center: [0, -0.1 mm]) }
   leg_end = cut(leg_grip, from: socket_long - 4.2 mm, depth: 7.6 mm)
   leg_ends = spin(leg_end, count: 4, about: z)
 
@@ -160,7 +163,7 @@ part "Leg hub" {
   sketch slit_end_plan on slit_end { round_end = circle(d: 2.8 mm) }
   slit_end_hole = cut(slit_end_plan, depth: 22 mm)
   slit_end_holes = spin(slit_end_hole, count: 4, about: z)
-  sketch screw_plan on diag_a { screw = circle(d: 3.3 mm, center: [pr, pz]) }
+  sketch screw_plan on diag_a { screw = tall_hole(3.3 mm, pr, pz) }
   screw_hole = cut(screw_plan, depth: 40 mm, both: true)
   screw_holes = spin(screw_hole, count: 4, about: z)
   frame head_side = place(origin: off(17 mm), z: [c45, -c45, 0], x: [0, 0, 1])
@@ -168,7 +171,7 @@ part "Leg hub" {
   head_seat = cut(head_plan, depth: 9.5 mm)
   head_seats = spin(head_seat, count: 4, about: z)
   frame nut_far = place(origin: off(-17 mm), z: [-c45, c45, 0], x: [0, 0, 1])
-  sketch nut_plan on nut_far { nut = ngon(6, across: 5.7 mm) + polygon([[-3.2 mm, 0], [4 mm, 0], [4 mm, 9 mm], [1.8 mm, 8.4 mm]]) }
+  sketch nut_plan on nut_far { nut = ngon(6, across: 5.7 mm) + move(ngon(6, across: 5.7 mm), by: [-sag, 0]) + polygon([[-3.2 mm, 0], [4 mm, 0], [4 mm, 9 mm], [1.8 mm, 8.4 mm]]) }
   nut_trap = cut(nut_plan, depth: 11 mm)
   nut_traps = spin(nut_trap, count: 4, about: z)
 
@@ -180,7 +183,8 @@ part "Leg hub" {
   sketch ring_way_plan on xz(ear_gap / 2 + 0.7 mm) { way = rect(6.6 mm, 16 mm, center: [0, -pivot_drop - 8 mm]) }
   ring_way = cut(ring_way_plan, depth: 1 mm)
   // Back ear: a flanged bearing drops in from inside, its screw goes in from outside.
-  sketch bearing_plan on back_ear.end { seat = circle(d: 10.1 mm, center: [0, -pivot_drop]) }
+  // why: the seat's top, as it prints, has 45-degree slopes and a short flat, so that it can't sag onto the bearing. Thrust pushes the bearing the other way.
+  sketch bearing_plan on back_ear.end { seat = move(circle(d: 10.1 mm) + polygon([[-3.55 mm, -3.55 mm], [-1.7 mm, -5.4 mm], [1.7 mm, -5.4 mm], [3.55 mm, -3.55 mm]]), by: [0, -pivot_drop]) }
   bearing_seat = cut(bearing_plan, depth: 3.1 mm)
   pivot_hole = hole(back_ear.start, at: [0, -pivot_drop], d: 7 mm, depth: ear_t + 1 mm)
 
