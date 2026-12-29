@@ -16,7 +16,7 @@ part "Gimbal block" {
   param washer: length = 1 mm in 0..1.5 mm "Washers beside each bearing"
   param top: length = 9 mm in 8.4..10 mm "Block top, which is also the tilt stop"
   param stop: angle = 13.8 deg in 13.4..16.5 deg "Tilt where the stops touch"
-  param sag: length = 0.25 mm in 0..0.6 mm "Extra room at the top of sideways holes"
+  param sag: length = 0.3 mm in 0.1..0.6 mm "Extra room at the top of sideways holes"
 
   use fork = part("fork.part")
   let face = span / 2 - horn_reach

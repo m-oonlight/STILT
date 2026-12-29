@@ -19,7 +19,7 @@ part "Leg hub" {
   param tie_w: length = 8 mm in 6..10 mm "Strip under the webs, width"
   param socket_w: length = 17 mm in 14..20 mm "Leg socket width at the mouth"
   param socket_long: length = 35 mm in 30..44 mm "Leg socket length"
-  param sag: length = 0.25 mm in 0..0.6 mm "Extra room at the top of sideways holes"
+  param sag: length = 0.3 mm in 0.1..0.6 mm "Extra room at the top of sideways holes"
 
   // The leg's lean from upright comes from where the foot stands.
   let r0 = 36 mm
@@ -147,7 +147,7 @@ part "Leg hub" {
   sketch lead_in on mouth { hole = circle(d: bore + 0.8 mm) }
   leg_lead = cut(lead_in, depth: 1.5 mm)
   leg_leads = spin(leg_lead, count: 4, about: z)
-  sketch leg_grip on mouth { hole = circle(d: bore + 0.1 mm, center: [0, -0.1 mm]) }
+  sketch leg_grip on mouth { hole = circle(d: bore + 0.2 mm, center: [0, -0.13 mm]) }
   leg_end = cut(leg_grip, from: socket_long - 4.2 mm, depth: 7.6 mm)
   leg_ends = spin(leg_end, count: 4, about: z)
 
@@ -163,7 +163,7 @@ part "Leg hub" {
   sketch slit_end_plan on slit_end { round_end = circle(d: 2.8 mm) }
   slit_end_hole = cut(slit_end_plan, depth: 22 mm)
   slit_end_holes = spin(slit_end_hole, count: 4, about: z)
-  sketch screw_plan on diag_a { screw = tall_hole(3.3 mm, pr, pz) }
+  sketch screw_plan on diag_a { screw = tall_hole(3.2 mm, pr, pz) }
   screw_hole = cut(screw_plan, depth: 40 mm, both: true)
   screw_holes = spin(screw_hole, count: 4, about: z)
   frame head_side = place(origin: off(17 mm), z: [c45, -c45, 0], x: [0, 0, 1])
@@ -184,7 +184,7 @@ part "Leg hub" {
   ring_way = cut(ring_way_plan, depth: 1 mm)
   // Back ear: a flanged bearing drops in from inside, its screw goes in from outside.
   // why: the seat's top, as it prints, has 45-degree slopes and a short flat, so that it can't sag onto the bearing. Thrust pushes the bearing the other way.
-  sketch bearing_plan on back_ear.end { seat = move(circle(d: 10.1 mm) + polygon([[-3.55 mm, -3.55 mm], [-1.7 mm, -5.4 mm], [1.7 mm, -5.4 mm], [3.55 mm, -3.55 mm]]), by: [0, -pivot_drop]) }
+  sketch bearing_plan on back_ear.end { seat = move(circle(d: 10.2 mm) + polygon([[-3.58 mm, -3.58 mm], [-1.71 mm, -5.45 mm], [1.71 mm, -5.45 mm], [3.58 mm, -3.58 mm]]), by: [0, -pivot_drop]) }
   bearing_seat = cut(bearing_plan, depth: 3.1 mm)
   pivot_hole = hole(back_ear.start, at: [0, -pivot_drop], d: 7 mm, depth: ear_t + 1 mm)
 

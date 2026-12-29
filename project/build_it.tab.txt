@@ -101,7 +101,7 @@
  "tools": [
   "3D printer that can print PETG, such as the A1 mini",
   "Fine hacksaw",
-  "Loose 6 mm drill bit",
+  "Loose 6 mm and 3 mm drill bits",
   "2 mm drill bit, turned by hand, and tweezers",
   "Dust mask and safety glasses",
   "Ruler, or better, calipers",
@@ -127,7 +127,7 @@
   },
   {
    "title": "Print one foot as a test",
-   "note": "A leg tube should slide in by hand without wobbling.\nIf it's tight, raise \"Extra room for the tubes\" on the leg hub before you print the rest."
+   "note": "Print it standing on the rim around its hole, with a brim. That way the hole comes out round.\nA leg tube should slide in by hand without wobbling. If it's tight, turn a loose 6 mm drill bit in the hole by hand.\nIf it still won't go in, raise \"Extra room for the tubes\" on the leg hub before you print the rest.\nDon't use feet that were printed lying on their side. Their holes come out oval."
   }
  ],
  "making": [
@@ -150,7 +150,7 @@
    "steps": [
     {
      "title": "Print the frame in PETG",
-     "note": "Not PLA: it softens near a warm motor or in a hot car.\nNo supports. Keep the walls and infill that the file sets. They carry the strength.\nTurn on a brim for the body tube and both nose halves: they stand on a thin edge.",
+     "note": "Not PLA: it softens near a warm motor or in a hot car.\nNo supports. Keep the walls and infill that the file sets. They carry the strength.\nTurn on a brim for the feet, the body tube and both nose halves: they stand on a small rim or a thin edge.\nPut the feet on one plate. Four together take about 2 hours, and one alone takes about 1.",
      "by": "print"
     },
     {
@@ -160,7 +160,7 @@
     },
     {
      "title": "Clean out the holes",
-     "note": "Turn the 6 mm bit by hand in every rod and tube hole until they slide in.\nTry a nut in every pocket."
+     "note": "Turn the 6 mm bit by hand in every rod and tube hole until they slide in.\nTurn the 3 mm bit through the M3 screw holes. The screws have to slide through, or they can't pull anything tight.\nIn the leg hub, the motor fork and the servo block, holes that lay on their side are a little taller than wide, and the bearings' seats have a flat top. That's room for plastic that sags while it prints. Shave off only what still hangs in the way.\nTry a nut in every pocket."
     }
    ]
   }
@@ -463,7 +463,7 @@
   },
   {
    "title": "Push in the three bearings",
-   "note": "The wide lip stays outside the hole each time.\nOne goes in the hub's back ear and one in the fork's left arm, both from the inside. The third goes in the middle of the fork's plate, from below.",
+   "note": "The wide lip stays outside the hole each time.\nOne goes in the hub's back ear and one in the fork's left arm, both from the inside. The third goes in the middle of the fork's plate, from below.\nA narrow gap at the flat side of the first two holes is meant to be there.",
    "moves": [
     {
      "on": "hub",
@@ -2325,7 +2325,7 @@
   },
   {
    "title": "After a crash",
-   "note": "Press Cross, and wait until both propellers have stopped. Unplug the battery first, take the body tube off and look at it. If it's dented, puffy or warm, put it outside on concrete and don't use it again.\nTurn both shafts by hand: they should run true and quiet. Look along every blade edge. Never fly or glue a cracked one.\nFlex each leg. Look for white lines or cracks in the feet, in the hub around the legs, where the motor's mount hangs from it, in the fork, in the deck and in the two white servo arms. Wiggle the motor: nothing should rattle.\nSwap whatever is cracked.\nThen repeat \"Check every direction\" without propellers, before the next run.",
+   "note": "Press Cross, and wait until both propellers have stopped. Unplug the battery first, take the body tube off and look at it. If it's dented, puffy or warm, put it outside on concrete and don't use it again.\nTurn both shafts by hand: they should run true and quiet. Look along every blade edge. Never fly or glue a cracked one.\nFlex each leg. Look for white lines or cracks across the ankles of the feet, in the hub around the legs, where the motor's mount hangs from it, in the fork, in the deck and in the two white servo arms. Wiggle the motor: nothing should rattle.\nSwap whatever is cracked.\nThen repeat \"Check every direction\" without propellers, before the next run.",
    "show": [
     "battery",
     "motor",

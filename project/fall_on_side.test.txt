@@ -13,11 +13,11 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d15aghx42166136261@3;axis=z;parts=067zc,3,2 155qd,4,4 1y3aj,2,2 2exv5,1,0 4h9r5,2,2 4iv5w,4,4 54xfu,38,12 593qj,1,1 6bgmv,1,0 991gl,1,0 c3dxe,1,0 cie9w,4,0 czyni,35,12 dybfw,1,1 fqe4j,1,0 gr9li,1,0 i0q8d,1,0 j9qso,1,1 mmu5r,1,0 npji3,1,0 nz8hs,1,0 ow00m,4,4 p1bpw,1,0 sng46,1,0 stak5,1,0 tp2r7,1,0 v3fcz,2,0 x7wfd,1,0 xkx4e,1,0;067zc:contact=-52.1,52.1,-27.8,-5.8,-23.8,5.8 -52.1,52.1,-5.8,23,5.8,27 -37.2,43,-37.2,-30.8,-34.8,-19.3;155qd:contact=-52.1,52.1,-23.3,-23.3,14.9,14.9,-14.9,-14.9,23.3,23.3 -52.1,52.1,-23.3,-23.3,14.9,14.9,-14.9,-14.9,23.3,23.3 -37.2,43,21,21,21,21,43,43,43,43;1y3aj:contact=-52.1,52.1,-19.1,19.7,19.1,24.4 -52.1,52.1,-24.4,-19.1,-19.7,19.1 -37.2,43,-37.2,-37.2,-21.4,-5.9;4h9r5:contact=-52.1,52.1,-22,-9.7,10,22.6 -52.1,52.1,-22.6,-10,9.7,22 -37.2,43,-37.2,-30.9,-34.6,-19.1;4iv5w:contact=-52.1,52.1,-23.8,-23.3,-3.5,-3.5,-23.3,-22.8,3.5,3.5 -52.1,52.1,-3.5,-3.5,22,22.5,3.5,3.5,22.5,23 -37.2,43,-37.2,-37.2,-28.5,-28.5,-37,-37,-21.5,-21.5;54xfu:contact=-52.1,52.1,-32.4,0,4.8,32.4 -52.1,52.1,-32.4,-8,-3.9,32.4 -37.2,43,-37.2,-9.9,-4.4,39.7;593qj:contact=-52.1,52.1,-30.4,30.4 -52.1,52.1,-24,24 -37.2,43,43,43;czyni:contact=-52.1,52.1,-33.8,-3.1,8,33.8 -52.1,52.1,-33.8,-12.8,-0.4,33.8 -37.2,43,-37.2,-9.3,-5.1,39.3;dybfw:contact=-52.1,52.1,-30.3,29.5 -52.1,52.1,-20.5,20.5 -37.2,43,-37.2,-22.4;j9qso:contact=-52.1,52.1,-31.5,31.5 -52.1,52.1,-19.5,22.8 -37.2,43,-37.2,-16;ow00m:contact=-52.1,52.1,-52.1,-52.1,20.4,20.5,-20.5,-20.4,52.1,52.1 -52.1,52.1,-52.1,-52.1,20.4,20.5,-20.5,-20.4,52.1,52.1 -37.2,43,-37.2,-37.2,-37.2,-37.2,31.2,31.2,31.2,31.2;593qj:material=PETG;battery.mass + motor.mass + hub.mass + block.mass + fork.mass + deck.mass + body_tube.mass + nose.mass + nose_tip.mass + board.mass + servo_bec.mass + flight_board.mass + legs.mass + feet.mass @ battery.mass:g1:139 motor.mass:g1:170 hub.mass:g1:156.486 block.mass:g1:31.27758 fork.mass:g1:22.7721 deck.mass:g1:29.68329 body_tube.mass:g1:49.47539 nose.mass:g1:33.7905 nose_tip.mass:g1:18.387 board.mass:g1:22.12258 servo_bec.mass:g1:14 flight_board.mass:g1:17 legs.mass:g1:38.95279 feet.mass:g1:33.21434 @ battery.mass+motor.mass+hub.mass+block.mass+fork.mass+deck.mass+body_tube.mass+nose.mass+nose_tip.mass+board.mass+servo_bec.mass+flight_board.mass+legs.mass+feet.mass=776.1616;(2.75 mm - body_tube.slot_w / 2) * (36.3 mm - body_tube.pad_x) * 2 * 53.7 MPa @ body_tube.slot_w:mm1:4.5 body_tube.pad_x:mm1:33.6 @ (2.75-body_tube.slot_w/2)*(36.3-body_tube.pad_x)*2*53.7=144.99;main.foot_r @ main.foot_r:mm1:352 @ main.foot_r=352;main.hub_z @ main.hub_z:mm1:268.5 @ main.hub_z=268.5;main.tube_long + nose.long @ main.tube_long:mm1:126 nose.long:mm1:250 @ main.tube_long+nose.long=376;main.ankle @ main.ankle:mm1:40 @ main.ankle=40;ow00m:layout=9500,189.2,0,0,-96.9,104.2,104.2,80.2;cie9w:layout=10100,352.3,0,0,-239.3,104.2,104.2,80.2;155qd:layout=3750,27,0,0,99.6,104.2,104.2,80.2;j9qso:layout=2660,0,0,1.6,-32.8,104.2,104.2,80.2;dybfw:layout=2450,0,-0.4,0,-42.2,104.2,104.2,80.2;1y3aj:layout=1460,17.4,11,-11,-32.7,104.2,104.2,80.2;067zc:layout=397,22.3,-8.6,8.3,-42.2,104.2,104.2,80.2;2exv5:layout=3810,0,0,0,-105.3,104.2,104.2,80.2;gr9li:layout=5800,0,0,3,117.4,104.2,104.2,80.2;tp2r7:layout=4780,0,0,0,168.4,104.2,104.2,80.2;6bgmv:layout=10400,0,0,0,230.4,104.2,104.2,80.2;x7wfd:layout=9570,0,0,0,351.1,104.2,104.2,80.2;fqe4j:layout=7430,0,0,0,461,104.2,104.2,80.2;stak5:layout=2550,0,0,0,214.9,104.2,104.2,80.2;sng46:layout=987,0,3,-5,90.4,104.2,104.2,80.2;mmu5r:layout=1080,0,0,10.5,83.5,104.2,104.2,80.2;making=1m5gbqt;weighed=1xnjnhl,jbqc2c 12p7nc8,1o5yncp wc82t4,1hebked 1drnplx,jbqc2c 1b6o3ot,1pwshzv muy8vg,qhhciq e3id99,jbqc2c lwip1w,jbqc2c zwxkc8,1pwshzv 15xkqzp,1pwshzv xpjacv,1pwshzv 102t6c8,qhhciq gb2uyp,qhhciq xo3kus,qhhciq;#=q50qr6",
-  "touches": "0=1;0:593qj=1;1=1;1:ow00m=1;2=1;2:ow00m=1;3=1;3:ow00m=1;4=1;4:ow00m=1;5=1;5:ow00m=1;6=1;6:ow00m=1;7=1;7:155qd=1;8=0.61;8:067zc=0.51;9=0.85;9:1y3aj=0.85;10=0;11=0",
+  "loads": "source=du1j132166136261@3;axis=z;parts=067zc,3,2 155qd,4,4 1y3aj,2,2 2exv5,1,0 4h9r5,2,2 4iv5w,4,4 54xfu,38,12 593qj,1,1 6bgmv,1,0 991gl,1,0 c3dxe,1,0 cie9w,4,0 czyni,35,12 dybfw,1,1 fqe4j,1,0 gr9li,1,0 i0q8d,1,0 j9qso,1,1 mmu5r,1,0 npji3,1,0 nz8hs,1,0 ow00m,4,4 p1bpw,1,0 sng46,1,0 stak5,1,0 tp2r7,1,0 v3fcz,2,0 x7wfd,1,0 xkx4e,1,0;067zc:contact=-52.1,52.1,-27.8,-5.8,-23.8,5.8 -52.1,52.1,-5.8,23,5.8,27 -37.2,43,-37.2,-30.8,-34.8,-19.3;155qd:contact=-52.1,52.1,-23.3,-23.3,14.9,14.9,-14.9,-14.9,23.3,23.3 -52.1,52.1,-23.3,-23.3,14.9,14.9,-14.9,-14.9,23.3,23.3 -37.2,43,21,21,21,21,43,43,43,43;1y3aj:contact=-52.1,52.1,-19.1,19.7,19.1,24.4 -52.1,52.1,-24.4,-19.1,-19.7,19.1 -37.2,43,-37.2,-37.2,-21.4,-5.9;4h9r5:contact=-52.1,52.1,-22,-9.7,10,22.6 -52.1,52.1,-22.6,-10,9.7,22 -37.2,43,-37.2,-30.9,-34.6,-19.1;4iv5w:contact=-52.1,52.1,-23.8,-23.3,-3.5,-3.5,-23.3,-22.8,3.5,3.5 -52.1,52.1,-3.5,-3.5,22,22.5,3.5,3.5,22.5,23 -37.2,43,-37.2,-37.2,-28.5,-28.5,-37,-37,-21.5,-21.5;54xfu:contact=-52.1,52.1,-32.4,0,4.8,32.4 -52.1,52.1,-32.4,-8,-3.9,32.4 -37.2,43,-37.2,-9.9,-4.4,39.7;593qj:contact=-52.1,52.1,-30.4,30.4 -52.1,52.1,-24,24 -37.2,43,43,43;czyni:contact=-52.1,52.1,-33.8,-3.1,8,33.8 -52.1,52.1,-33.8,-12.8,-0.4,33.8 -37.2,43,-37.2,-9.3,-5.1,39.3;dybfw:contact=-52.1,52.1,-30.3,29.5 -52.1,52.1,-20.5,20.5 -37.2,43,-37.2,-22.4;j9qso:contact=-52.1,52.1,-31.5,31.5 -52.1,52.1,-19.5,22.8 -37.2,43,-37.2,-16;ow00m:contact=-52.1,52.1,-52.1,-52.1,20.4,20.5,-20.5,-20.4,52.1,52.1 -52.1,52.1,-52.1,-52.1,20.4,20.5,-20.5,-20.4,52.1,52.1 -37.2,43,-37.2,-37.2,-37.2,-37.2,31.2,31.2,31.2,31.2;593qj:material=PETG;battery.mass + motor.mass + hub.mass + block.mass + fork.mass + deck.mass + body_tube.mass + nose.mass + nose_tip.mass + board.mass + servo_bec.mass + flight_board.mass + legs.mass + feet.mass @ battery.mass:g1:139 motor.mass:g1:170 hub.mass:g1:156.098 block.mass:g1:30.92144 fork.mass:g1:22.75673 deck.mass:g1:29.68329 body_tube.mass:g1:49.47539 nose.mass:g1:33.7905 nose_tip.mass:g1:18.387 board.mass:g1:22.12258 servo_bec.mass:g1:14 flight_board.mass:g1:17 legs.mass:g1:38.95279 feet.mass:g1:37.06397 @ battery.mass+motor.mass+hub.mass+block.mass+fork.mass+deck.mass+body_tube.mass+nose.mass+nose_tip.mass+board.mass+servo_bec.mass+flight_board.mass+legs.mass+feet.mass=779.2516;(2.75 mm - body_tube.slot_w / 2) * (36.3 mm - body_tube.pad_x) * 2 * 53.7 MPa @ body_tube.slot_w:mm1:4.5 body_tube.pad_x:mm1:33.6 @ (2.75-body_tube.slot_w/2)*(36.3-body_tube.pad_x)*2*53.7=144.99;main.foot_r @ main.foot_r:mm1:352 @ main.foot_r=352;main.hub_z @ main.hub_z:mm1:268.5 @ main.hub_z=268.5;main.tube_long + nose.long @ main.tube_long:mm1:126 nose.long:mm1:250 @ main.tube_long+nose.long=376;main.ankle @ main.ankle:mm1:40 @ main.ankle=40;ow00m:layout=9500,189.2,0,0,-96.9,104.2,104.2,80.2;cie9w:layout=10800,351.4,0,0,-238.2,104.2,104.2,80.2;155qd:layout=3750,27,0,0,99.6,104.2,104.2,80.2;j9qso:layout=2660,0,0,1.6,-32.8,104.2,104.2,80.2;dybfw:layout=2450,0,-0.4,0,-42.2,104.2,104.2,80.2;1y3aj:layout=1460,17.4,11,-11,-32.7,104.2,104.2,80.2;067zc:layout=397,22.3,-8.6,8.3,-42.2,104.2,104.2,80.2;2exv5:layout=3810,0,0,0,-105.3,104.2,104.2,80.2;gr9li:layout=5800,0,0,3,117.4,104.2,104.2,80.2;tp2r7:layout=4780,0,0,0,168.4,104.2,104.2,80.2;6bgmv:layout=10400,0,0,0,230.4,104.2,104.2,80.2;x7wfd:layout=9570,0,0,0,351.1,104.2,104.2,80.2;fqe4j:layout=7430,0,0,0,461,104.2,104.2,80.2;stak5:layout=2550,0,0,0,214.9,104.2,104.2,80.2;sng46:layout=987,0,3,-5,90.4,104.2,104.2,80.2;mmu5r:layout=1080,0,0,10.5,83.5,104.2,104.2,80.2;making=1fecpya;weighed=1xnjnhl,jbqc2c 12p7nc8,1o5yncp wc82t4,7yjdtp 1drnplx,jbqc2c 1b6o3ot,1pwshzv muy8vg,qhhciq e3id99,jbqc2c lwip1w,jbqc2c zwxkc8,1pwshzv 15xkqzp,1pwshzv xpjacv,1pwshzv 102t6c8,qhhciq gb2uyp,qhhciq xo3kus,qhhciq;#=g02h7l",
+  "touches": "0=1;0:593qj=1;1=1;1:ow00m=1;2=1;2:ow00m=1;3=1;3:ow00m=1;4=1;4:ow00m=1;5=1;5:ow00m=1;6=1;6:ow00m=1;7=1;7:155qd=1;8=0.63;8:067zc=0.51;9=0.85;9:1y3aj=0.85;10=0;11=0",
   "strength": "formed=",
-  "answer": "source=d15aghx42166136261@3;axis=z;solid=1152122840;strength=2915762355;up=[0,0,1];asked=401914323;seconds=40",
-  "edges": "1b2tuj5=none;dfhecj=none;1unap21=none;1030j0y=none;9tscw2=none;dzq8l9=none;1eapfe0=none;fh9g90=x 0~0 -22.19~22.19 near min0:3.54 max1:0,y 0~0 -22.19~22.19 near max0:0 max0:0,z 32~32 21~43 near min2:37.6 min:21|web_b flat [0.71,0.71,0] from [3.54,-15.25,4.5] to [18.78,0,37.6] 0t7z-s0yb-116-du7b-k@3-@agzz|web_b flat [0.71,0.71,0] from [-15.25,3.54,4.5] to [0,18.78,37.6] 0t7z-o4ff-116-qyir-k@3-@agzz|strips flat [0,0,-1] from [3.54,-11.95,37.6] to [18.21,11.95,37.6] 0t7z-b7ig-11-r062-hso1-k@3-@l8v1;1v0v4yy=none;ceuq5t=none"
+  "answer": "source=du1j132166136261@3;axis=z;solid=1552141519;strength=2915762355;up=[0,0,1];asked=630519156;seconds=41",
+  "edges": "1b2tuj5=none;98cees=x 263.75~263.75 20.86~46.46 near max:46.46 max:46.46,y 263.75~263.75 20.86~46.46 near max:46.46 max:46.46,z -268.5~-268.5 3.29~31.45 near min:3.29 min:3.29;dhmkaz=x 263.75~263.75 20.86~46.46 near max:46.46 max:46.46,y -263.75~-263.75 -46.46~-20.86 near min:-46.46 min:-46.46,z -268.5~-268.5 3.29~31.45 near min:3.29 min:3.29;1pagm51=x 171.2~171.2 20.86~46.46 near max:46.46 max:46.46,y 171.2~171.2 20.86~46.46 near max:46.46 max:46.46,z -143.4~-143.4 3.29~31.45 near min:3.29 min:3.29;3ng8mw=x 171.2~171.2 20.86~46.46 near max:46.46 max:46.46,y -171.2~-171.2 -46.46~-20.86 near min:-46.46 min:-46.46,z -143.4~-143.4 3.29~31.45 near min:3.29 min:3.29;1guoib2=x -171.2~-171.2 -46.46~-20.86 near min:-46.46 min:-46.46,y 171.2~171.2 20.86~46.46 near max:46.46 max:46.46,z -143.4~-143.4 3.29~31.45 near min:3.29 min:3.29;190vq51=x -171.2~-171.2 -46.46~-20.86 near min:-46.46 min:-46.46,y -171.2~-171.2 -46.46~-20.86 near min:-46.46 min:-46.46,z -143.4~-143.4 3.29~31.45 near min:3.29 min:3.29;fh9g90=x 0~0 -22.19~22.19 near min0:3.54 max1:0,y 0~0 -22.19~22.19 near max0:0 max0:0,z 32~32 21~43 near min2:37.6 min:21|web_b flat [0.71,0.71,0] from [3.54,-15.25,4.5] to [18.78,0,37.6] 0t7z-s0yb-116-du7b-@agzz|web_b flat [0.71,0.71,0] from [-15.25,3.54,4.5] to [0,18.78,37.6] 0t7z-o4ff-116-qyir-@agzz|strips flat [0,0,-1] from [3.54,-11.95,37.6] to [18.21,11.95,37.6] 0t7z-b7ig-11-r062-hso1-@l8v1;wqra84=x 0~0 -5.1~5.1 middle min:-5.1 max:5.1,y 0~0 -29~27.1 middle min0:24 min1:-24,z -25~-25 -30.45~-19.9 middle max:-19.9 min:-30.45|back_ear flat [0,-1,0] from [-14.36,24,-37.25] to [14.36,24,-2.17] 0t7z-lpm3-56-k@3-@8t2e|front_ear flat [0,1,0] from [-14.36,-24,-36.8] to [14.36,-24,-2.17] 0t7z-lpm3-53-k@3-@t7v1;ceuq5t=none"
  },
  "partBox": [
   [-52.1,-52.1,-37.25],
@@ -48,8 +48,9 @@
   {
    "name": "Lower foot 1",
    "faces": [
-    "leg_hole hole [-0.55,-0.55,0.63] from [25.18,25.18,3.53] to [46.46,46.46,26.52] 0t7z-lpm3-116-@ntg7",
-    "leg_end hole [-0.55,-0.55,0.63] from [20.96,20.96,21.91] to [30.39,30.39,31.51] 0t7z-lpm3-148-@q5o2"
+    "leg_hole concave [-0.55,-0.55,0.63] from [25.57,25.57,5.94] to [46.46,46.46,26.52] 0t7z-5uij-65-fnow-@cxw6",
+    "leg_hole concave [-0.55,-0.55,0.63] from [25.04,25.04,3.29] to [45.93,45.93,24.13] 0t7z-m3x4-65-c2jz-@e0ht",
+    "leg_end hole [-0.55,-0.55,0.63] from [20.86,20.86,21.77] to [30.38,30.38,31.45] 0t7z-lpm3-149-@q5o2"
    ],
    "through": ["263.75 mm","263.75 mm","-268.5 mm"],
    "force": ["-17.72 N",0,"-17.64 N"],
@@ -58,8 +59,9 @@
   {
    "name": "Lower foot 4",
    "faces": [
-    "leg_holes hole [-0.55,0.55,0.63] from [25.18,-46.46,3.53] to [46.46,-25.18,26.52] 0t7z-lpm3-116-@j3rr",
-    "leg_ends hole [-0.55,0.55,0.63] from [20.96,-30.39,21.91] to [30.39,-20.96,31.51] 0t7z-lpm3-148-@i5cv"
+    "leg_holes concave [-0.55,0.55,0.63] from [25.57,-46.46,5.94] to [46.46,-25.57,26.52] 0t7z-10xk-65-3htb-@bn2u",
+    "leg_holes concave [-0.55,0.55,0.63] from [25.04,-45.93,3.29] to [45.93,-25.04,24.13] 0t7z-o4ff-65-3y0i-@ottt",
+    "leg_ends hole [-0.55,0.55,0.63] from [20.86,-30.38,21.77] to [30.38,-20.86,31.45] 0t7z-lpm3-149-@i5cv"
    ],
    "through": ["263.75 mm","-263.75 mm","-268.5 mm"],
    "force": ["-17.72 N",0,"-17.64 N"],
@@ -68,8 +70,9 @@
   {
    "name": "Lower leg 1",
    "faces": [
-    "leg_hole hole [-0.55,-0.55,0.63] from [25.18,25.18,3.53] to [46.46,46.46,26.52] 0t7z-lpm3-116-@ntg7",
-    "leg_end hole [-0.55,-0.55,0.63] from [20.96,20.96,21.91] to [30.39,30.39,31.51] 0t7z-lpm3-148-@q5o2"
+    "leg_hole concave [-0.55,-0.55,0.63] from [25.57,25.57,5.94] to [46.46,46.46,26.52] 0t7z-5uij-65-fnow-@cxw6",
+    "leg_hole concave [-0.55,-0.55,0.63] from [25.04,25.04,3.29] to [45.93,45.93,24.13] 0t7z-m3x4-65-c2jz-@e0ht",
+    "leg_end hole [-0.55,-0.55,0.63] from [20.86,20.86,21.77] to [30.38,30.38,31.45] 0t7z-lpm3-149-@q5o2"
    ],
    "through": ["171.2 mm","171.2 mm","-143.4 mm"],
    "force": ["2.523 N",0,"1.861 N"],
@@ -79,8 +82,9 @@
   {
    "name": "Lower leg 4",
    "faces": [
-    "leg_holes hole [-0.55,0.55,0.63] from [25.18,-46.46,3.53] to [46.46,-25.18,26.52] 0t7z-lpm3-116-@j3rr",
-    "leg_ends hole [-0.55,0.55,0.63] from [20.96,-30.39,21.91] to [30.39,-20.96,31.51] 0t7z-lpm3-148-@i5cv"
+    "leg_holes concave [-0.55,0.55,0.63] from [25.57,-46.46,5.94] to [46.46,-25.57,26.52] 0t7z-10xk-65-3htb-@bn2u",
+    "leg_holes concave [-0.55,0.55,0.63] from [25.04,-45.93,3.29] to [45.93,-25.04,24.13] 0t7z-o4ff-65-3y0i-@ottt",
+    "leg_ends hole [-0.55,0.55,0.63] from [20.86,-30.38,21.77] to [30.38,-20.86,31.45] 0t7z-lpm3-149-@i5cv"
    ],
    "through": ["171.2 mm","-171.2 mm","-143.4 mm"],
    "force": ["2.523 N",0,"1.861 N"],
@@ -90,8 +94,9 @@
   {
    "name": "Upper leg 2",
    "faces": [
-    "leg_holes hole [0.55,-0.55,0.63] from [-46.46,25.18,3.53] to [-25.18,46.46,26.52] 0t7z-lpm3-116-@t3j5",
-    "leg_ends hole [0.55,-0.55,0.63] from [-30.39,20.96,21.91] to [-20.96,30.39,31.51] 0t7z-lpm3-148-@twrl"
+    "leg_holes concave [0.55,-0.55,0.63] from [-46.46,25.57,5.94] to [-25.57,46.46,26.52] 0t7z-n300-65-s9dd-@ea7w",
+    "leg_holes concave [0.55,-0.55,0.63] from [-45.93,25.04,3.29] to [-25.04,45.93,24.13] 0t7z-s0yb-65-j8t2-@xmoj",
+    "leg_ends hole [0.55,-0.55,0.63] from [-30.38,20.86,21.77] to [-20.86,30.38,31.45] 0t7z-lpm3-149-@twrl"
    ],
    "through": ["-171.2 mm","171.2 mm","-143.4 mm"],
    "force": ["2.523 N",0,"0.3922 N"],
@@ -101,8 +106,9 @@
   {
    "name": "Upper leg 3",
    "faces": [
-    "leg_holes hole [0.55,0.55,0.63] from [-46.46,-46.46,3.53] to [-25.18,-25.18,26.52] 0t7z-lpm3-116-@235c",
-    "leg_ends hole [0.55,0.55,0.63] from [-30.39,-30.39,21.91] to [-20.96,-20.96,31.51] 0t7z-lpm3-148-@hvqy"
+    "leg_holes concave [0.55,0.55,0.63] from [-46.46,-46.46,5.94] to [-25.57,-25.57,26.52] 0t7z-bt4j-65-g190-@5jc9",
+    "leg_holes concave [0.55,0.55,0.63] from [-45.93,-45.93,3.29] to [-25.04,-25.04,24.13] 0t7z-ahhc-65-8ur5-@mo0e",
+    "leg_ends hole [0.55,0.55,0.63] from [-30.38,-30.38,21.77] to [-20.86,-20.86,31.45] 0t7z-lpm3-149-@hvqy"
    ],
    "through": ["-171.2 mm","-171.2 mm","-143.4 mm"],
    "force": ["2.523 N",0,"0.3922 N"],
@@ -126,7 +132,10 @@
    "name": "Motor",
    "faces": [
     "horn_slots hole [0,1,0] from [-3.3,-29,-28.3] to [3.3,-24,-21.7] 0t7z-lpm3-221-@zy4u",
-    "bearing_seat hole [0,1,0] from [-5.05,24,-30.05] to [5.05,27.1,-19.95] 0t7z-lpm3-96-@djvp"
+    "bearing_seat hole [0,1,0] from [-5.1,24,-29.01] to [5.1,27.1,-19.9] 0t7z-lpm3-84-@djvp",
+    "bearing_seat flat [0.71,0,0.71] from [-3.15,24,-30.45] to [-1.71,27.1,-29.01] 0t7z-lpm3-141-@xdzi",
+    "bearing_seat flat [-0.71,0,0.71] from [1.71,24,-30.45] to [3.15,27.1,-29.01] 0t7z-lpm3-141-@qcbw",
+    "bearing_seat flat [0,0,1] from [-1.71,24,-30.45] to [1.71,27.1,-30.45] 0t7z-lpm3-100-@e6ml"
    ],
    "through": [0,0,"-25 mm"],
    "force": ["28.1 N",0,"-12.83 N"],

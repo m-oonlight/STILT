@@ -73,7 +73,7 @@ part "Motor fork" {
 
   // Left arm: a flanged bearing from inside, its screw from outside.
   // why: the seat's top has 45-degree slopes and a short flat, so that it can't sag onto the bearing while it prints. Thrust pushes the bearing the other way.
-  sketch bearing_plan on left_arm.end { seat = circle(d: 10.1 mm) + polygon([[-3.55 mm, 3.55 mm], [-1.7 mm, 5.4 mm], [1.7 mm, 5.4 mm], [3.55 mm, 3.55 mm]]) }
+  sketch bearing_plan on left_arm.end { seat = circle(d: 10.2 mm) + polygon([[-3.58 mm, 3.58 mm], [-1.71 mm, 5.45 mm], [1.71 mm, 5.45 mm], [3.58 mm, 3.58 mm]]) }
   bearing_seat = cut(bearing_plan, depth: 3.1 mm)
   pivot_hole = hole(left_arm.start, at: [0, 0], d: 7 mm, depth: arm_t + 1 mm)
 
