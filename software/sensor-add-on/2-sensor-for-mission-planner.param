@@ -1,0 +1,35 @@
+# STILT rocket, add-on. Load 1-rocket first. Load this only if you have added a downward sensor
+# (MicoAir MTF-01 or MTF-01P, on the plug marked TEL1).
+# If the sensor lets you choose its protocol, set it to Mav_APM first.
+# Load this file, restart the board, load it again, restart.
+SERIAL1_PROTOCOL,1
+SERIAL1_BAUD,115
+MAV2_OPTIONS,2
+FLOW_TYPE,5
+RNGFND1_TYPE,10
+RNGFND1_ORIENT,25
+RNGFND1_MIN,0.05
+RNGFND1_MAX,3
+# Height of the sensor above the floor while the rocket stands, in meters. Measure yours.
+RNGFND1_GNDCLR,0.14
+EK3_SRC1_VELXY,5
+EK3_SRC1_POSZ,2
+EK3_RNG_USE_HGT,70
+SURFTRAK_MODE,0
+# Holds its place more gently than ArduCopter's standard. In the simulator, the standard swung this rocket until it fell over.
+PSC_NE_POS_P,0.7
+PSC_NE_VEL_P,1
+PSC_NE_VEL_I,0.5
+PSC_NE_VEL_D,0.15
+# The mode that holds its place, and how gently it moves there.
+FLTMODE4,5
+LOIT_SPEED_MS,1
+LOIT_ACC_MAX_M,1
+LOIT_BRK_ACC_M,0.5
+LOIT_BRK_DELAY,0.3
+# The check that lands it when the downward sensor quits stays off until the board has a map position.
+# Any place that is not 0,0 will do; it isn't used for anything else here.
+AHRS_OPTIONS,16
+AHRS_ORIGIN_LAT,40
+AHRS_ORIGIN_LON,-100
+AHRS_ORIGIN_ALT,30

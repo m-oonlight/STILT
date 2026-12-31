@@ -7,16 +7,17 @@
 // The stage says how far along you are. It always starts at 1. You change it on the gamepad, while the rocket is
 // switched off, so there is nothing to upload: hold Create and one more button for 2 seconds.
 //   Create + Square   = 1, feet tied down: manual only, and too little power to take off
-//   Create + Triangle = 2, flying by hand, without the downward sensor: it holds the height and resists being pushed,
-//                          you hold the place
-//   Create + Circle   = 3, with the downward sensor working: it holds height and place
-// The gamepad's light then flashes: blue for 1, orange for 2, green for 3.
+//   Create + Triangle = 2, flying by hand: it holds the height by air pressure and resists being pushed, you hold the place
+// The gamepad's light then flashes: blue for 1, orange for 2.
 
 // ---- Settings you may change ----------------------------------------------------------------
 // Most power a fully squeezed R2 can ask for in manual mode. Hover is about 0.50.
 static const float POWER_LIMIT = 0.35f;
 // How far the sticks can lean or turn it, as a part of what ArduCopter allows (15 degrees).
 static const float STICK_LIMIT = 0.4f;
+// Nothing on this rocket looks at the floor. Only if you add a downward sensor one day, set this to true and upload again.
+// It unlocks stage 3, Create + Circle, green: holding height and place. The folder "sensor-add-on" says what else that needs.
+static const bool FLOOR_SENSOR = false;
 // ---------------------------------------------------------------------------------------------
 
 struct Pad {                    // one reading of the gamepad
@@ -68,7 +69,7 @@ class StiltLink {
     if (p.circle && wantArmed) landing = true;
 
     // Create and one more button, held for 2 s while it's switched off: the stage.
-    const int ask = !p.create || wantArmed || fcArmed || p.square + p.triangle + p.circle != 1 ? 0 : p.square ? 1 : p.triangle ? 2 : 3;
+    const int ask = !p.create || wantArmed || fcArmed || p.square + p.triangle + p.circle != 1 ? 0 : p.square ? 1 : p.triangle ? 2 : FLOOR_SENSOR ? 3 : 0;
     if (ask != asked) { asked = ask; askedAt = now; askUsed = false; }
     if (ask && !askUsed && now - askedAt >= 2000) { askUsed = true; stage = ask; style = ask == 1 ? MANUAL : HOLD; landing = false; stageAt = now ? now : 1; }
 

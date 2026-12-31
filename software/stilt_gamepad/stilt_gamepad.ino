@@ -10,8 +10,8 @@
 //
 // Pairing: hold PS + Create until the gamepad's light flashes fast.
 //
-// Create + Square, Triangle or Circle, held 2 s = stage 1, 2 or 3 (while it's off; see stilt_link.h)
-// Square = MANUAL style, Triangle = HOLD style (while it's off; HOLD needs stage 2 or 3)
+// Create + Square or Triangle, held 2 s = stage 1 or 2 (while it's off; see stilt_link.h)
+// Square = MANUAL style, Triangle = HOLD style (while it's off; HOLD needs stage 2)
 // Options, held 1 s = arm / disarm        Cross = STOP, at once, even in the air
 // Circle = land                           R2 = power in MANUAL, left stick up/down = height in HOLD
 // Right stick = lean, left stick left/right = turn
