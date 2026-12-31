@@ -196,8 +196,8 @@
    ]
   },
   {
-   "title": "Run both servos on the desk",
-   "note": "Set the servo regulator's jumper to 7.4 V. Solder its two input wires to the half of the XT60 that fits your battery, red to +, with heat-shrink on both.\nPlug the battery in through the smoke stopper, and measure 7.2 to 7.6 V at the regulator's output. Unplug it.\nThe signals come from the 5-pin plug marked PWM, on the flight controller's other side. The numbers printed there don't match the program: the upper servo's signal is at the pin marked CH7, and the lower one's at CH8. In the settings they're SERVO5 and SERVO6.\nCut a jumper wire in half. Solder one half to the 5-pin plug's wire for CH7 and the other to the one for CH8. Now both end in pins that fit the servos' plugs.\nTwo more jumper wires bring red and brown from the regulator's output to the servo. Solder the 5-pin plug's GND wire onto the brown one.\nConnect one servo at a time.\nThe 7.4 V must never touch either board, and don't use the plug there that's marked 12V.\nBattery in: the servo should center, then follow the right stick by a few degrees. The upper one follows left and right, the lower one forward and back. If it stays limp, it's on the wrong pin.\nLet go of the stick, unplug the battery, and don't turn the shaft after that.",
+   "title": "Test the servos' wires",
+   "note": "Do this without the flight controller. Leave the servo regulator's jumper on 5V for now.\nSolder its two thick wires to the half of the XT60 that fits your battery, red to +, and cover both joints.\nBattery in through the smoke stopper. Hold the regulator's plug with the metal clips up and the wires toward you. From the middle (+) to the right (−) it should read 4.8 to 5.3 V. Battery out.\nThe servos' cables are all black, with a white edge on one side. That one should be the signal, but a wrong guess can kill the flight controller, so test it.\nHold a servo's plug the same way up, with the white edge on the left. Join middle to middle and right to right with two jumper wires.\nBattery in: the white edge must read 0.3 V or less against −. If it doesn't, that servo stays away from the flight controller. Battery out, then test the other one.",
    "show": [
     "servo_a",
     "servo_b",
@@ -205,15 +205,25 @@
    ]
   },
   {
+   "title": "Run both servos on the desk",
+   "note": "The signals come from the 5-pin plug marked PWM, on the flight controller's other side. The numbers printed there don't match the program: the upper servo's signal is at the pin marked CH7, and the lower one's at CH8. In the settings they're SERVO5 and SERVO6.\nCut a jumper wire in half. Solder one half to the 5-pin plug's wire for CH7 and the other to the one for CH8. They go to the contacts with the white edge. Solder its GND wire onto the black jumper, and tape off the other two.\nBattery in with the 5-pin plug still out: none of its contacts may read more than 0.3 V against −. Battery out, then plug it in.\nUSB first, battery last, and one servo at a time. The regulator's voltage must never touch either board, and don't use the plug there that's marked 12V.\nThe servo should center, then follow the right stick by a few degrees. The upper one follows left and right, the lower one forward and back. If it stays limp, it's on the wrong pin.\nLet go of the stick, unplug the battery, and don't turn the shaft after that.",
+   "show": [
+    "flight_board",
+    "servo_a",
+    "servo_b",
+    "servo_bec"
+   ]
+  },
+  {
    "title": "Solder leads to the motor driver",
-   "note": "The stack's lower board has only bare pads, so the motor can't be tested without this. Don't use clips: they slip. Practice on scrap wire first.\nTurn the board so that its 8-pin plug is on the right. The battery pads are then on the left, + above −, and motor pads 3 and 4 are at the bottom. Go by the marks printed on it.\nSolder 15 cm of the thick red and black wire to the battery pads, leading off to the left, and their other ends to the XT60, beside the regulator's wires, red to +. The capacitor from the box goes on the same two pads, with its striped side on −.\nCut the six motor cables 15 cm (6 in) from the tip of the socket. Solder three to pads 4 and three to pads 3, leading down, and mark which are which. Keep these joints flat: the flight controller's plugs sit right above them.\nPads 1 and 2 stay empty, because the lead between the two boards crosses the numbers over.\nCheck with the multimeter that + and − aren't joined, and that no motor pad is joined to +, to − or to the pad beside it.\nThen cover the joints with electrical tape.",
+   "note": "The stack's lower board has only bare pads, so the motor can't be tested without this. Don't use clips: they slip. Practice on scrap wire first.\nTurn the board so that its 8-pin plug is on the right. The battery pads are then on the left, + above −, and motor pads 3 and 4 are at the bottom. Go by the marks printed on it.\nSolder 15 cm of the thick red and black wire to the battery pads, leading off to the left, and their other ends to the other XT60 half that fits your battery, from the stack's box, red to +. The capacitor from the box goes on the same two pads, with its striped side on −.\nCut the six motor cables 15 cm (6 in) from the tip of the socket. Solder three to pads 4 and three to pads 3, leading down, and mark which are which. Keep these joints flat: the flight controller's plugs sit right above them.\nPads 1 and 2 stay empty, because the lead between the two boards crosses the numbers over.\nCheck with the multimeter that + and − aren't joined, and that no motor pad is joined to +, to − or to the pad beside it.\nThen cover the joints with electrical tape.",
    "show": [
     "flight_board"
    ]
   },
   {
    "title": "Spin the motor without propellers",
-   "note": "Tape the motor's red ring down to something heavy, with both shafts clear. Wear safety glasses. Keep hair and sleeves away.\nJoin the two boards with the 8-pin lead from the box. It's only 3 cm long, so hold them as in the rocket, one above the other with both plugs on the same side. Its wires must run in the same order on both: a wrong order can put battery voltage on the processor. So check with the multimeter first. The motor driver's − should beep with G on the RC plug, and its + shouldn't beep with any pin there.\nPush the motor's plugs into the cables' sockets. The three wires that come out between the red posts, on the side of the red ring, go to the cables from pads 4. The other three go to those from pads 3.\nStand the flight controller on edge with its USB socket at the top, or it won't switch on.\nBattery in through the smoke stopper. If it trips right away or anything gets hot, unplug it and find the short.\nWait half a minute, then hold Options for a second: both shafts should turn slowly. Squeeze R2 a little, for 10 seconds at most. A hard squeeze can trip the smoke stopper too.\nPress Cross: they should stop at once. Then unplug the battery.",
+   "note": "Tape the motor's red ring down to something heavy, with both shafts clear. Wear safety glasses. Keep hair and sleeves away.\nJoin the two boards with the 8-pin lead from the box. It's only 3 cm long, so hold them as in the rocket, one above the other with both plugs on the same side. Its black wire must be at G on the flight controller and at − on the motor driver, with the red one beside it at V and +. The wrong way round can put battery voltage on the processor, so check with the multimeter first. The motor driver's − should beep with a gold ring in the flight controller's corner, and its + shouldn't.\nPush the motor's plugs into the cables' sockets. The three wires that come out between the red posts, on the side of the red ring, go to the cables from pads 4. The other three go to those from pads 3.\nStand the flight controller on edge with its USB socket at the top, or it won't switch on.\nBattery in through the smoke stopper. If it trips right away or anything gets hot, unplug it and find the short.\nWait half a minute, then hold Options for a second: both shafts should turn slowly. Squeeze R2 a little, for 10 seconds at most. A hard squeeze can trip the smoke stopper too.\nPress Cross: they should stop at once. Then unplug the battery.",
    "show": [
     "motor"
    ]
@@ -766,7 +776,7 @@
   },
   {
    "title": "Tie on the power parts",
-   "note": "First put the servo regulator's jumper on 7.4 V. Check it with the multimeter before a servo touches it.\nTake the wires off the XT60 again. It's the plug at the top here.\nThe fuse holder comes with its red wire in a loop. Cut that in the middle, so that each end has its own lead.\nThe regulator goes at the bottom, with its voltage jumper to the right. The fuse holder goes above it and the plug on top, with zip ties through the slots. Put a piece of double-sided foam tape under each: none of them is quite flat, and it keeps them from sliding under the ties.\nThe fuse holder's cap points forward. Its ties go over the round ends, not over the cap, so that you can open it and pull the fuse. The cap's strap is soft: the tie can sit beside its root or right on it. Leave the fuse out for now.",
+   "note": "First put the servo regulator's jumper on 7.4 V. Check it with the multimeter before a servo touches it.\nTake the wires off both XT60s again. One of them is the plug at the top here.\nThe fuse holder comes with its red wire in a loop. Cut that in the middle, so that each end has its own lead.\nThe regulator goes at the bottom, with its voltage jumper to the right. The fuse holder goes above it and the plug on top, with zip ties through the slots. Put a piece of double-sided foam tape under each: none of them is quite flat, and it keeps them from sliding under the ties.\nThe fuse holder's cap points forward. Its ties go over the round ends, not over the cap, so that you can open it and pull the fuse. The cap's strap is soft: the tie can sit beside its root or right on it. Leave the fuse out for now.",
    "moves": [
     {
      "on": "board",
@@ -1191,7 +1201,7 @@
   },
   {
    "title": "Connect the motor and servos",
-   "note": "Join the motor's plugs behind the hub, on the outside. Seen from the back, the three cables from pads 4 are on the right. They take the wires from between the motor's red posts. The three from pads 3 are on the left, for the other three wires.\nOne zip tie round the hub's back ear, just above the plugs, holds all six cables. It has to be about 15 cm (6 in) long, or two short ones joined. Then push the motor by hand as far as it goes each way. No wire may get tight, and none may come near the propellers.\nThe upper servo's cable comes up behind the block, and the lower one's in front, to the right of the upper servo. Leave each a small loop, and tilt the block both ways: nothing may pull or get pinched.\nThe servos' plugs and the regulator's are all sockets. So cut them off, solder red and brown to the regulator's output, and put heat-shrink on each joint.\nThe signal wires go to a 5-pin lead in the PWM plug: upper servo to CH7, lower servo to CH8. Tape off its other three wires.",
+   "note": "Join the motor's plugs behind the hub, on the outside. Seen from the back, the three cables from pads 4 are on the right. They take the wires from between the motor's red posts. The three from pads 3 are on the left, for the other three wires.\nOne zip tie round the hub's back ear, just above the plugs, holds all six cables. It has to be about 15 cm (6 in) long, or two short ones joined. Then push the motor by hand as far as it goes each way. No wire may get tight, and none may come near the propellers.\nThe upper servo's cable comes up behind the block, and the lower one's in front, to the right of the upper servo. Leave each a small loop, and tilt the block both ways: nothing may pull or get pinched.\nThe servos' plugs and the regulator's are all sockets, so cut them off. A servo's three wires are all black. The middle one goes to the regulator's red output wire, the plain edge to its black one. Put heat-shrink on each joint.\nThe white edge is the signal, if it passed the test on the desk. It goes to a 5-pin lead in the PWM plug: upper servo to CH7, lower servo to CH8. Tape off its other three wires.",
    "wires": [
     {
      "color": "red",
@@ -1741,8 +1751,8 @@
     },
     {
      "color": [
-      "red",
-      "brown"
+      "black",
+      "black"
      ],
      "d": "1.1 mm",
      "ends": [
@@ -1801,8 +1811,8 @@
     },
     {
      "color": [
-      "red",
-      "brown"
+      "black",
+      "black"
      ],
      "d": "1.1 mm",
      "ends": [
@@ -1871,7 +1881,7 @@
     },
     {
      "color": [
-      "orange"
+      "white"
      ],
      "d": "1.1 mm",
      "ends": [
@@ -1924,7 +1934,7 @@
     },
     {
      "color": [
-      "orange"
+      "white"
      ],
      "d": "1.1 mm",
      "ends": [

@@ -1,4 +1,1 @@
-{
- "title": "Rounder holes when printed",
- "reason": "Holes that lay on their side came out oval, so the feet now print with the leg's hole upright, and the sideways holes of three other parts have room for the sag."
-}
+{"title": "Correct the servo wiring steps", "reason": "The servo cables are all black with one white edge, not red, brown and orange."}
